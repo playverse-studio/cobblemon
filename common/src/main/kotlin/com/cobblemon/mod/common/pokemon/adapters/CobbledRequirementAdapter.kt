@@ -69,6 +69,7 @@ object CobblemonRequirementAdapter : RequirementAdapter {
         this.registerType(OwnerHoldsItemRequirement.ADAPTER_VARIANT, OwnerHoldsItemRequirement::class)
         this.registerType(DepthRequirement.ADAPTER_VARIANT, DepthRequirement::class)
         this.registerType(SkyRequirement.ADAPTER_VARIANT, SkyRequirement::class)
+        this.registerType(ChanceRequirement.ADAPTER_VARIANT, ChanceRequirement::class)
     }
 
     val gson: Gson by lazy {
