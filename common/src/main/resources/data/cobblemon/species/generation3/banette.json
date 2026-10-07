@@ -237,6 +237,7 @@
       ],
       "abilities": [
         "prankster",
+        "prankster",
         "h:prankster"
       ],
       "baseStats": {
@@ -253,7 +254,7 @@
       "battleOnly": true,
       "behaviour": {
         "herd": {
-          "maxSize": "6"
+          "maxSize": 6
         },
         "resting": {
           "times": [
@@ -275,7 +276,11 @@
           "willDefendOwner": true,
           "willFlee": false
         }
-      }
+      },
+      "nestTypes": [
+        "rocky",
+        "shroomy"
+      ]
     }
   ],
   "behaviour": {
@@ -288,7 +293,13 @@
       }
     },
     "herd": {
-      "maxSize": "5"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "banette alpha",
+          "tier": 1
+        }
+      ]
     },
     "resting": {
       "times": [
@@ -302,5 +313,9 @@
       "willDefendOwner": true,
       "willFlee": false
     }
-  }
+  },
+  "nestTypes": [
+    "rocky",
+    "shroomy"
+  ]
 }

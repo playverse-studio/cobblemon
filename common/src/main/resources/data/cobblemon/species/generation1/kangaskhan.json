@@ -64,7 +64,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "6",
+      "maxSize": 6,
       "toleratedLeaders": [
         {
           "pokemon": "kangaskhan mega=false",
@@ -285,6 +285,7 @@
       ],
       "abilities": [
         "parentalbond",
+        "parentalbond",
         "h:parentalbond"
       ],
       "baseStats": {
@@ -339,7 +340,7 @@
       },
       "behaviour": {
         "herd": {
-          "maxSize": "6",
+          "maxSize": 7,
           "toleratedLeaders": [
             {
               "pokemon": "kangaskhan mega",
@@ -361,7 +362,11 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "rocky"
+      ]
     }
   ],
   "riding": {
@@ -401,5 +406,9 @@
     "behaviour": {
       "key": "cobblemon:land/horse"
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "rocky"
+  ]
 }

@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "ballfetch",
+    "ballfetch",
     "h:rattled"
   ],
   "eggGroups": [
@@ -63,6 +64,19 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 2,
+      "toleratedLeaders": [
+        {
+          "pokemon": "yamper",
+          "tier": 1
+        },
+        {
+          "pokemon": "boltund",
+          "tier": 2
+        }
+      ]
     }
   },
   "drops": {
@@ -153,5 +167,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "grassy"
   ]
 }

@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "levitate",
+    "levitate",
     "h:levitate"
   ],
   "eggGroups": [
@@ -70,11 +71,15 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "3",
+      "maxSize": 3,
       "toleratedLeaders": [
         {
-          "pokemon": "chimecho",
+          "pokemon": "chimecho mega=false",
           "tier": 1
+        },
+        {
+          "pokemon": "chimecho mega",
+          "tier": 2
         }
       ]
     },
@@ -246,5 +251,10 @@
     "legacy:toxic"
   ],
   "preEvolution": "chingling",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "icy",
+    "rocky"
+  ]
 }

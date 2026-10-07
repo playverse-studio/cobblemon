@@ -68,7 +68,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "overqwil",
@@ -210,5 +210,8 @@
     "tutor:waterpulse"
   ],
   "preEvolution": "qwilfish hisuian",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "watery"
+  ]
 }

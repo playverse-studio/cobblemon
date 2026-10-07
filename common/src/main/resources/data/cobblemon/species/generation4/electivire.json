@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "motordrive",
+    "motordrive",
     "h:vitalspirit"
   ],
   "eggGroups": [
@@ -226,7 +227,13 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "5"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "electivire alpha",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
@@ -242,5 +249,9 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "rocky"
+  ]
 }

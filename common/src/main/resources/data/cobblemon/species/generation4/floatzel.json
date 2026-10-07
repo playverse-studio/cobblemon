@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "swiftswim",
+    "swiftswim",
     "h:waterveil"
   ],
   "eggGroups": [
@@ -64,6 +65,15 @@
     "resting": {
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
+    },
+    "herd": {
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "floatzel",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -217,5 +227,9 @@
     "legacy:toxic"
   ],
   "preEvolution": "buizel",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "watery"
+  ]
 }

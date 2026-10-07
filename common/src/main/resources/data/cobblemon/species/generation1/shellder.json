@@ -60,8 +60,12 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
+        {
+          "pokemon": "cloyster alpha",
+          "tier": 1
+        },
         {
           "pokemon": "shellder",
           "tier": 1
@@ -201,5 +205,8 @@
       "requirements": [],
       "requiredContext": "cobblemon:water_stone"
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

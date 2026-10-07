@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "levitate",
+    "levitate",
     "h:levitate"
   ],
   "eggGroups": [
@@ -69,7 +70,7 @@
       }
     },
     "herd": {
-      "maxSize": "2",
+      "maxSize": 3,
       "toleratedLeaders": [
         {
           "pokemon": "cryogonal",
@@ -197,5 +198,8 @@
   "lightingData": {
     "lightLevel": 7,
     "liquidGlowMode": "BOTH"
-  }
+  },
+  "nestTypes": [
+    "icy"
+  ]
 }

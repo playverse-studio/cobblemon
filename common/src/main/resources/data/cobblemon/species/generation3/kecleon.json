@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "colorchange",
+    "colorchange",
     "h:protean"
   ],
   "eggGroups": [
@@ -64,6 +65,15 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "kecleon alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -242,5 +252,8 @@
     "legacy:swagger",
     "legacy:toxic"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy"
+  ]
 }

@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "chlorophyll",
+    "chlorophyll",
     "h:stench"
   ],
   "eggGroups": [
@@ -63,7 +64,21 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "3"
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "gloom alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "vileplume alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "bellossom alpha",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
@@ -138,7 +153,6 @@
     "tm:infestation",
     "tm:leafstorm",
     "tm:magicalleaf",
-    "tm:naturalgift",
     "tm:naturepower",
     "tm:petalblizzard",
     "tm:pollenpuff",
@@ -218,5 +232,8 @@
       "requirements": [],
       "requiredContext": "cobblemon:sun_stone"
     }
+  ],
+  "nestTypes": [
+    "grassy"
   ]
 }

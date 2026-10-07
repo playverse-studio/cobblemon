@@ -164,7 +164,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "shiinotic",
@@ -205,5 +205,8 @@
   "lightingData": {
     "lightLevel": 8,
     "liquidGlowMode": "BOTH"
-  }
+  },
+  "nestTypes": [
+    "shroomy"
+  ]
 }

@@ -54,7 +54,7 @@
       "avoidedByPhantom": true
     },
     "herd": {
-      "maxSize": "8",
+      "maxSize": 8,
       "toleratedLeaders": [
         {
           "pokemon": "luxray female",
@@ -217,5 +217,10 @@
     "legacy:toxic"
   ],
   "preEvolution": "luxio",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "rocky",
+    "sandy"
+  ]
 }

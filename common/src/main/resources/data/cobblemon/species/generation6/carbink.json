@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "clearbody",
+    "clearbody",
     "h:sturdy"
   ],
   "eggGroups": [
@@ -189,7 +190,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "carbink",
@@ -228,5 +229,8 @@
       "willDefendOwner": true
     },
     "fireImmune": true
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

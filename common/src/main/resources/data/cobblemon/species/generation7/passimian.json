@@ -14,6 +14,7 @@
   "aspects": [],
   "abilities": [
     "receiver",
+    "receiver",
     "h:defiant"
   ],
   "eggGroups": [
@@ -196,7 +197,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "4",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
           "pokemon": "passimian",
@@ -218,5 +219,8 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "twiggy"
+  ]
 }

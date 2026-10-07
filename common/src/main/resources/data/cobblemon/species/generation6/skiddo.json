@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "sapsipper",
+    "sapsipper",
     "h:grasspelt"
   ],
   "eggGroups": [
@@ -63,83 +64,7 @@
     },
     "seats": [
       {
-        "offset": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0
-        },
-        "poseOffsets": [
-          {
-            "offset": {
-              "x": -1.3886806E-19,
-              "y": -0.85467255,
-              "z": 0.19203149
-            },
-            "poseTypes": [
-              "STAND"
-            ]
-          },
-          {
-            "offset": {
-              "x": -0.018005978,
-              "y": -0.92781013,
-              "z": 0.17846698
-            },
-            "poseTypes": [
-              "WALK"
-            ]
-          },
-          {
-            "offset": {
-              "x": -1.3886806E-19,
-              "y": -0.85467255,
-              "z": 0.19203149
-            },
-            "poseTypes": [
-              "HOVER"
-            ]
-          },
-          {
-            "offset": {
-              "x": -1.3886806E-19,
-              "y": -0.85467255,
-              "z": 0.19203149
-            },
-            "poseTypes": [
-              "FLY"
-            ]
-          },
-          {
-            "offset": {
-              "x": -1.3886806E-19,
-              "y": -0.85467255,
-              "z": 0.19203149
-            },
-            "poseTypes": [
-              "FLOAT"
-            ]
-          },
-          {
-            "offset": {
-              "x": -1.3886806E-19,
-              "y": -0.85467255,
-              "z": 0.19203149
-            },
-            "poseTypes": [
-              "SWIM"
-            ]
-          },
-          {
-            "offset": {
-              "x": -1.3886806E-19,
-              "y": -0.85467255,
-              "z": 0.19203149
-            },
-            "poseTypes": [
-              "GLIDE"
-            ]
-          }
-        ]
+        "locator": "seat_1"
       }
     ]
   },
@@ -148,7 +73,7 @@
       "willDefendOwner": true
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "skiddo",
@@ -307,5 +232,10 @@
       "result": "gogoat",
       "variant": "level_up"
     }
+  ],
+  "nestTypes": [
+    "leafy",
+    "grassy",
+    "rocky"
   ]
 }

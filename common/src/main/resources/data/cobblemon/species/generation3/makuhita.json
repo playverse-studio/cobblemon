@@ -219,8 +219,12 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
+        {
+          "pokemon": "makuhita alpha",
+          "tier": 1
+        },
         {
           "pokemon": "hariyama",
           "tier": 1
@@ -241,5 +245,8 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

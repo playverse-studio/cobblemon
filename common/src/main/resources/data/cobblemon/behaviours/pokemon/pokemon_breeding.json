@@ -1,0 +1,26 @@
+{
+  "name": "cobblemon.brain_preset.pokemon.pokemon_breeding.name",
+  "description": "cobblemon.brain_preset.pokemon.pokemon_breeding.desc",
+  "configurations": [
+    {
+      "type": "cobblemon:add_objectives",
+      "objectivesByPriority": {
+        "4": [
+          "cobblemon:defend_nest",
+          "cobblemon:breed",
+          "cobblemon:egg_recovery"
+        ]
+      }
+    },
+    {
+      "type": "cobblemon:add_senses",
+      "senses": [
+        "cobblemon:nearby_entities",
+        "cobblemon:mate_sensor",
+        "cobblemon:nest_sensor",
+        "cobblemon:egg_sensor",
+        "cobblemon:ideal_nest_location_sensor"
+      ]
+    }
+  ]
+}

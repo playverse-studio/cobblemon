@@ -73,7 +73,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "tentacruel",
@@ -222,5 +222,8 @@
     "legacy:toxic"
   ],
   "preEvolution": "frillish",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "watery"
+  ]
 }

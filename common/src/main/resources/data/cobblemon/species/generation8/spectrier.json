@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "grimneigh",
+    "grimneigh",
     "h:grimneigh"
   ],
   "eggGroups": [
@@ -127,7 +128,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "glastrier",

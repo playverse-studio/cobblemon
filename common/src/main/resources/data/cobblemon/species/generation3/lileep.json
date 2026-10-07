@@ -17,6 +17,7 @@
   "aspects": [],
   "abilities": [
     "suctioncups",
+    "suctioncups",
     "h:stormdrain"
   ],
   "eggGroups": [
@@ -71,6 +72,19 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 4,
+      "toleratedLeaders": [
+        {
+          "pokemon": "lileep alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "cradily alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -196,5 +210,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

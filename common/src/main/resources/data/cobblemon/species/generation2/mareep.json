@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "static",
+    "static",
     "h:plus"
   ],
   "eggGroups": [
@@ -67,7 +68,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "mareep",
@@ -247,5 +248,8 @@
   "lightingData": {
     "lightLevel": 10,
     "liquidGlowMode": "BOTH"
-  }
+  },
+  "nestTypes": [
+    "grassy"
+  ]
 }

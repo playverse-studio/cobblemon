@@ -36,6 +36,7 @@ import com.cobblemon.mod.common.util.withQueryValue
 import com.mojang.datafixers.util.Either
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
+import net.minecraft.world.entity.ai.memory.WalkTarget
 
 /*
  * I've scuffed the hell out of this thing. The logic for what types of wandering to do is unclear, and I haven't
@@ -47,16 +48,16 @@ import net.minecraft.world.entity.PathfinderMob
 class WanderAround(
     val condition: Expression = "true".asExpression(),
     val cooldownTicks: Int = 80,
-    val allowLand: Expression = "(q.entity.behaviour.moving.walk.can_walk && !q.entity.behaviour.moving.walk.avoids_land) || q.entity.behaviour.moving.fly.can_fly".asExpression(),
-    val allowWater: Expression = "q.entity.behaviour.moving.swim.can_swim_in_water && !q.entity.behaviour.moving.swim.avoids_water".asExpression(),
-    val allowAir: Expression = "q.entity.behaviour.moving.fly.can_fly && !q.entity.behaviour.moving.walk.can_walk".asExpression(),
+    val allowLand: Expression = "(q.entity.movement.can_walk && !q.entity.movement.avoids_land) || q.entity.movement.can_fly".asExpression(),
+    val allowWater: Expression = "q.entity.movement.can_swim_in_water && !q.entity.movement.avoids_water".asExpression(),
+    val allowAir: Expression = "q.entity.movement.can_fly && !q.entity.movement.can_walk".asExpression(),
     val wanderChance: Expression = "1/(20*6)".asExpression(),
     val horizontalRange: Expression = "10".asExpression(),
     val verticalRange: Expression = "5".asExpression(),
     val speedMultiplier: Expression = "0.35".asExpression(),
-    val avoidTargetingAir: Expression = "true".asExpression(),
+    val avoidTargetingAir: Expression = "false".asExpression(),
     val minimumHeight: Expression = "0".asExpression(),
-    val maximumHeight: Expression = "999".asExpression()
+    val maximumHeight: Expression = "6".asExpression()
 ) : Objective {
     var fixation: EntityFixation? = null
     var remainingCooldownTicks = 10
@@ -112,6 +113,10 @@ class WanderAround(
         if (allowWater && WanderType.WATER.isValid(entity)) {
             types.add(WanderType.WATER)
         }
+        // Seafloor walkers can't swim, so allowWater's default never covers them; only an explicit opt-out stops them.
+        if (wanderControl?.allowWater != false && WanderType.SEABED.isValid(entity)) {
+            types.add(WanderType.SEABED)
+        }
 
         if (types.isEmpty()) {
             return ObjectiveStatus.INVALID
@@ -156,16 +161,16 @@ class WanderAround(
     class Config : ObjectiveConfig {
         val condition: ExpressionOrEntityVariable = Either.left("true".asExpression())
         val cooldownTicks: ExpressionOrEntityVariable = Either.left("80".asExpression())
-        val allowLand: ExpressionOrEntityVariable = Either.left("(q.entity.behaviour.moving.walk.can_walk && !q.entity.behaviour.moving.walk.avoids_land) || q.entity.behaviour.moving.fly.can_fly".asExpression())
-        val allowWater: ExpressionOrEntityVariable = Either.left("q.entity.behaviour.moving.swim.can_swim_in_water && !q.entity.behaviour.moving.swim.avoids_water".asExpression())
-        val allowAir: ExpressionOrEntityVariable = Either.left("q.entity.behaviour.moving.fly.can_fly && !q.entity.behaviour.moving.walk.can_walk".asExpression())
+        val allowLand: ExpressionOrEntityVariable = Either.left("(q.entity.movement.can_walk && !q.entity.movement.avoids_land) || q.entity.movement.can_fly".asExpression())
+        val allowWater: ExpressionOrEntityVariable = Either.left("q.entity.movement.can_swim_in_water && !q.entity.movement.avoids_water".asExpression())
+        val allowAir: ExpressionOrEntityVariable = Either.left("q.entity.movement.can_fly && !q.entity.movement.can_walk".asExpression())
         val wanderChance: ExpressionOrEntityVariable = Either.left("1/(20*6)".asExpression())
         val horizontalRange: ExpressionOrEntityVariable = Either.left("10".asExpression())
         val verticalRange: ExpressionOrEntityVariable = Either.left("5".asExpression())
         val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.35".asExpression())
-        val avoidTargetingAir: ExpressionOrEntityVariable = Either.left("true".asExpression())
+        val avoidTargetingAir: ExpressionOrEntityVariable = Either.left("false".asExpression())
         val minimumHeight: ExpressionOrEntityVariable = Either.left("0".asExpression())
-        val maximumHeight: ExpressionOrEntityVariable = Either.left("999".asExpression())
+        val maximumHeight: ExpressionOrEntityVariable = Either.left("6".asExpression())
 
         override fun getVariables(
             entity: LivingEntity,
@@ -205,6 +210,49 @@ class WanderAround(
                 minimumHeight = minimumHeight.asSimplifiedExpression(entity),
                 maximumHeight = maximumHeight.asSimplifiedExpression(entity)
             )
+        }
+    }
+
+    companion object {
+        fun generateWalkTarget(entity: LivingEntity) : WalkTarget? {
+            if (entity !is PathfinderMob) return null
+            val runtime = mainThreadRuntime
+
+            val wanderControl = entity.brain.getMemorySafely(CobblemonMemories.WANDER_CONTROL).orElse(null)
+            runtime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
+
+            val allowLand = wanderControl?.allowLand ?: runtime.resolveBoolean("(q.entity.movement.can_walk && !q.entity.movement.avoids_land) || q.entity.movement.can_fly".asExpression())
+            val allowWater = wanderControl?.allowWater ?: runtime.resolveBoolean("q.entity.movement.can_swim_in_water && !q.entity.movement.avoids_water".asExpression())
+            val allowAir = wanderControl?.allowAir ?: runtime.resolveBoolean("q.entity.movement.can_fly && !q.entity.movement.can_walk".asExpression())
+
+            val types = mutableSetOf<WanderType>()
+            if ((allowLand || allowAir) && WanderType.LAND.isValid(entity)) {
+                types.add(WanderType.LAND)
+            }
+            if (allowWater && WanderType.WATER.isValid(entity)) {
+                types.add(WanderType.WATER)
+            }
+            if (wanderControl?.allowWater != false && WanderType.SEABED.isValid(entity)) {
+                types.add(WanderType.SEABED)
+            }
+
+            if (types.isEmpty()) {
+                return null
+            }
+
+            return types.firstNotNullOfOrNull {
+                it.generateWalkTarget(
+                    entity = entity,
+                    horizontalRange = 10,
+                    verticalRange = 5,
+                    minimumHeight = 0,
+                    maximumHeight = 6,
+                    avoidTargetingAir = false, // runtime.resolveBoolean(avoidTargetingAir),
+                    speedMultiplier = 0.50f,
+                    center = wanderControl?.center,
+                    maxAttempts = wanderControl?.maxAttempts ?: 4
+                )
+            }
         }
     }
 }

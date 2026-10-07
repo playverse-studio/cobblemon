@@ -160,7 +160,7 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
         {
           "pokemon": "bounsweet",
@@ -189,5 +189,10 @@
     "combat": {
       "willDefendOwner": true
     }
-  }
+  },
+  "nestTypes": [
+    "leafy",
+    "grassy",
+    "twiggy"
+  ]
 }

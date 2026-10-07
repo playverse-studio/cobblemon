@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "blaze",
+    "blaze",
     "h:magician"
   ],
   "eggGroups": [
@@ -58,11 +59,19 @@
       }
     },
     "herd": {
-      "maxSize": "3",
+      "maxSize": 3,
       "toleratedLeaders": [
         {
-          "pokemon": "delphox",
+          "pokemon": "braixen alpha",
           "tier": 1
+        },
+        {
+          "pokemon": "delphox mega=false",
+          "tier": 1
+        },
+        {
+          "pokemon": "delphox mega",
+          "tier": 2
         }
       ]
     },
@@ -239,5 +248,11 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "fiery",
+    "grassy",
+    "sandy",
+    "twiggy"
   ]
 }

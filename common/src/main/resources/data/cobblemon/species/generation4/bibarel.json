@@ -58,7 +58,7 @@
       }
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "bibarel",
@@ -215,5 +215,8 @@
     "legacy:toxic"
   ],
   "preEvolution": "bidoof",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "twiggy"
+  ]
 }

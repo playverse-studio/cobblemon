@@ -71,6 +71,15 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "excadrill alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -204,5 +213,9 @@
     "legacy:toxic"
   ],
   "preEvolution": "drilbur",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "rocky"
+  ]
 }

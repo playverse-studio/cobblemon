@@ -1,4 +1,5 @@
 {
+  "implemented": true,
   "nationalPokedexNumber": 414,
   "name": "Mothim",
   "primaryType": "bug",
@@ -14,6 +15,7 @@
   ],
   "aspects": [],
   "abilities": [
+    "swarm",
     "swarm",
     "h:tintedlens"
   ],
@@ -41,10 +43,10 @@
   "catchRate": 45,
   "eggCycles": 15,
   "baseFriendship": 50,
-  "baseScale": 1,
+  "baseScale": 0.8,
   "hitbox": {
-    "width": 1,
-    "height": 1,
+    "width": 0.5,
+    "height": 1.25,
     "fixed": false
   },
   "drops": {
@@ -182,6 +184,29 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "venomoth alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "dustox alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "mothim alpha",
+          "tier": 1
+        }
+      ]
     }
-  }
+  },
+  "nestTypes": [
+    "leafy",
+    "grassy",
+    "sandy",
+    "twiggy"
+  ]
 }

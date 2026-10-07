@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "myceliummight",
+    "myceliummight",
     "h:myceliummight"
   ],
   "eggGroups": [
@@ -57,7 +58,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "toedscruel",
@@ -184,5 +185,8 @@
     "tutor:swift"
   ],
   "preEvolution": "toedscool",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "shroomy"
+  ]
 }

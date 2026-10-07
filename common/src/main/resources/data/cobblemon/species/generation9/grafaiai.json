@@ -69,10 +69,10 @@
       }
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
-          "pokemon": "grafaiai",
+          "pokemon": "grafaiai alpha",
           "tier": 1
         }
       ]
@@ -184,5 +184,8 @@
     "tutor:xscissor"
   ],
   "preEvolution": "shroodle",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "twiggy"
+  ]
 }

@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "shedskin",
+    "shedskin",
     "h:shedskin"
   ],
   "eggGroups": [
@@ -66,7 +67,7 @@
       "canLook": false
     },
     "herd": {
-      "maxSize": "9"
+      "maxSize": 5
     },
     "combat": {
       "willFlee": false
@@ -116,7 +117,22 @@
           "variant": "level",
           "minLevel": 10
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     }
+  ],
+  "nestTypes": [
+    "leafy",
+    "grassy"
   ]
 }

@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "roughskin",
+    "roughskin",
     "h:speedboost"
   ],
   "eggGroups": [
@@ -60,7 +61,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "carvanha",
@@ -226,5 +227,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

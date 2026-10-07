@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "clearbody",
+    "clearbody",
     "h:sturdy"
   ],
   "eggGroups": [
@@ -186,7 +187,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 3,
       "toleratedLeaders": [
         {
           "pokemon": "regigigas",

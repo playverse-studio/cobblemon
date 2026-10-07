@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "keeneye",
+    "keeneye",
     "h:sniper"
   ],
   "eggGroups": [
@@ -65,7 +66,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "spearow",
@@ -211,5 +212,9 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "rocky",
+    "twiggy"
   ]
 }

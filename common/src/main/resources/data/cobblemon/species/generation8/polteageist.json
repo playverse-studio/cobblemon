@@ -17,6 +17,7 @@
   ],
   "abilities": [
     "weakarmor",
+    "weakarmor",
     "h:cursedbody"
   ],
   "eggGroups": [
@@ -177,7 +178,7 @@
       }
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "polteageist",
@@ -198,5 +199,9 @@
       "willDefendOwner": true,
       "willFlee": false
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "shroomy"
+  ]
 }

@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "hustle",
+    "hustle",
     "h:hustle"
   ],
   "eggGroups": [
@@ -187,7 +188,17 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "3"
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "zweilous alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "hydreigon alpha",
+          "tier": 1
+        }
+      ]
     },
     "resting": {
       "times": [
@@ -206,5 +217,8 @@
       "willDefendOwner": true,
       "willFlee": false
     }
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

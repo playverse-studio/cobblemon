@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "protosynthesis",
+    "protosynthesis",
     "h:protosynthesis"
   ],
   "eggGroups": [
@@ -131,7 +132,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "sandyshocks",

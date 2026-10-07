@@ -58,7 +58,7 @@
       }
     },
     "herd": {
-      "maxSize": "7",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
           "pokemon": "quagsire",
@@ -246,5 +246,8 @@
     "legacy:swagger"
   ],
   "preEvolution": "wooper",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "watery"
+  ]
 }

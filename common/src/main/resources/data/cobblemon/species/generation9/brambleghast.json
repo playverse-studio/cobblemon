@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "windrider",
+    "windrider",
     "h:infiltrator"
   ],
   "eggGroups": [
@@ -158,6 +159,19 @@
       ],
       "drowsyChance": 0.0014,
       "rouseChance": 0.0042
+    },
+    "herd": {
+      "maxSize": 7,
+      "toleratedLeaders": [
+        {
+          "pokemon": "brambleghast",
+          "tier": 1
+        }
+      ]
     }
-  }
+  },
+  "nestTypes": [
+    "sandy",
+    "twiggy"
+  ]
 }

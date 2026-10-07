@@ -54,7 +54,7 @@
       "avoidedByPhantom": true
     },
     "herd": {
-      "maxSize": "6",
+      "maxSize": 6,
       "toleratedLeaders": [
         {
           "pokemon": "shinx",
@@ -235,5 +235,10 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "grassy",
+    "rocky",
+    "sandy"
   ]
 }

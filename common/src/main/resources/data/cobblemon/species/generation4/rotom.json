@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "levitate",
+    "levitate",
     "h:levitate"
   ],
   "eggGroups": [
@@ -295,14 +296,23 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         },
         "fireImmune": true
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
-      }
+      },
+      "nestTypes": [
+        "grassy"
+      ]
     },
     {
       "name": "Wash",
@@ -445,13 +455,22 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         }
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
-      }
+      },
+      "nestTypes": [
+        "grassy"
+      ]
     },
     {
       "name": "Frost",
@@ -594,13 +613,22 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         }
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
-      }
+      },
+      "nestTypes": [
+        "grassy"
+      ]
     },
     {
       "name": "Fan",
@@ -743,13 +771,22 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         }
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
-      }
+      },
+      "nestTypes": [
+        "grassy"
+      ]
     },
     {
       "name": "Mow",
@@ -892,18 +929,33 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         }
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
-      }
+      },
+      "nestTypes": [
+        "grassy"
+      ]
     }
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "4"
+      "maxSize": 4,
+      "toleratedLeaders": [
+        {
+          "pokemon": "rotom alpha",
+          "tier": 1
+        }
+      ]
     },
     "resting": {
       "willSleepOnBed": true,
@@ -931,5 +983,8 @@
   "lightingData": {
     "lightLevel": 8,
     "liquidGlowMode": "BOTH"
-  }
+  },
+  "nestTypes": [
+    "grassy"
+  ]
 }

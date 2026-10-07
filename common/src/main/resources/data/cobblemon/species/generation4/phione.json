@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "hydration",
+    "hydration",
     "h:hydration"
   ],
   "eggGroups": [
@@ -59,7 +60,7 @@
       }
     },
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "phione",
@@ -180,5 +181,8 @@
     "legacy:toxic",
     "legacy:uproar"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "watery"
+  ]
 }

@@ -70,6 +70,15 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "shuckle alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -204,5 +213,10 @@
     "legacy:snore",
     "legacy:swagger"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "sandy",
+    "watery"
+  ]
 }

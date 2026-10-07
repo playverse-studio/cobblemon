@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "illusion",
+    "illusion",
     "h:illusion"
   ],
   "eggGroups": [
@@ -100,7 +101,6 @@
     "tm:brickbreak",
     "tm:burningjealousy",
     "tm:calmmind",
-    "tm:captivate",
     "tm:confuseray",
     "tm:covet",
     "tm:crunch",
@@ -380,12 +380,23 @@
       ],
       "preEvolution": "zorua hisuian",
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "nestTypes": [
+        "grassy",
+        "icy",
+        "twiggy"
+      ]
     }
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "3"
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "zoroark alpha",
+          "tier": 1
+        }
+      ]
     },
     "resting": {
       "times": [
@@ -404,5 +415,9 @@
       "willDefendOwner": true,
       "willFlee": false
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "twiggy"
+  ]
 }

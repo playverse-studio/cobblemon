@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "prismarmor",
+    "prismarmor",
     "h:prismarmor"
   ],
   "eggGroups": [
@@ -374,6 +375,9 @@
           "willDefendSelf": true,
           "willDefendOwner": true,
           "willFlee": false
+        },
+        "herd": {
+          "maxSize": 4
         }
       }
     },
@@ -544,6 +548,34 @@
       "lightingData": {
         "lightLevel": 15,
         "liquidGlowMode": "BOTH"
+      },
+      "behaviour": {
+        "resting": {
+          "times": [
+            "any"
+          ],
+          "drowsyChance": 0.0014,
+          "rouseChance": 0.0042
+        },
+        "moving": {
+          "walk": {
+            "canWalk": false
+          },
+          "swim": {
+            "avoidsWater": true
+          },
+          "fly": {
+            "canFly": true
+          }
+        },
+        "combat": {
+          "willDefendSelf": true,
+          "willDefendOwner": true,
+          "willFlee": false
+        },
+        "herd": {
+          "maxSize": 4
+        }
       }
     },
     {
@@ -566,6 +598,7 @@
         "ultra-fusion"
       ],
       "abilities": [
+        "neuroforce",
         "neuroforce",
         "h:neuroforce"
       ],
@@ -593,6 +626,34 @@
       "lightingData": {
         "lightLevel": 15,
         "liquidGlowMode": "BOTH"
+      },
+      "behaviour": {
+        "resting": {
+          "times": [
+            "any"
+          ],
+          "drowsyChance": 0.0014,
+          "rouseChance": 0.0042
+        },
+        "moving": {
+          "walk": {
+            "canWalk": false
+          },
+          "swim": {
+            "avoidsWater": true
+          },
+          "fly": {
+            "canFly": true
+          }
+        },
+        "combat": {
+          "willDefendSelf": true,
+          "willDefendOwner": true,
+          "willFlee": false
+        },
+        "herd": {
+          "maxSize": 5
+        }
       }
     }
   ],
@@ -619,6 +680,9 @@
       ],
       "drowsyChance": 0.0014,
       "rouseChance": 0.0042
+    },
+    "herd": {
+      "maxSize": 3
     }
   }
 }

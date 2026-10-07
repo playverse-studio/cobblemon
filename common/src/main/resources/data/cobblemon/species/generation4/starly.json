@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "keeneye",
+    "keeneye",
     "h:reckless"
   ],
   "eggGroups": [
@@ -59,7 +60,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "pidgey",
@@ -229,5 +230,9 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "leafy",
+    "twiggy"
   ]
 }

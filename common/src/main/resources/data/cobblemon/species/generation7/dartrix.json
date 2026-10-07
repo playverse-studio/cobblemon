@@ -17,6 +17,7 @@
   "aspects": [],
   "abilities": [
     "overgrow",
+    "overgrow",
     "h:longreach"
   ],
   "eggGroups": [
@@ -62,7 +63,17 @@
       }
     },
     "herd": {
-      "maxSize": "5"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "dartrix alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "decidueye alpha",
+          "tier": 1
+        }
+      ]
     },
     "combat": {
       "willDefendSelf": true,
@@ -303,5 +314,9 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "leafy",
+    "twiggy"
   ]
 }

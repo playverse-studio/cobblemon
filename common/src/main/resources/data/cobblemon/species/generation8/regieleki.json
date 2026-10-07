@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "transistor",
+    "transistor",
     "h:transistor"
   ],
   "eggGroups": [
@@ -122,7 +123,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
         {
           "pokemon": "regigigas",

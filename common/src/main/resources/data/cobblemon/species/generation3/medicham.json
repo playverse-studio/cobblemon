@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "purepower",
+    "purepower",
     "h:telepathy"
   ],
   "eggGroups": [
@@ -260,6 +261,7 @@
       ],
       "abilities": [
         "purepower",
+        "purepower",
         "h:purepower"
       ],
       "baseStats": {
@@ -276,7 +278,7 @@
       "battleOnly": true,
       "behaviour": {
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4
         },
         "moving": {
           "swim": {
@@ -292,12 +294,21 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     }
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "3"
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "medicham alpha",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
@@ -313,5 +324,8 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

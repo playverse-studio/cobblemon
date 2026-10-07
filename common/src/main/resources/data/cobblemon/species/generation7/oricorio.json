@@ -17,6 +17,7 @@
   ],
   "abilities": [
     "dancer",
+    "dancer",
     "h:dancer"
   ],
   "eggGroups": [
@@ -96,7 +97,6 @@
     "tm:attract",
     "tm:batonpass",
     "tm:calmmind",
-    "tm:captivate",
     "tm:charm",
     "tm:covet",
     "tm:defog",
@@ -197,7 +197,7 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "9",
+          "maxSize": 9,
           "toleratedLeaders": [
             {
               "pokemon": "oricorio",
@@ -205,7 +205,10 @@
             }
           ]
         }
-      }
+      },
+      "nestTypes": [
+        "twiggy"
+      ]
     },
     {
       "name": "Pa'u",
@@ -243,7 +246,7 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "9",
+          "maxSize": 9,
           "toleratedLeaders": [
             {
               "pokemon": "oricorio",
@@ -251,7 +254,10 @@
             }
           ]
         }
-      }
+      },
+      "nestTypes": [
+        "twiggy"
+      ]
     },
     {
       "name": "Sensu",
@@ -289,7 +295,7 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "9",
+          "maxSize": 9,
           "toleratedLeaders": [
             {
               "pokemon": "oricorio",
@@ -297,12 +303,15 @@
             }
           ]
         }
-      }
+      },
+      "nestTypes": [
+        "twiggy"
+      ]
     }
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "oricorio",
@@ -328,5 +337,8 @@
       "willDefendOwner": true
     },
     "fireImmune": true
-  }
+  },
+  "nestTypes": [
+    "twiggy"
+  ]
 }

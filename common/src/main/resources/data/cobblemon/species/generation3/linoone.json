@@ -71,7 +71,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "furret",
@@ -395,7 +395,7 @@
       "battleOnly": false,
       "behaviour": {
         "herd": {
-          "maxSize": "5",
+          "maxSize": 5,
           "toleratedLeaders": [
             {
               "pokemon": "linoone",
@@ -424,7 +424,15 @@
           "willDefendOwner": true,
           "willFlee": false
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "twiggy"
+      ]
     }
+  ],
+  "nestTypes": [
+    "grassy",
+    "twiggy"
   ]
 }

@@ -17,6 +17,7 @@
   "aspects": [],
   "abilities": [
     "shadowshield",
+    "shadowshield",
     "h:shadowshield"
   ],
   "eggGroups": [
@@ -192,7 +193,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "7"
+      "maxSize": 7
     },
     "moving": {
       "swim": {

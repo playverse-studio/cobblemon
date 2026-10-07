@@ -1,0 +1,30 @@
+{
+  "name": "cobblemon:tauros_egg",
+  "order": 0,
+  "variations": [
+    {
+      "aspects": [],
+      "poser": "cobblemon:egg",
+      "model": "cobblemon:egg.geo",
+      "texture": "cobblemon:textures/egg/tauros_egg.png"
+    },
+    {
+      "aspects": [
+        "paldeacombat"
+      ],
+      "texture": "cobblemon:textures/egg/tauros_paldeacombat_egg.png"
+    },
+    {
+      "aspects": [
+        "paldeablaze"
+      ],
+      "texture": "cobblemon:textures/egg/tauros_paldeablaze_egg.png"
+    },
+    {
+      "aspects": [
+        "paldeaaqua"
+      ],
+      "texture": "cobblemon:textures/egg/tauros_paldeaaqua_egg.png"
+    }
+  ]
+}

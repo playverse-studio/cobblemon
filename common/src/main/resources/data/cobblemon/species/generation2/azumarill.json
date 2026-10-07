@@ -64,7 +64,13 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "6"
+      "maxSize": 6,
+      "toleratedLeaders": [
+        {
+          "pokemon": "azumarill alpha",
+          "tier": 1
+        }
+      ]
     },
     "combat": {
       "willDefendOwner": true
@@ -230,5 +236,9 @@
     "legacy:uproar"
   ],
   "preEvolution": "marill",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "watery"
+  ]
 }

@@ -9,6 +9,8 @@
 package com.cobblemon.mod.common.api.pokemon
 
 import com.bedrockk.molang.Expression
+import com.bedrockk.molang.runtime.struct.QueryStruct
+import com.bedrockk.molang.runtime.value.DoubleValue
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.abilities.AbilityPool
 import com.cobblemon.mod.common.api.abilities.AbilityTemplate
@@ -25,6 +27,7 @@ import com.cobblemon.mod.common.api.drop.ItemDropMethod
 import com.cobblemon.mod.common.api.entity.EntityDimensionsAdapter
 import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.moves.MoveTemplate
+import com.cobblemon.mod.common.api.moves.MovesetBuilder
 import com.cobblemon.mod.common.api.moves.adapters.MoveTemplateAdapter
 import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByIdentifier
@@ -52,11 +55,14 @@ import com.cobblemon.mod.common.pokemon.SpeciesAdditions
 import com.cobblemon.mod.common.pokemon.adapters.CobblemonRequirementAdapter
 import com.cobblemon.mod.common.pokemon.ai.ObtainableItemCondition
 import com.cobblemon.mod.common.pokemon.ai.ObtainableItemConditionAdapter
+import com.cobblemon.mod.common.pokemon.ai.moves.RealTimeMove
 import com.cobblemon.mod.common.pokemon.evolution.adapters.CobblemonEvolutionAdapter
 import com.cobblemon.mod.common.pokemon.evolution.adapters.CobblemonPreEvolutionAdapter
 import com.cobblemon.mod.common.pokemon.evolution.adapters.LegacyItemConditionWrapperAdapter
 import com.cobblemon.mod.common.util.adapters.*
+import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.util.getStringOrNull
 import com.google.common.collect.HashBasedTable
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -116,11 +122,12 @@ object PokemonSpecies : JsonDataRegistry<Species> {
         .registerTypeAdapter(IntRange::class.java, IntRangeAdapter)
         .registerTypeAdapter(PokemonProperties::class.java, pokemonPropertiesShortAdapter)
         .registerTypeAdapter(ResourceLocation::class.java, IdentifierAdapter)
-        .registerTypeAdapter(TimeRange::class.java, IntRangesAdapter(TimeRange.timeRanges) { TimeRange(*it) })
+        .registerTypeAdapter(TimeRange::class.java, TimeRange.adapter)
         .registerTypeAdapter(ItemDropMethod::class.java, ItemDropMethod.adapter)
         .registerTypeAdapter(SleepDepth::class.java, SleepDepth.adapter)
         .registerTypeAdapter(DropEntry::class.java, DropEntryAdapter)
-        .registerTypeAdapter(CompoundTag::class.java, NbtCompoundAdapter)
+        .registerTypeAdapter(CompoundTag::class.java, CompoundTagAdapter)
+        .registerTypeAdapter(RealTimeMove::class.java, RealTimeMoveReferenceAdapter)
         .registerTypeAdapter(Expression::class.java, ExpressionAdapter)
         .registerTypeAdapter(ExpressionLike::class.java, ExpressionLikeAdapter)
         .registerTypeAdapter(Component::class.java, TextAdapter)
@@ -131,10 +138,11 @@ object PokemonSpecies : JsonDataRegistry<Species> {
         .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Fluid::class.java).type, FluidLikeConditionAdapter)
         .registerTypeAdapter(EggGroup::class.java, EggGroupAdapter)
         .registerTypeAdapter(MobEffect::class.java, RegistryElementAdapter<MobEffect>(BuiltInRegistries::MOB_EFFECT))
-        .registerTypeAdapter(ItemPredicate::class.java, LegacyItemConditionWrapperAdapter)
+        .registerTypeAdapter(ItemPredicate::class.java, LegacyItemConditionWrapperAdapter())
         .registerTypeAdapter(RidingBehaviourSettings::class.java, RidingBehaviourSettingsAdapter)
         .registerTypeAdapter(RideSoundSettingsList::class.java, RideSoundSettingsListAdapter)
         .registerTypeAdapter(ObtainableItemCondition::class.java, ObtainableItemConditionAdapter)
+        .registerTypeAdapter(MovesetBuilder::class.java, MovesetBuilderReferenceAdapter)
         .disableHtmlEscaping()
         .enableComplexMapKeySerialization()
         .create()
@@ -177,7 +185,7 @@ object PokemonSpecies : JsonDataRegistry<Species> {
      * @return The [Species] if existing.
      */
     @JvmStatic
-    fun getByName(name: String) = this.getByIdentifier(cobblemonResource(name))
+    fun getByName(name: String) = this.getByIdentifier(name.asIdentifierDefaultingNamespace())
 
     /**
      * Finds a [Species] by its national Pokédex entry number.
@@ -196,6 +204,22 @@ object PokemonSpecies : JsonDataRegistry<Species> {
      */
     @JvmStatic
     fun getByIdentifier(identifier: ResourceLocation) = this.speciesByIdentifier[identifier]
+
+    /**
+     * Finds the first [Species] in an evolution line
+     *
+     * @param species The [Species] evolution line to use
+     * @return The [Species] if existing.
+     */
+    fun getFirstEvolution(species: Species): Species {
+        var returnSpecies = species
+
+        while (returnSpecies.preEvolution != null) {
+            returnSpecies = returnSpecies.preEvolution!!.species
+        }
+
+        return returnSpecies
+    }
 
     /**
      * Counts the currently loaded species.
@@ -230,6 +254,16 @@ object PokemonSpecies : JsonDataRegistry<Species> {
      */
     @JvmStatic
     fun random(): Species = this.implemented.random()
+
+    val struct = QueryStruct(hashMapOf()).apply {
+        addFunction("get_by_identifier") { params -> getByIdentifier(params.getString(0).asIdentifierDefaultingNamespace())?.struct ?: DoubleValue.ZERO }
+        addFunction("get_by_pokedex_number") { params ->
+            val namespace = params.getStringOrNull(1) ?: Cobblemon.MODID
+            getByPokedexNumber(params.getInt(0), namespace)?.struct ?: DoubleValue.ZERO
+        }
+        addFunction("get_by_name") { params -> getByName(params.getString(0))?.struct ?: DoubleValue.ZERO }
+        addFunction("count") { _ -> DoubleValue(this@PokemonSpecies.count()) }
+    }
 
     override fun reload(data: Map<ResourceLocation, Species>) {
         this.speciesByIdentifier.clear()

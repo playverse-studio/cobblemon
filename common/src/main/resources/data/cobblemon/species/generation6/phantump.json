@@ -73,7 +73,7 @@
       }
     },
     "herd": {
-      "maxSize": "6",
+      "maxSize": 6,
       "toleratedLeaders": [
         {
           "pokemon": "phantump",
@@ -239,5 +239,9 @@
       ],
       "requirements": []
     }
+  ],
+  "nestTypes": [
+    "shroomy",
+    "twiggy"
   ]
 }

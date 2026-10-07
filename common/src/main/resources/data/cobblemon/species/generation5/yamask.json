@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "mummy",
+    "mummy",
     "h:mummy"
   ],
   "eggGroups": [
@@ -46,12 +47,13 @@
   "features": [
     "galarian"
   ],
-  "baseScale": 0.5,
+  "baseScale": 0.75,
   "hitbox": {
     "width": 1,
     "height": 1.4,
     "fixed": false
   },
+  "standingEyeHeight": 0.6,
   "behaviour": {
     "resting": {
       "canSleep": true,
@@ -76,6 +78,19 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 2,
+      "toleratedLeaders": [
+        {
+          "pokemon": "yamask alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "cofagrigus alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -231,6 +246,7 @@
       ],
       "abilities": [
         "wanderingspirit",
+        "wanderingspirit",
         "h:wanderingspirit"
       ],
       "baseStats": {
@@ -372,8 +388,28 @@
         },
         "combat": {
           "willDefendOwner": true
+        },
+        "herd": {
+          "maxSize": 2,
+          "toleratedLeaders": [
+            {
+              "pokemon": "yamask alpha",
+              "tier": 1
+            },
+            {
+              "pokemon": "runerigus alpha",
+              "tier": 1
+            }
+          ]
         }
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     }
+  ],
+  "nestTypes": [
+    "rocky",
+    "sandy"
   ]
 }

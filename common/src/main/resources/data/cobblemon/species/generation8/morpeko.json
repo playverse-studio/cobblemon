@@ -18,6 +18,7 @@
   ],
   "abilities": [
     "hungerswitch",
+    "hungerswitch",
     "h:hungerswitch"
   ],
   "eggGroups": [
@@ -203,8 +204,29 @@
           "willDefendSelf": true,
           "willDefendOwner": true,
           "willFlee": false
+        },
+        "herd": {
+          "maxSize": 3,
+          "toleratedLeaders": [
+            {
+              "pokemon": "pikachu",
+              "tier": 1
+            },
+            {
+              "pokemon": "morpeko",
+              "tier": 2
+            },
+            {
+              "pokemon": "raichu",
+              "tier": 3
+            }
+          ]
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "twiggy"
+      ]
     }
   ],
   "behaviour": {
@@ -222,7 +244,8 @@
           "pokemon": "raichu",
           "tier": 3
         }
-      ]
+      ],
+      "maxSize": 3
     },
     "resting": {
       "willSleepOnBed": true,
@@ -237,5 +260,8 @@
     "combat": {
       "willDefendOwner": true
     }
-  }
+  },
+  "nestTypes": [
+    "grassy"
+  ]
 }

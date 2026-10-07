@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "guts",
+    "guts",
     "h:sandveil"
   ],
   "eggGroups": [
@@ -66,7 +67,7 @@
       }
     },
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
         {
           "pokemon": "larvitar",
@@ -75,6 +76,10 @@
         {
           "pokemon": "axew",
           "tier": 1
+        },
+        {
+          "pokemon": "pupitar",
+          "tier": 2
         },
         {
           "pokemon": "fraxure",
@@ -251,5 +256,9 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "rocky",
+    "sandy"
   ]
 }

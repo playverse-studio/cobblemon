@@ -20,6 +20,7 @@
   "aspects": [],
   "abilities": [
     "blaze",
+    "blaze",
     "h:solarpower"
   ],
   "eggGroups": [
@@ -75,8 +76,12 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
+        {
+          "pokemon": "charmander alpha",
+          "tier": 1
+        },
         {
           "pokemon": "charmeleon",
           "tier": 1
@@ -91,7 +96,7 @@
         },
         {
           "pokemon": "charizard megay",
-          "tier": 4
+          "tier": 3
         }
       ]
     },
@@ -269,5 +274,9 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "fiery",
+    "rocky"
   ]
 }

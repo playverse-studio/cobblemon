@@ -17,6 +17,7 @@
   ],
   "abilities": [
     "weakarmor",
+    "weakarmor",
     "h:perishbody"
   ],
   "eggGroups": [
@@ -72,7 +73,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "cursola",
@@ -210,5 +211,10 @@
     "legacy:snore"
   ],
   "preEvolution": "corsola galarian",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "rocky",
+    "sandy",
+    "watery"
+  ]
 }

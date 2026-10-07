@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "innerfocus",
+    "innerfocus",
     "h:infiltrator"
   ],
   "eggGroups": [
@@ -50,6 +51,9 @@
   },
   "behaviour": {
     "moving": {
+      "walk": {
+        "walkSpeed": 0.2
+      },
       "swim": {
         "avoidsWater": true
       },
@@ -67,7 +71,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "swoobat",
@@ -243,5 +247,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "rocky"
   ]
 }

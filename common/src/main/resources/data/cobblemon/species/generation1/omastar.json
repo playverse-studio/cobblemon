@@ -69,7 +69,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "omastar",
@@ -248,5 +248,8 @@
     },
     "seats": [],
     "behaviour": null
-  }
+  },
+  "nestTypes": [
+    "watery"
+  ]
 }

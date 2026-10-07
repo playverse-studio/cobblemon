@@ -66,7 +66,16 @@
       "willDefendOwner": true,
       "willFlee": false
     },
-    "fireImmune": true
+    "fireImmune": true,
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "heatmor alpha",
+          "tier": 1
+        }
+      ]
+    }
   },
   "drops": {
     "amount": 3,
@@ -203,5 +212,10 @@
     "legacy:swagger",
     "legacy:toxic"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "fiery",
+    "grassy",
+    "rocky"
+  ]
 }

@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "watercompaction",
+    "watercompaction",
     "h:sandveil"
   ],
   "eggGroups": [
@@ -192,8 +193,12 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
+        {
+          "pokemon": "sandygast alpha",
+          "tier": 1
+        },
         {
           "pokemon": "palossand",
           "tier": 1
@@ -218,5 +223,8 @@
       "drowsyChance": 0.0033,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "sandy"
+  ]
 }

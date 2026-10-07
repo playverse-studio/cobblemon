@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "technician",
+    "technician",
     "h:technician"
   ],
   "eggGroups": [
@@ -201,6 +202,9 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3
     }
   }
 }

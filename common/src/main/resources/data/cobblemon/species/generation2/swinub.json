@@ -58,7 +58,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "6",
+      "maxSize": 6,
       "toleratedLeaders": [
         {
           "pokemon": "swinub",
@@ -228,5 +228,11 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "grassy",
+    "icy",
+    "sandy",
+    "shroomy"
   ]
 }

@@ -198,7 +198,13 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "3"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "mienshao",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
@@ -214,5 +220,9 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "rocky"
+  ]
 }

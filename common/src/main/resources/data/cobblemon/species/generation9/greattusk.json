@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "protosynthesis",
+    "protosynthesis",
     "h:protosynthesis"
   ],
   "eggGroups": [
@@ -142,7 +143,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "greattusk",

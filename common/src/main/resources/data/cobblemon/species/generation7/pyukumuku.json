@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "innardsout",
+    "innardsout",
     "h:unaware"
   ],
   "eggGroups": [
@@ -68,6 +69,15 @@
     },
     "combat": {
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "pyukumuku alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -139,5 +149,8 @@
     "legacy:confide",
     "legacy:doubleteam"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "watery"
+  ]
 }

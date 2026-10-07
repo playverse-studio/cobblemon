@@ -18,6 +18,7 @@
   ],
   "abilities": [
     "unseenfist",
+    "unseenfist",
     "h:unseenfist"
   ],
   "eggGroups": [
@@ -456,7 +457,7 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "3"
+      "maxSize": 3
     },
     "moving": {
       "swim": {

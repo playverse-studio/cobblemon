@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "myceliummight",
+    "myceliummight",
     "h:myceliummight"
   ],
   "eggGroups": [
@@ -166,7 +167,7 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "morelull",
@@ -219,5 +220,8 @@
     "combat": {
       "willDefendOwner": true
     }
-  }
+  },
+  "nestTypes": [
+    "shroomy"
+  ]
 }

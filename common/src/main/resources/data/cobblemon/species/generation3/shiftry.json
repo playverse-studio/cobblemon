@@ -266,7 +266,13 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "6"
+      "maxSize": 6,
+      "toleratedLeaders": [
+        {
+          "pokemon": "shiftry alpha",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
@@ -282,5 +288,10 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "leafy",
+    "grassy",
+    "twiggy"
+  ]
 }

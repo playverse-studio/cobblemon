@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "torrent",
+    "torrent",
     "h:protean"
   ],
   "eggGroups": [
@@ -65,7 +66,13 @@
       }
     },
     "herd": {
-      "maxSize": "5"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "greninja alpha",
+          "tier": 1
+        }
+      ]
     },
     "combat": {
       "willDefendSelf": true,
@@ -245,6 +252,7 @@
       ],
       "abilities": [
         "battlebond",
+        "battlebond",
         "h:battlebond"
       ],
       "eggGroups": [
@@ -271,6 +279,7 @@
       ],
       "abilities": [
         "battlebond",
+        "battlebond",
         "h:battlebond"
       ],
       "eggGroups": [
@@ -290,7 +299,13 @@
       "battleOnly": true,
       "behaviour": {
         "herd": {
-          "maxSize": "6"
+          "maxSize": 6,
+          "toleratedLeaders": [
+            {
+              "pokemon": "greninja alpha",
+              "tier": 1
+            }
+          ]
         },
         "moving": {
           "swim": {
@@ -311,5 +326,8 @@
         }
       }
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

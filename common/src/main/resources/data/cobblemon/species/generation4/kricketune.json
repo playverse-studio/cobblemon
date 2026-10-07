@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "swarm",
+    "swarm",
     "h:technician"
   ],
   "eggGroups": [
@@ -66,7 +67,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "kricketune",
@@ -196,5 +197,11 @@
     "legacy:toxic"
   ],
   "preEvolution": "kricketot",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "leafy",
+    "grassy",
+    "shroomy",
+    "watery"
+  ]
 }

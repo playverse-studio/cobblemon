@@ -18,6 +18,7 @@
   ],
   "abilities": [
     "terashift",
+    "terashift",
     "h:terashift"
   ],
   "eggGroups": [
@@ -160,6 +161,7 @@
       ],
       "abilities": [
         "terashell",
+        "terashell",
         "h:terashell"
       ],
       "baseStats": {
@@ -198,6 +200,9 @@
         "resting": {
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
+        },
+        "herd": {
+          "maxSize": 3
         }
       },
       "lightingData": {
@@ -223,6 +228,7 @@
         "stellar-form"
       ],
       "abilities": [
+        "teraformzero",
         "teraformzero",
         "h:teraformzero"
       ],
@@ -263,6 +269,9 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 2
     }
   },
   "lightingData": {

@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "blaze",
+    "blaze",
     "h:libero"
   ],
   "eggGroups": [
@@ -65,7 +66,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "7",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
           "pokemon": "cinderace",
@@ -238,5 +239,10 @@
       "evolutions": [],
       "battleOnly": true
     }
+  ],
+  "nestTypes": [
+    "fiery",
+    "grassy",
+    "icy"
   ]
 }

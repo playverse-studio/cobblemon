@@ -11,7 +11,15 @@
       "behaviours": [
         "cobblemon:core",
         "cobblemon:pokemon_battles",
-        "cobblemon:pokemon_base_senses"
+        "cobblemon:pokemon_base_senses",
+        "cobblemon:pokemon_combat"
+      ]
+    },
+    {
+      "type": "apply_behaviours",
+      "condition": "!q.entity.is_in_party && (q.entity.is_wild || q.entity.is_pastured)",
+      "behaviours": [
+        "cobblemon:pokemon_breeding"
       ]
     },
     {
@@ -44,6 +52,12 @@
     },
     {
       "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_walk_out_of_water"
+      ]
+    },
+    {
+      "type": "apply_behaviours",
       "condition": "q.entity.behaviour.moving.walk.avoids_land",
       "behaviours": [
         "cobblemon:pokemon_move_into_water"
@@ -55,13 +69,6 @@
       "behaviours": [
         "cobblemon:pokemon_jump_out_of_water"
       ]
-    },
-    {
-      "type": "add_tasks_to_activity",
-      "activity": "minecraft:idle",
-      "tasksByPriority": {
-        "0": [ "pokemon_wander_control" ]
-      }
     },
     {
       "type": "apply_behaviours",

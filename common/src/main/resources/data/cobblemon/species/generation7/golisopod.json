@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "emergencyexit",
+    "emergencyexit",
     "h:emergencyexit"
   ],
   "eggGroups": [
@@ -66,11 +67,15 @@
       }
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
-          "pokemon": "golisopod",
+          "pokemon": "golisopod mega=false",
           "tier": 1
+        },
+        {
+          "pokemon": "golisopod mega",
+          "tier": 2
         }
       ]
     },
@@ -231,5 +236,10 @@
     "legacy:toxic"
   ],
   "preEvolution": "wimpod",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "rocky",
+    "sandy",
+    "watery"
+  ]
 }

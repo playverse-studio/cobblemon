@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "soulheart",
+    "soulheart",
     "h:soulheart"
   ],
   "eggGroups": [
@@ -239,6 +240,9 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3
     }
   }
 }

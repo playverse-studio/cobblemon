@@ -264,7 +264,13 @@
   },
   "behaviour": {
     "herd": {
-      "maxSize": "4"
+      "maxSize": 4,
+      "toleratedLeaders": [
+        {
+          "pokemon": "machamp alpha",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
@@ -280,5 +286,8 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

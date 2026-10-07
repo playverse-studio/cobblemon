@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "overgrow",
+    "overgrow",
     "h:bulletproof"
   ],
   "eggGroups": [
@@ -55,15 +56,19 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "quilladin",
           "tier": 1
         },
         {
-          "pokemon": "chesnaught",
+          "pokemon": "chesnaught mega=false",
           "tier": 2
+        },
+        {
+          "pokemon": "chesnaught mega",
+          "tier": 3
         }
       ]
     },
@@ -247,5 +252,10 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "leafy",
+    "grassy",
+    "twiggy"
   ]
 }

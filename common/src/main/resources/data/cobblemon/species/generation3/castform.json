@@ -16,6 +16,7 @@
   ],
   "abilities": [
     "forecast",
+    "forecast",
     "h:forecast"
   ],
   "eggGroups": [
@@ -68,6 +69,15 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "castform alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -186,7 +196,7 @@
         "cobblemon.species.castform-sunny.desc"
       ],
       "labels": [
-        "gen4"
+        "gen3"
       ],
       "aspects": [
         "sunny-form"
@@ -223,8 +233,23 @@
         "combat": {
           "willDefendOwner": true
         },
-        "fireImmune": true
-      }
+        "fireImmune": true,
+        "herd": {
+          "maxSize": 3,
+          "toleratedLeaders": [
+            {
+              "pokemon": "castform alpha",
+              "tier": 1
+            }
+          ]
+        }
+      },
+      "nestTypes": [
+        "grassy",
+        "icy",
+        "sandy",
+        "watery"
+      ]
     },
     {
       "name": "Rainy",
@@ -236,7 +261,7 @@
         "cobblemon.species.castform-rainy.desc"
       ],
       "labels": [
-        "gen4"
+        "gen3"
       ],
       "aspects": [
         "rainy-form"
@@ -251,7 +276,13 @@
         ]
       },
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "nestTypes": [
+        "grassy",
+        "icy",
+        "sandy",
+        "watery"
+      ]
     },
     {
       "name": "Snowy",
@@ -263,7 +294,7 @@
         "cobblemon.species.castform-snowy.desc"
       ],
       "labels": [
-        "gen4"
+        "gen3"
       ],
       "aspects": [
         "snowy-form"
@@ -278,7 +309,19 @@
         ]
       },
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "nestTypes": [
+        "grassy",
+        "icy",
+        "sandy",
+        "watery"
+      ]
     }
+  ],
+  "nestTypes": [
+    "grassy",
+    "icy",
+    "sandy",
+    "watery"
   ]
 }

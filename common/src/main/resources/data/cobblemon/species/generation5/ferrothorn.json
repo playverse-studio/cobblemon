@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "ironbarbs",
+    "ironbarbs",
     "h:anticipation"
   ],
   "eggGroups": [
@@ -71,6 +72,15 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "ferrothorn alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -212,5 +222,9 @@
     "legacy:swagger"
   ],
   "preEvolution": "ferroseed",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "rocky"
+  ]
 }

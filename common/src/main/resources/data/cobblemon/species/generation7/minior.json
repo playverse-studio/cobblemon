@@ -17,6 +17,7 @@
   ],
   "abilities": [
     "shieldsdown",
+    "shieldsdown",
     "h:shieldsdown"
   ],
   "eggGroups": [
@@ -62,7 +63,7 @@
       }
     },
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "minior",
@@ -222,7 +223,10 @@
       },
       "baseExperienceYield": 154,
       "catchRate": 30,
-      "evolutions": []
+      "evolutions": [],
+      "nestTypes": [
+        "rocky"
+      ]
     }
   ],
   "drops": {
@@ -237,5 +241,8 @@
   "lightingData": {
     "lightLevel": 8,
     "liquidGlowMode": "BOTH"
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

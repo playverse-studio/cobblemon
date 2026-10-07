@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "overgrow",
+    "overgrow",
     "h:protean"
   ],
   "eggGroups": [
@@ -69,7 +70,13 @@
       "avoidedByPhantom": true
     },
     "herd": {
-      "maxSize": "5"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "meowscarada alpha",
+          "tier": 1
+        }
+      ]
     },
     "combat": {
       "willDefendSelf": true,
@@ -212,5 +219,9 @@
     "tutor:worryseed"
   ],
   "preEvolution": "floragato",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "leafy",
+    "grassy"
+  ]
 }

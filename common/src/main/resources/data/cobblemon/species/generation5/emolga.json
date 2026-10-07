@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "static",
+    "static",
     "h:motordrive"
   ],
   "eggGroups": [
@@ -64,6 +65,15 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "emolga alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -177,5 +187,8 @@
     "legacy:swagger",
     "legacy:toxic"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "twiggy"
+  ]
 }

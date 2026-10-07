@@ -65,7 +65,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "lopunny mega=false",
@@ -286,6 +286,7 @@
       ],
       "abilities": [
         "scrappy",
+        "scrappy",
         "h:scrappy"
       ],
       "baseStats": {
@@ -302,7 +303,7 @@
       "battleOnly": true,
       "behaviour": {
         "herd": {
-          "maxSize": "6",
+          "maxSize": 6,
           "toleratedLeaders": [
             {
               "pokemon": "lopunny mega",
@@ -324,7 +325,15 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "twiggy"
+      ]
     }
+  ],
+  "nestTypes": [
+    "grassy",
+    "twiggy"
   ]
 }

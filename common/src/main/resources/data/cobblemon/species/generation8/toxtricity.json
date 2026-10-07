@@ -327,7 +327,12 @@
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "rocky",
+        "sandy"
+      ]
     },
     {
       "name": "Gmax",
@@ -497,7 +502,13 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "3"
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "toxtricity alpha",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
@@ -517,5 +528,10 @@
   "lightingData": {
     "lightLevel": 10,
     "liquidGlowMode": "BOTH"
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "rocky",
+    "sandy"
+  ]
 }

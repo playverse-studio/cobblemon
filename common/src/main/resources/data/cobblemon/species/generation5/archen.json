@@ -17,6 +17,7 @@
   "aspects": [],
   "abilities": [
     "defeatist",
+    "defeatist",
     "h:defeatist"
   ],
   "eggGroups": [
@@ -69,7 +70,7 @@
       }
     },
     "herd": {
-      "maxSize": "6",
+      "maxSize": 6,
       "toleratedLeaders": [
         {
           "pokemon": "archen",
@@ -229,5 +230,9 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "rocky",
+    "twiggy"
   ]
 }

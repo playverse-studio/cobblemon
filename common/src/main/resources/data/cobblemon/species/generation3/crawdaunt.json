@@ -72,6 +72,15 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "crawdaunt alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "moves": [
@@ -214,5 +223,8 @@
     "special:watersport"
   ],
   "preEvolution": "corphish",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "watery"
+  ]
 }

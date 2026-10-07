@@ -60,8 +60,12 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
+        {
+          "pokemon": "octillery alpha",
+          "tier": 1
+        },
         {
           "pokemon": "remoraid",
           "tier": 1
@@ -271,5 +275,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

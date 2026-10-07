@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "sheerforce",
+    "sheerforce",
     "h:heavymetal"
   ],
   "eggGroups": [
@@ -64,7 +65,7 @@
       }
     },
     "herd": {
-      "maxSize": "7",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
           "pokemon": "copperajah",
@@ -229,5 +230,10 @@
       "evolutions": [],
       "battleOnly": true
     }
+  ],
+  "nestTypes": [
+    "grassy",
+    "rocky",
+    "sandy"
   ]
 }

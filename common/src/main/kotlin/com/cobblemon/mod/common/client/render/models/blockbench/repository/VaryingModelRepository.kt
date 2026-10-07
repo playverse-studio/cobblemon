@@ -16,9 +16,15 @@ import com.cobblemon.mod.common.client.render.ModelLayer
 import com.cobblemon.mod.common.client.render.ModelVariationSet
 import com.cobblemon.mod.common.client.render.SpriteType
 import com.cobblemon.mod.common.client.render.VaryingRenderableResolver
-import com.cobblemon.mod.common.client.render.models.blockbench.*
+import com.cobblemon.mod.common.client.render.models.blockbench.JsonModelAdapter
+import com.cobblemon.mod.common.client.render.models.blockbench.LocatorAccess
+import com.cobblemon.mod.common.client.render.models.blockbench.PosableModel
+import com.cobblemon.mod.common.client.render.models.blockbench.PosableState
+import com.cobblemon.mod.common.client.render.models.blockbench.PoseAdapter
+import com.cobblemon.mod.common.client.render.models.blockbench.TexturedModel
 import com.cobblemon.mod.common.client.render.models.blockbench.bedrock.animation.BedrockAnimationRepository
 import com.cobblemon.mod.common.client.render.models.blockbench.blockentity.BlockEntityModel
+import com.cobblemon.mod.common.client.render.models.blockbench.egg.EggModel
 import com.cobblemon.mod.common.client.render.models.blockbench.fossil.FossilModel
 import com.cobblemon.mod.common.client.render.models.blockbench.pokeball.AncientPokeBallModel
 import com.cobblemon.mod.common.client.render.models.blockbench.pokeball.BeastBallModel
@@ -80,6 +86,7 @@ object VaryingModelRepository {
         "poke_balls",
         "generic",
         "block_entities",
+        "eggs"
     )
 
     val poserDirectories: List<Pair<String, Class<out PosableModel>>> = listOf(
@@ -90,6 +97,7 @@ object VaryingModelRepository {
         "bedrock/npcs/posers" to PosableModel::class.java,
         "bedrock/poke_balls/posers" to PosableModel::class.java,
         "bedrock/generic/posers" to PosableModel::class.java,
+        "bedrock/eggs/posers" to EggModel::class.java,
     )
 
     val variationDirectories: List<String> = listOf(
@@ -117,6 +125,7 @@ object VaryingModelRepository {
             .registerTypeAdapter(PosableModel::class.java, JsonModelAdapter(::PosableModel))
             .registerTypeAdapter(PokemonPosableModel::class.java, JsonModelAdapter(::PokemonPosableModel))
             .registerTypeAdapter(FossilModel::class.java, JsonModelAdapter(::FossilModel))
+            .registerTypeAdapter(EggModel::class.java, JsonModelAdapter(::EggModel))
             .registerTypeAdapter(BlockEntityModel::class.java, JsonModelAdapter(::BlockEntityModel))
             .registerTypeAdapter(Pose::class.java, PoseAdapter { JsonModelAdapter.model!! })
             .registerTypeAdapter(ModelPartTransformation::class.java, ModelPartTransformationAdapter)
@@ -153,7 +162,7 @@ object VaryingModelRepository {
         // Faster to deserialize during asset load rather than rerunning this every time a poser is constructed.
         val jsonObject = gson.fromJson(json, JsonObject::class.java)
         return {
-            var boneName = jsonObject.getAsJsonPrimitive("rootBone")
+            val boneName = jsonObject.getAsJsonPrimitive("rootBone")
             JsonModelAdapter.modelPart = if (boneName != null && it.children[boneName.asString] != null) it.children[boneName.asString] else it.children[fileName] ?: it.children.entries.filter { LocatorAccess.PREFIX !in it.key }.first().value
             gson.fromJson(jsonObject, poserClass).also {
                 it.poses.forEach { (poseName, pose) -> pose.poseName = poseName }
@@ -224,17 +233,9 @@ object VaryingModelRepository {
         inbuilt("metapod", ::MetapodModel)
         inbuilt("butterfree", ::ButterfreeModel)
         inbuilt("weedle", ::WeedleModel)
-        inbuilt("kakuna", ::KakunaModel)
         inbuilt("beedrill", ::BeedrillModel)
-        inbuilt("rattata", ::RattataModel)
         inbuilt("raticate", ::RaticateModel)
-        inbuilt("rattata_alolan", ::RattataAlolanModel)
         inbuilt("raticate_alolan", ::RaticateAlolanModel)
-        inbuilt("pidgey", ::PidgeyModel)
-        inbuilt("pidgeotto", ::PidgeottoModel)
-        inbuilt("diglett", ::DiglettModel)
-        inbuilt("dugtrio", ::DugtrioModel)
-        inbuilt("zubat", ::ZubatModel)
         inbuilt("krabby", ::KrabbyModel)
         inbuilt("paras", ::ParasModel)
         inbuilt("mankey", ::MankeyModel)
@@ -249,10 +250,7 @@ object VaryingModelRepository {
         inbuilt("machop", ::MachopModel)
         inbuilt("machoke", ::MachokeModel)
         inbuilt("machamp", ::MachampModel)
-        inbuilt("arbok", ::ArbokModel)
-        inbuilt("chansey", ::ChanseyModel)
         inbuilt("cubone", ::CuboneModel)
-        inbuilt("ditto", ::DittoModel)
         inbuilt("dodrio", ::DodrioModel)
         inbuilt("doduo", ::DoduoModel)
         inbuilt("electabuzz", ::ElectabuzzModel)
@@ -262,14 +260,10 @@ object VaryingModelRepository {
         inbuilt("farfetchd_galarian", ::FarfetchdGalarianModel)
         inbuilt("gengar", ::GengarModel)
         inbuilt("geodude", ::GeodudeModel)
-        inbuilt("golbat", ::GolbatModel)
         inbuilt("golduck", ::GolduckModel)
         inbuilt("golem", ::GolemModel)
-        inbuilt("graveler", ::GravelerModel)
-        inbuilt("growlithe", ::GrowlitheModel)
         inbuilt("hitmonchan", ::HitmonchanModel)
         inbuilt("hitmonlee", ::HitmonleeModel)
-        inbuilt("jynx", ::JynxModel)
         inbuilt("kabuto", ::KabutoModel)
         inbuilt("kabutops", ::KabutopsModel)
         inbuilt("koffing", ::KoffingModel)
@@ -278,12 +272,7 @@ object VaryingModelRepository {
         inbuilt("marowak", ::MarowakModel)
         inbuilt("meowth", ::MeowthModel)
         inbuilt("nidoqueen", ::NidoqueenModel)
-        inbuilt("nidoranf", ::NidoranfModel)
-        inbuilt("nidoranm", ::NidoranmModel)
-        inbuilt("nidorina", ::NidorinaModel)
         inbuilt("nidorino", ::NidorinoModel)
-        inbuilt("omanyte", ::OmanyteModel)
-        inbuilt("omastar", ::OmastarModel)
         inbuilt("persian", ::PersianModel)
         inbuilt("pinsir", ::PinsirModel)
         inbuilt("poliwag", ::PoliwagModel)
@@ -291,18 +280,14 @@ object VaryingModelRepository {
         inbuilt("ponyta", ::PonytaModel)
         inbuilt("psyduck", ::PsyduckModel)
         inbuilt("rapidash", ::RapidashModel)
-        inbuilt("sandshrew", ::SandshrewModel)
         inbuilt("sandslash", ::SandslashModel)
         inbuilt("tangela", ::TangelaModel)
-        inbuilt("tentacool", ::TentacoolModel)
         inbuilt("venomoth", ::VenomothModel)
         inbuilt("venonat", ::VenonatModel)
         inbuilt("elekid", ::ElekidModel)
-        inbuilt("smoochum", ::SmoochumModel)
         inbuilt("hitmontop", ::HitmontopModel)
         inbuilt("electivire", ::ElectivireModel)
         inbuilt("tangrowth", ::TangrowthModel)
-        inbuilt("blissey", ::BlisseyModel)
         inbuilt("piloswine", ::PiloswineModel)
         inbuilt("quagsire", ::QuagsireModel)
         inbuilt("swinub", ::SwinubModel)
@@ -310,7 +295,6 @@ object VaryingModelRepository {
         inbuilt("wooper_paldean", ::WooperPaldeanModel)
         inbuilt("yanma", ::YanmaModel)
         inbuilt("bibarel", ::BibarelModel)
-        inbuilt("bidoof", ::BidoofModel)
         inbuilt("buneary", ::BunearyModel)
         inbuilt("lopunny", ::LopunnyModel)
         inbuilt("mamoswine", ::MamoswineModel)
@@ -329,14 +313,8 @@ object VaryingModelRepository {
         inbuilt("sizzlipede", ::SizzlipedeModel)
         inbuilt("kleavor", ::KleavorModel)
         inbuilt("pyukumuku", ::PyukumukuModel)
-        inbuilt("deerling", ::DeerlingModel)
-        inbuilt("sawsbuck", ::SawsbuckModel)
-        inbuilt("sableye", ::SableyeModel)
         inbuilt("natu", ::NatuModel)
         inbuilt("xatu", ::XatuModel)
-        inbuilt("nacli", :: NacliModel)
-        inbuilt("naclstack", :: NaclstackModel)
-        inbuilt("garganacl", ::GarganaclModel)
         inbuilt("milcery", :: MilceryModel)
         inbuilt("turtwig", :: TurtwigModel)
         inbuilt("grotle", :: GrotleModel)
@@ -356,7 +334,6 @@ object VaryingModelRepository {
         inbuilt("lotad", :: LotadModel)
         inbuilt("lombre", :: LombreModel)
         inbuilt("ludicolo", :: LudicoloModel)
-        inbuilt("golett", :: GolettModel)
         inbuilt("stantler", :: StantlerModel)
         inbuilt("bergmite", :: BergmiteModel)
         inbuilt("avalugg", :: AvaluggModel)
@@ -365,7 +342,6 @@ object VaryingModelRepository {
         inbuilt("whismur", :: WhismurModel)
         inbuilt("loudred", :: LoudredModel)
         inbuilt("exploud", :: ExploudModel)
-        inbuilt("luvdisc", :: LuvdiscModel)
         inbuilt("cryogonal", :: CryogonalModel)
         inbuilt("pumpkaboo", :: PumpkabooModel)
         inbuilt("gourgeist", :: GourgeistModel)
@@ -378,7 +354,6 @@ object VaryingModelRepository {
         inbuilt("kricketot", ::KricketotModel)
         inbuilt("kricketune", ::KricketuneModel)
         inbuilt("durant", ::DurantModel)
-        inbuilt("mawile", ::MawileModel)
         inbuilt("walkingwake", ::WalkingwakeModel)
         inbuilt("ironleaves", ::IronleavesModel)
         inbuilt("miltank", ::MiltankModel)
@@ -388,8 +363,6 @@ object VaryingModelRepository {
         inbuilt("grookey", ::GrookeyModel)
         inbuilt("thwackey", ::ThwackeyModel)
         inbuilt("rillaboom", ::RillaboomModel)
-        inbuilt("oshawott", ::OshawottModel)
-        inbuilt("dewott", ::DewottModel)
         inbuilt("samurott", ::SamurottModel)
         inbuilt("snivy", ::SnivyModel)
         inbuilt("servine", ::ServineModel)
@@ -398,7 +371,6 @@ object VaryingModelRepository {
         inbuilt("magcargo", ::MagcargoModel)
         inbuilt("slugma_shiny", ::SlugmaShinyModel)
         inbuilt("magcargo_shiny", ::MagcargoShinyModel)
-        inbuilt("chinchou", ::ChinchouModel)
         inbuilt("clamperl", ::ClamperlModel)
         inbuilt("huntail", ::HuntailModel)
         inbuilt("gorebyss", ::GorebyssModel)
@@ -406,11 +378,8 @@ object VaryingModelRepository {
         inbuilt("mudbray", ::MudbrayModel)
         inbuilt("comfey", ::ComfeyModel)
         inbuilt("tandemaus", ::TandemausModel)
-        inbuilt("maushold", ::MausholdModel)
-        inbuilt("mausholdfour", ::MausholdfourModel)
         inbuilt("fidough", ::FidoughModel)
         inbuilt("dachsbun", ::DachsbunModel)
-        inbuilt("chatot", ::ChatotModel)
         inbuilt("gligar", ::GligarModel)
         inbuilt("gliscor", ::GliscorModel)
         inbuilt("poochyena", ::PoochyenaModel)
@@ -437,8 +406,6 @@ object VaryingModelRepository {
         inbuilt("sirfetchd", ::SirfetchdModel)
         inbuilt("duskull", ::DuskullModel)
         inbuilt("dusclops", ::DusclopsModel)
-        inbuilt("glimmet", ::GlimmetModel)
-        inbuilt("glimmora", ::GlimmoraModel)
         inbuilt("bonsly", ::BonslyModel)
         inbuilt("sudowoodo", ::SudowoodoModel)
         inbuilt("cetoddle", ::CetoddleModel)
@@ -455,8 +422,6 @@ object VaryingModelRepository {
         inbuilt("roggenrola", ::RoggenrolaModel)
         inbuilt("boldore", ::BoldoreModel)
         inbuilt("gigalith", ::GigalithModel)
-        inbuilt("yamask", ::YamaskModel)
-        inbuilt("cofagrigus", ::CofagrigusModel)
         inbuilt("mareep", ::MareepModel)
         inbuilt("flaaffy", ::FlaaffyModel)
         inbuilt("ampharos", ::AmpharosModel)
@@ -502,21 +467,16 @@ object VaryingModelRepository {
         inbuilt("phantump", ::PhantumpModel)
         inbuilt("totodile", ::TotodileModel)
         inbuilt("croconaw", ::CroconawModel)
-        inbuilt("feraligatr", ::FeraligatrModel)
         inbuilt("cyndaquil", ::CyndaquilModel)
         inbuilt("quilava", ::QuilavaModel)
         inbuilt("typhlosion", ::TyphlosionModel)
         inbuilt("chikorita", ::ChikoritaModel)
         inbuilt("bayleef", ::BayleefModel)
         inbuilt("meganium", ::MeganiumModel)
-        inbuilt("fletchling", ::FletchlingModel)
-        inbuilt("fletchinder", ::FletchinderModel)
-        inbuilt("talonflame", ::TalonflameModel)
         inbuilt("crabrawler", ::CrabrawlerModel)
         inbuilt("crabominable", ::CrabominableModel)
         inbuilt("wimpod", ::WimpodModel)
         inbuilt("golisopod", ::GolisopodModel)
-        inbuilt("shedinja", ::ShedinjaModel)
         inbuilt("ralts", ::RaltsModel)
         inbuilt("kirlia", ::KirliaModel)
         inbuilt("gardevoir", ::GardevoirModel)
@@ -538,12 +498,10 @@ object VaryingModelRepository {
         inbuilt("arctozolt", ::ArctozoltModel)
         inbuilt("dracozolt", ::DracozoltModel)
         inbuilt("shieldon", ::ShieldonModel)
-        inbuilt("cranidos", ::CranidosModel)
         inbuilt("tyrunt", ::TyruntModel)
         inbuilt("anorith", ::AnorithModel)
         inbuilt("armaldo", ::ArmaldoModel)
         inbuilt("archen", ::ArchenModel)
-        inbuilt("archeops", ::ArcheopsModel)
         inbuilt("aron", ::AronModel)
         inbuilt("lairon", ::LaironModel)
         inbuilt("aggron", ::AggronModel)
@@ -564,8 +522,6 @@ object VaryingModelRepository {
         inbuilt("lilligant", ::LilligantModel)
         inbuilt("petilil_hisui_bias", ::PetililHisuiBiasModel)
         inbuilt("lilligant_hisuian", ::LilligantHisuianModel)
-        inbuilt("darumaka", ::DarumakaModel)
-        inbuilt("turtonator", ::TurtonatorModel)
         inbuilt("cufant", ::CufantModel)
         inbuilt("copperajah", ::CopperajahModel)
         inbuilt("budew", ::BudewModel)
@@ -579,18 +535,11 @@ object VaryingModelRepository {
         inbuilt("beartic", ::BearticModel)
         inbuilt("dreepy", ::DreepyModel)
         inbuilt("drakloak", ::DrakloakModel)
-        inbuilt("diglett_alolan", ::DiglettAlolanModel)
-        inbuilt("dugtrio_alolan", ::DugtrioAlolanModel)
         inbuilt("makuhita", ::MakuhitaModel)
         inbuilt("hariyama", ::HariyamaModel)
         inbuilt("alomomola", ::AlomomolaModel)
         inbuilt("carbink", ::CarbinkModel)
-        inbuilt("goomy", ::GoomyModel)
         inbuilt("goomy_hisui_bias", ::GoomyHisuiBiasModel)
-        inbuilt("sliggoo", ::SliggooModel)
-        inbuilt("sliggoo_hisuian", ::SliggooHisuianModel)
-        inbuilt("goodra", ::GoodraModel)
-        inbuilt("goodra_hisuian", ::GoodraHisuianModel)
         inbuilt("salandit", ::SalanditModel)
         inbuilt("salazzle", ::SalazzleModel)
         inbuilt("jangmo-o", ::JangmoOModel)
@@ -600,13 +549,10 @@ object VaryingModelRepository {
         inbuilt("vibrava", ::VibravaModel)
         inbuilt("larvitar", ::LarvitarModel)
         inbuilt("pupitar", ::PupitarModel)
-        inbuilt("tyranitar", ::TyranitarModel)
         inbuilt("impidimp", ::ImpidimpModel)
         inbuilt("morgrem", ::MorgremModel)
         inbuilt("grimmsnarl", ::GrimmsnarlModel)
         inbuilt("klefki", ::KlefkiModel)
-        inbuilt("oshawott_hisui_bias", ::OshawottHisuiBiasModel)
-        inbuilt("dewott_hisui_bias", ::DewottHisuiBiasModel)
         inbuilt("samurott_hisuian", ::SamurottHisuianModel)
         inbuilt("cyndaquil_hisui_bias", ::CyndaquilHisuiBiasModel)
         inbuilt("quilava_hisui_bias", ::QuilavaHisuiBiasModel)
@@ -656,8 +602,7 @@ object VaryingModelRepository {
         }
 
         variations.values.forEach { it.initialize(this) }
-
-        Cobblemon.LOGGER.info("Loaded $variationCount variations.")
+        LOGGER.info("Loaded $variationCount variations.")
     }
 
     fun registerModels(resourceManager: ResourceManager) {
@@ -674,11 +619,11 @@ object VaryingModelRepository {
 
         }
 
-        Cobblemon.LOGGER.info("Loaded $models models.")
+        LOGGER.info("Loaded $models models.")
     }
 
     fun reload(resourceManager: ResourceManager) {
-        Cobblemon.LOGGER.info("Loading varying Bedrock assets...")
+        LOGGER.info("Loading varying Bedrock assets...")
         this.variations.clear()
         this.posers.clear()
         registerModels(resourceManager)

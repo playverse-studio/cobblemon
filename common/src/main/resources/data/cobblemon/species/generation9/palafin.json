@@ -17,6 +17,7 @@
   ],
   "abilities": [
     "zerotohero",
+    "zerotohero",
     "h:zerotohero"
   ],
   "eggGroups": [
@@ -61,7 +62,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "palafin hero=false",
@@ -238,7 +239,7 @@
           }
         },
         "herd": {
-          "maxSize": "9",
+          "maxSize": 9,
           "toleratedLeaders": [
             {
               "pokemon": "palafin hero",
@@ -363,7 +364,13 @@
         "tutor:zenheadbutt"
       ],
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "nestTypes": [
+        "watery"
+      ]
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

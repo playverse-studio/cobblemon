@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "justified",
+    "justified",
     "h:justified"
   ],
   "eggGroups": [
@@ -171,7 +172,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "cobalion",

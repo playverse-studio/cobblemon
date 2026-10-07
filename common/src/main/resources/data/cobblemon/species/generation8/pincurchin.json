@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "lightningrod",
+    "lightningrod",
     "h:electricsurge"
   ],
   "eggGroups": [
@@ -71,6 +72,9 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 2
     }
   },
   "moves": [
@@ -156,5 +160,8 @@
     "legacy:round",
     "legacy:snore"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "watery"
+  ]
 }

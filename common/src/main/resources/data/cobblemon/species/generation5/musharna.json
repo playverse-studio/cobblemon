@@ -65,7 +65,13 @@
       "avoidedByPhantom": true
     },
     "herd": {
-      "maxSize": "5"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "musharna",
+          "tier": 1
+        }
+      ]
     },
     "resting": {
       "depth": "comatose",
@@ -213,5 +219,8 @@
     "legacy:toxic"
   ],
   "preEvolution": "munna",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy"
+  ]
 }

@@ -73,6 +73,15 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "stunfisk alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -222,6 +231,7 @@
       ],
       "abilities": [
         "mimicry",
+        "mimicry",
         "h:mimicry"
       ],
       "baseStats": {
@@ -347,8 +357,24 @@
           "willDefendSelf": true,
           "willDefendOwner": true,
           "willFlee": false
+        },
+        "herd": {
+          "maxSize": 3,
+          "toleratedLeaders": [
+            {
+              "pokemon": "stunfisk alpha",
+              "tier": 1
+            }
+          ]
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "watery"
+      ]
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "levitate",
+    "levitate",
     "h:levitate"
   ],
   "eggGroups": [
@@ -61,7 +62,7 @@
       }
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "haunter",
@@ -265,5 +266,9 @@
       ],
       "requirements": []
     }
+  ],
+  "nestTypes": [
+    "grassy",
+    "rocky"
   ]
 }

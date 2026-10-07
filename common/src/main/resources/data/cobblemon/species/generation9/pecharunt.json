@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "poisonpuppeteer",
+    "poisonpuppeteer",
     "h:poisonpuppeteer"
   ],
   "eggGroups": [
@@ -96,7 +97,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 3,
       "toleratedLeaders": [
         {
           "pokemon": "pecharunt",

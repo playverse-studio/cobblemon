@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "baddreams",
+    "baddreams",
     "h:baddreams"
   ],
   "eggGroups": [
@@ -220,6 +221,9 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3
     }
   }
 }

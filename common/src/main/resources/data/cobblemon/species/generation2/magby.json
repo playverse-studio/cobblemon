@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "flamebody",
+    "flamebody",
     "h:vitalspirit"
   ],
   "eggGroups": [
@@ -192,7 +193,7 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
         {
           "pokemon": "magby",

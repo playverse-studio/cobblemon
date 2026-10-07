@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "blaze",
+    "blaze",
     "h:magician"
   ],
   "eggGroups": [
@@ -59,7 +60,13 @@
       }
     },
     "herd": {
-      "maxSize": "5"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "delphox alpha",
+          "tier": 1
+        }
+      ]
     },
     "resting": {
       "times": [
@@ -257,5 +264,11 @@
     "legacy:toxic"
   ],
   "preEvolution": "braixen",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "fiery",
+    "grassy",
+    "sandy",
+    "twiggy"
+  ]
 }

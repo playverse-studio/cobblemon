@@ -18,6 +18,7 @@
   "aspects": [],
   "abilities": [
     "pressure",
+    "pressure",
     "h:regenerator"
   ],
   "eggGroups": [
@@ -94,18 +95,10 @@
     },
     "seats": [
       {
-        "offset": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        }
+        "locator": "seat_1"
       },
       {
-        "offset": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        }
+        "locator": "seat_2"
       }
     ]
   },
@@ -177,7 +170,6 @@
     "tm:laserfocus",
     "tm:lightscreen",
     "tm:mysticalfire",
-    "tm:naturalgift",
     "tm:ominouswind",
     "tm:overheat",
     "tm:pluck",
@@ -272,7 +264,7 @@
   "evolutions": [],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 3,
       "toleratedLeaders": [
         {
           "pokemon": "hooh",

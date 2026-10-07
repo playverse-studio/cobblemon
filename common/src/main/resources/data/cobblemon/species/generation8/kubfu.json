@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "innerfocus",
+    "innerfocus",
     "h:innerfocus"
   ],
   "eggGroups": [
@@ -149,8 +150,12 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
+        {
+          "pokemon": "kubfu alpha",
+          "tier": 1
+        },
         {
           "pokemon": "urshifu",
           "tier": 1

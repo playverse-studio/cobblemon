@@ -57,7 +57,13 @@
       }
     },
     "herd": {
-      "maxSize": "7"
+      "maxSize": 7,
+      "toleratedLeaders": [
+        {
+          "pokemon": "aggron alpha",
+          "tier": 1
+        }
+      ]
     },
     "resting": {
       "times": [
@@ -302,6 +308,7 @@
       ],
       "abilities": [
         "filter",
+        "filter",
         "h:filter"
       ],
       "baseStats": {
@@ -318,7 +325,7 @@
       "battleOnly": true,
       "behaviour": {
         "herd": {
-          "maxSize": "8"
+          "maxSize": 8
         },
         "resting": {
           "times": [
@@ -339,7 +346,13 @@
           "willFlee": false
         },
         "fireImmune": true
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     }
+  ],
+  "nestTypes": [
+    "rocky"
   ]
 }

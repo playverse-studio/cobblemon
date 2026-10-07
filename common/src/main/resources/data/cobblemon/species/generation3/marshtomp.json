@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "torrent",
+    "torrent",
     "h:damp"
   ],
   "eggGroups": [
@@ -57,8 +58,12 @@
       }
     },
     "herd": {
-      "maxSize": "3",
+      "maxSize": 5,
       "toleratedLeaders": [
+        {
+          "pokemon": "marshtomp alpha",
+          "tier": 1
+        },
         {
           "pokemon": "swampert mega=false",
           "tier": 1
@@ -252,5 +257,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

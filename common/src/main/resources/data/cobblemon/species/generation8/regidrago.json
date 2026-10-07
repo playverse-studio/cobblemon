@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "dragonsmaw",
+    "dragonsmaw",
     "h:dragonsmaw"
   ],
   "eggGroups": [
@@ -50,7 +51,7 @@
   },
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
         {
           "pokemon": "regigigas",

@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "overgrow",
+    "overgrow",
     "h:unburden"
   ],
   "eggGroups": [
@@ -56,7 +57,13 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "5"
+      "maxSize": 7,
+      "toleratedLeaders": [
+        {
+          "pokemon": "sceptile alpha",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
@@ -176,7 +183,6 @@
     "tm:magicalleaf",
     "tm:megakick",
     "tm:megapunch",
-    "tm:naturalgift",
     "tm:naturepower",
     "tm:outrage",
     "tm:poweruppunch",
@@ -284,6 +290,7 @@
       ],
       "abilities": [
         "lightningrod",
+        "lightningrod",
         "h:lightningrod"
       ],
       "baseStats": {
@@ -300,7 +307,7 @@
       "battleOnly": true,
       "behaviour": {
         "herd": {
-          "maxSize": "6"
+          "maxSize": 8
         },
         "moving": {
           "swim": {
@@ -316,7 +323,16 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "twiggy"
+      ]
     }
+  ],
+  "nestTypes": [
+    "leafy",
+    "grassy",
+    "twiggy"
   ]
 }

@@ -17,6 +17,7 @@
   ],
   "abilities": [
     "naturalcure",
+    "naturalcure",
     "h:naturalcure"
   ],
   "eggGroups": [
@@ -83,7 +84,6 @@
     "tm:lastresort",
     "tm:leafstorm",
     "tm:magicalleaf",
-    "tm:naturalgift",
     "tm:naturepower",
     "tm:ominouswind",
     "tm:petalblizzard",
@@ -170,6 +170,7 @@
       ],
       "abilities": [
         "serenegrace",
+        "serenegrace",
         "h:serenegrace"
       ],
       "baseStats": {
@@ -228,7 +229,6 @@
         "tm:lastresort",
         "tm:leafstorm",
         "tm:magicalleaf",
-        "tm:naturalgift",
         "tm:naturepower",
         "tm:ominouswind",
         "tm:petalblizzard",
@@ -282,7 +282,7 @@
       "battleOnly": false,
       "behaviour": {
         "herd": {
-          "maxSize": "6",
+          "maxSize": 6,
           "toleratedLeaders": [
             {
               "pokemon": "shaymin sky=false",
@@ -317,7 +317,7 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "6",
+      "maxSize": 6,
       "toleratedLeaders": [
         {
           "pokemon": "shaymin sky",

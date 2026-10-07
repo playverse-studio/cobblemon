@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "shedskin",
+    "shedskin",
     "h:friendguard"
   ],
   "eggGroups": [
@@ -62,6 +63,19 @@
       "willSleepOnBed": true,
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
+    },
+    "herd": {
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "spewpa alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "vivillon alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -126,7 +140,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivilloncontinental",
@@ -153,7 +178,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonelegant",
@@ -180,7 +216,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonfancy",
@@ -203,7 +250,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillongarden",
@@ -230,7 +288,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonhighplains",
@@ -253,7 +322,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonicysnow",
@@ -280,7 +360,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonjungle",
@@ -307,7 +398,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonmarine",
@@ -334,7 +436,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonmeadow",
@@ -361,7 +474,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonmodern",
@@ -380,7 +504,18 @@
           "variant": "structure",
           "structureCondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonmonsoon",
@@ -407,7 +542,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonocean",
@@ -434,7 +580,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonpolar",
@@ -457,7 +614,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonriver",
@@ -484,7 +652,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonsandstorm",
@@ -511,7 +690,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonsavanna",
@@ -538,7 +728,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonsun",
@@ -561,7 +762,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillontundra",
@@ -588,7 +800,18 @@
           "variant": "structure",
           "structureAnticondition": "#minecraft:village"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivilloninferno",
@@ -607,7 +830,18 @@
           "variant": "biome",
           "biomeCondition": "#cobblemon:evolution/vivillon/inferno"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonvoid",
@@ -626,7 +860,18 @@
           "variant": "biome",
           "biomeCondition": "#cobblemon:evolution/vivillon/void"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonforsaken",
@@ -645,7 +890,18 @@
           "variant": "biome",
           "biomeCondition": "#cobblemon:evolution/vivillon/forsaken"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     },
     {
       "id": "spewpa_vivillonpokeball",
@@ -662,9 +918,24 @@
         },
         {
           "variant": "advancement",
-          "requiredAdvancement": "cobblemon:catch_all_vivillon"
+          "requiredAdvancement": "cobblemon:catching/collect_all_vivillon"
         }
-      ]
+      ],
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "evolution",
+            "item": "cobblemon:shed_shell",
+            "percentage": 100.0,
+            "requirements": []
+          }
+        ]
+      }
     }
+  ],
+  "nestTypes": [
+    "leafy",
+    "grassy"
   ]
 }

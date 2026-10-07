@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "torrent",
+    "torrent",
     "h:shellarmor"
   ],
   "eggGroups": [
@@ -64,7 +65,7 @@
       }
     },
     "herd": {
-      "maxSize": "7",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
           "pokemon": "samurott",
@@ -254,6 +255,7 @@
       ],
       "abilities": [
         "torrent",
+        "torrent",
         "h:sharpness"
       ],
       "baseStats": {
@@ -306,14 +308,19 @@
         "tm:aerialace",
         "tm:airslash",
         "tm:aquatail",
+        "tm:assurance",
         "tm:avalanche",
         "tm:blizzard",
         "tm:bodyslam",
         "tm:brickbreak",
+        "tm:brine",
         "tm:bulldoze",
         "tm:chillingwater",
+        "tm:covet",
+        "tm:cut",
         "tm:darkpulse",
         "tm:dig",
+        "tm:dive",
         "tm:drillrun",
         "tm:encore",
         "tm:endure",
@@ -325,6 +332,7 @@
         "tm:furycutter",
         "tm:gigaimpact",
         "tm:grassknot",
+        "tm:hail",
         "tm:helpinghand",
         "tm:hydrocannon",
         "tm:hydropump",
@@ -342,6 +350,7 @@
         "tm:razorshell",
         "tm:rest",
         "tm:retaliate",
+        "tm:revenge",
         "tm:rocksmash",
         "tm:scaryface",
         "tm:screech",
@@ -365,11 +374,14 @@
         "tm:waterpledge",
         "tm:waterpulse",
         "tm:whirlpool",
+        "tm:workup",
         "tm:xscissor",
         "tutor:aerialace",
         "tutor:aquatail",
         "tutor:bulldoze",
+        "tutor:covet",
         "tutor:darkpulse",
+        "tutor:dive",
         "tutor:drillrun",
         "tutor:falseswipe",
         "tutor:flipturn",
@@ -416,7 +428,13 @@
       "battleOnly": false,
       "behaviour": {
         "herd": {
-          "maxSize": "7"
+          "maxSize": 7,
+          "toleratedLeaders": [
+            {
+              "pokemon": "samurott alpha",
+              "tier": 1
+            }
+          ]
         },
         "moving": {
           "swim": {
@@ -432,7 +450,15 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
-      }
+      },
+      "nestTypes": [
+        "rocky",
+        "watery"
+      ]
     }
+  ],
+  "nestTypes": [
+    "rocky",
+    "watery"
   ]
 }

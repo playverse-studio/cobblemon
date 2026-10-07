@@ -17,6 +17,7 @@
   "aspects": [],
   "abilities": [
     "battlearmor",
+    "battlearmor",
     "h:swiftswim"
   ],
   "eggGroups": [
@@ -66,7 +67,13 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "5"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "armaldo alpha",
+          "tier": 1
+        }
+      ]
     },
     "combat": {
       "willDefendSelf": true,
@@ -213,5 +220,8 @@
     "legacy:toxic"
   ],
   "preEvolution": "anorith",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "watery"
+  ]
 }

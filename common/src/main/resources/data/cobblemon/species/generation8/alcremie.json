@@ -17,6 +17,7 @@
   ],
   "abilities": [
     "sweetveil",
+    "sweetveil",
     "h:aromaveil"
   ],
   "eggGroups": [
@@ -65,7 +66,7 @@
       }
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "slurpuff",
@@ -355,5 +356,8 @@
       "evolutions": [],
       "battleOnly": true
     }
+  ],
+  "nestTypes": [
+    "grassy"
   ]
 }

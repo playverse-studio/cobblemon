@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "shadowtag",
+    "shadowtag",
     "h:telepathy"
   ],
   "eggGroups": [
@@ -63,7 +64,13 @@
       }
     },
     "herd": {
-      "maxSize": "3"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "wobbuffet",
+          "tier": 1
+        }
+      ]
     },
     "resting": {
       "times": [
@@ -101,5 +108,9 @@
     "special:tickle"
   ],
   "preEvolution": "wynaut",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "rocky"
+  ]
 }

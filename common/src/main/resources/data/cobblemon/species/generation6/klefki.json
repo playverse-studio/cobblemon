@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "prankster",
+    "prankster",
     "h:magician"
   ],
   "eggGroups": [
@@ -73,6 +74,15 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "klefki alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -184,5 +194,8 @@
     "legacy:swagger",
     "legacy:toxic"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy"
+  ]
 }

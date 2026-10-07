@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "serenegrace",
+    "serenegrace",
     "h:serenegrace"
   ],
   "eggGroups": [
@@ -237,6 +238,9 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 3
     }
   }
 }

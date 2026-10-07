@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "sandveil",
+    "sandveil",
     "h:sandrush"
   ],
   "eggGroups": [
@@ -54,7 +55,7 @@
   "behaviour": {
     "moving": {
       "walk": {
-        "walkSpeed": 0.29
+        "walkSpeed": 0.2
       },
       "swim": {
         "avoidsWater": true
@@ -69,6 +70,19 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 2,
+      "toleratedLeaders": [
+        {
+          "pokemon": "sandshrew alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "sandslash alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -274,6 +288,7 @@
       ],
       "abilities": [
         "snowcloak",
+        "snowcloak",
         "h:slushrush"
       ],
       "baseStats": {
@@ -448,6 +463,19 @@
         },
         "combat": {
           "willDefendOwner": true
+        },
+        "herd": {
+          "maxSize": 2,
+          "toleratedLeaders": [
+            {
+              "pokemon": "sandshrew alpha",
+              "tier": 1
+            },
+            {
+              "pokemon": "sandslash alpha",
+              "tier": 1
+            }
+          ]
         }
       },
       "drops": {
@@ -470,7 +498,15 @@
             "percentage": 2.5
           }
         ]
-      }
+      },
+      "nestTypes": [
+        "icy",
+        "rocky"
+      ]
     }
+  ],
+  "nestTypes": [
+    "rocky",
+    "sandy"
   ]
 }

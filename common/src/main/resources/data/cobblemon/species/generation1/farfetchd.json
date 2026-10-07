@@ -74,7 +74,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "farfetchd galarian=false",
@@ -278,6 +278,7 @@
       ],
       "abilities": [
         "steadfast",
+        "steadfast",
         "h:scrappy"
       ],
       "baseStats": {
@@ -408,8 +409,12 @@
       "battleOnly": false,
       "behaviour": {
         "herd": {
-          "maxSize": "9",
+          "maxSize": 4,
           "toleratedLeaders": [
+            {
+              "pokemon": "farfetchd alpha",
+              "tier": 1
+            },
             {
               "pokemon": "farfetchd galarian",
               "tier": 1
@@ -438,7 +443,14 @@
           "willDefendOwner": true,
           "willFlee": false
         }
-      }
+      },
+      "nestTypes": [
+        "twiggy"
+      ]
     }
+  ],
+  "nestTypes": [
+    "twiggy",
+    "watery"
   ]
 }

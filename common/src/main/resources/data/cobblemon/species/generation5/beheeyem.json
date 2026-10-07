@@ -70,7 +70,7 @@
       }
     },
     "herd": {
-      "maxSize": "3",
+      "maxSize": 3,
       "toleratedLeaders": [
         {
           "pokemon": "beheeyem",
@@ -235,5 +235,8 @@
     "legacy:toxic"
   ],
   "preEvolution": "elgyem",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "rocky"
+  ]
 }

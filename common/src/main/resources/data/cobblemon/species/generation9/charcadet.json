@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "flashfire",
+    "flashfire",
     "h:flamebody"
   ],
   "eggGroups": [
@@ -70,7 +71,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "charcadet",
@@ -181,5 +182,9 @@
   "lightingData": {
     "lightLevel": 7,
     "liquidGlowMode": "LAND"
-  }
+  },
+  "nestTypes": [
+    "fiery",
+    "rocky"
+  ]
 }

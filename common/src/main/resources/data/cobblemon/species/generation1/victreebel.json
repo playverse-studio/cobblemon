@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "chlorophyll",
+    "chlorophyll",
     "h:gluttony"
   ],
   "eggGroups": [
@@ -71,6 +72,15 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 6,
+      "toleratedLeaders": [
+        {
+          "pokemon": "victreebel alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -143,7 +153,6 @@
     "tm:leechlife",
     "tm:lunge",
     "tm:magicalleaf",
-    "tm:naturalgift",
     "tm:naturepower",
     "tm:poisonjab",
     "tm:pounce",
@@ -213,5 +222,8 @@
     "special:teeterdance"
   ],
   "preEvolution": "weepinbell",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy"
+  ]
 }

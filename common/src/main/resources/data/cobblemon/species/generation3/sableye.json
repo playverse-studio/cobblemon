@@ -84,6 +84,15 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "sableye alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -147,7 +156,6 @@
     "tm:brickbreak",
     "tm:bulkup",
     "tm:calmmind",
-    "tm:captivate",
     "tm:confuseray",
     "tm:cut",
     "tm:darkpulse",
@@ -333,6 +341,7 @@
       ],
       "abilities": [
         "magicbounce",
+        "magicbounce",
         "h:magicbounce"
       ],
       "baseStats": {
@@ -364,8 +373,17 @@
           "willDefendSelf": true,
           "willDefendOwner": true,
           "willFlee": false
+        },
+        "herd": {
+          "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     }
+  ],
+  "nestTypes": [
+    "rocky"
   ]
 }

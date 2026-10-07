@@ -53,7 +53,7 @@
       "avoidedBySkeleton": true
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "manectric mega=false",
@@ -228,6 +228,7 @@
       ],
       "abilities": [
         "intimidate",
+        "intimidate",
         "h:intimidate"
       ],
       "baseStats": {
@@ -244,7 +245,7 @@
       "battleOnly": true,
       "behaviour": {
         "herd": {
-          "maxSize": "6",
+          "maxSize": 6,
           "toleratedLeaders": [
             {
               "pokemon": "manectric mega",
@@ -269,7 +270,13 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
-      }
+      },
+      "nestTypes": [
+        "grassy"
+      ]
     }
+  ],
+  "nestTypes": [
+    "grassy"
   ]
 }

@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "overgrow",
+    "overgrow",
     "h:grassysurge"
   ],
   "eggGroups": [
@@ -210,7 +211,7 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "7",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
           "pokemon": "rillaboom",
@@ -232,5 +233,9 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "leafy",
+    "twiggy"
+  ]
 }

@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "sandstream",
+    "sandstream",
     "h:sandforce"
   ],
   "eggGroups": [
@@ -58,7 +59,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "hippowdon",
@@ -206,5 +207,8 @@
     "legacy:weatherball"
   ],
   "preEvolution": "hippopotas",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "sandy"
+  ]
 }

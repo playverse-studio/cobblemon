@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "overgrow",
+    "overgrow",
     "h:chlorophyll"
   ],
   "eggGroups": [
@@ -68,15 +69,23 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
-          "pokemon": "venusaur mega=false",
+          "pokemon": "bulbasaur alpha",
           "tier": 1
         },
         {
-          "pokemon": "venusaur mega",
+          "pokemon": "ivysaur",
+          "tier": 1
+        },
+        {
+          "pokemon": "venusaur mega=false",
           "tier": 2
+        },
+        {
+          "pokemon": "venusaur mega",
+          "tier": 3
         }
       ]
     },
@@ -237,5 +246,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "grassy"
   ]
 }

@@ -70,6 +70,15 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "pinsir alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -222,6 +231,7 @@
       ],
       "abilities": [
         "aerilate",
+        "aerilate",
         "h:aerilate"
       ],
       "baseStats": {
@@ -256,8 +266,19 @@
           "willDefendSelf": true,
           "willDefendOwner": true,
           "willFlee": false
+        },
+        "herd": {
+          "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "shroomy"
+      ]
     }
+  ],
+  "nestTypes": [
+    "grassy",
+    "shroomy"
   ]
 }

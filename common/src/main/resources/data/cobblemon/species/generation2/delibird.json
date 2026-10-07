@@ -61,7 +61,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "delibird",
@@ -227,5 +227,9 @@
     "legacy:toxic",
     "special:happyhour"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "rocky",
+    "twiggy"
+  ]
 }

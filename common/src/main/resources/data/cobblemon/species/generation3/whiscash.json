@@ -60,7 +60,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "whiscash",
@@ -221,5 +221,8 @@
     "legacy:uproar"
   ],
   "preEvolution": "barboach",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "watery"
+  ]
 }

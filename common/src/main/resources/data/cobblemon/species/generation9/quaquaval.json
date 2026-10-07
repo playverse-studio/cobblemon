@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "torrent",
+    "torrent",
     "h:moxie"
   ],
   "eggGroups": [
@@ -60,7 +61,7 @@
       }
     },
     "herd": {
-      "maxSize": "7",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
           "pokemon": "quaquaval",
@@ -194,5 +195,9 @@
     "tutor:waterpulse"
   ],
   "preEvolution": "quaxwell",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "twiggy",
+    "watery"
+  ]
 }

@@ -59,7 +59,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "toucannon",
@@ -202,5 +202,9 @@
     "legacy:toxic"
   ],
   "preEvolution": "trumbeak",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "leafy",
+    "twiggy"
+  ]
 }

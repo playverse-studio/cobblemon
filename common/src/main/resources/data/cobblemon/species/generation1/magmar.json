@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "flamebody",
+    "flamebody",
     "h:vitalspirit"
   ],
   "eggGroups": [
@@ -216,8 +217,12 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "3",
+      "maxSize": 3,
       "toleratedLeaders": [
+        {
+          "pokemon": "magmar alpha",
+          "tier": 1
+        },
         {
           "pokemon": "magmortar",
           "tier": 1
@@ -244,5 +249,9 @@
   "lightingData": {
     "lightLevel": 9,
     "liquidGlowMode": "LAND"
-  }
+  },
+  "nestTypes": [
+    "fiery",
+    "rocky"
+  ]
 }

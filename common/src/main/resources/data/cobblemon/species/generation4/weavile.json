@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "pressure",
+    "pressure",
     "h:pickpocket"
   ],
   "eggGroups": [
@@ -62,7 +63,7 @@
       }
     },
     "herd": {
-      "maxSize": "7",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
           "pokemon": "weavile",
@@ -282,5 +283,9 @@
     "legacy:whirlpool"
   ],
   "preEvolution": "sneasel",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "icy"
+  ]
 }

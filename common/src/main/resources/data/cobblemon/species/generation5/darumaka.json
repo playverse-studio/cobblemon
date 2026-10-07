@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "hustle",
+    "hustle",
     "h:innerfocus"
   ],
   "eggGroups": [
@@ -69,7 +70,7 @@
       }
     },
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "darumaka",
@@ -344,7 +345,7 @@
       "battleOnly": false,
       "behaviour": {
         "herd": {
-          "maxSize": "4",
+          "maxSize": 4,
           "toleratedLeaders": [
             {
               "pokemon": "darumaka",
@@ -369,7 +370,17 @@
         "combat": {
           "willDefendOwner": true
         }
-      }
+      },
+      "nestTypes": [
+        "icy",
+        "rocky"
+      ]
     }
+  ],
+  "nestTypes": [
+    "fiery",
+    "grassy",
+    "rocky",
+    "sandy"
   ]
 }

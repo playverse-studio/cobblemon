@@ -19,6 +19,7 @@
   ],
   "abilities": [
     "pressure",
+    "pressure",
     "h:telepathy"
   ],
   "eggGroups": [
@@ -212,6 +213,7 @@
       ],
       "abilities": [
         "levitate",
+        "levitate",
         "h:levitate"
       ],
       "baseStats": {
@@ -384,6 +386,9 @@
           "willDefendSelf": true,
           "willDefendOwner": true,
           "willFlee": false
+        },
+        "herd": {
+          "maxSize": 4
         }
       }
     }
@@ -408,6 +413,9 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 3
     }
   }
 }

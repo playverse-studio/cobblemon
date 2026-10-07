@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "waterveil",
+    "waterveil",
     "h:waterveil"
   ],
   "eggGroups": [
@@ -59,7 +60,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "finizen",
@@ -180,5 +181,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

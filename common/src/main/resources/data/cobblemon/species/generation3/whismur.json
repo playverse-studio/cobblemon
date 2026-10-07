@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "soundproof",
+    "soundproof",
     "h:rattled"
   ],
   "eggGroups": [
@@ -51,7 +52,7 @@
   "behaviour": {
     "dampensVibrations": true,
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "whismur",
@@ -219,5 +220,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "rocky"
   ]
 }

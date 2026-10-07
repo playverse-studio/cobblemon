@@ -17,6 +17,7 @@
   ],
   "abilities": [
     "schooling",
+    "schooling",
     "h:schooling"
   ],
   "eggGroups": [
@@ -63,7 +64,7 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "goldeen",
@@ -260,7 +261,7 @@
           }
         },
         "herd": {
-          "maxSize": "9",
+          "maxSize": 9,
           "toleratedLeaders": [
             {
               "pokemon": "manaphy",
@@ -279,7 +280,13 @@
         }
       },
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "nestTypes": [
+        "watery"
+      ]
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

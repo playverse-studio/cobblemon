@@ -73,7 +73,7 @@
       }
     },
     "herd": {
-      "maxSize": "7",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
           "pokemon": "togetic",
@@ -300,5 +300,8 @@
       "requirements": [],
       "requiredContext": "cobblemon:shiny_stone"
     }
+  ],
+  "nestTypes": [
+    "twiggy"
   ]
 }

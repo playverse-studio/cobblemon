@@ -17,6 +17,7 @@
   "aspects": [],
   "abilities": [
     "torrent",
+    "torrent",
     "h:shellarmor"
   ],
   "eggGroups": [
@@ -66,7 +67,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "oshawott",
@@ -265,5 +266,9 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "rocky",
+    "watery"
   ]
 }

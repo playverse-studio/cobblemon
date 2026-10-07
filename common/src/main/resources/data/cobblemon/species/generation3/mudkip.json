@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "torrent",
+    "torrent",
     "h:damp"
   ],
   "eggGroups": [
@@ -60,7 +61,7 @@
       }
     },
     "herd": {
-      "maxSize": "2",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "mudkip",
@@ -240,5 +241,8 @@
         }
       ]
     }
+  ],
+  "nestTypes": [
+    "watery"
   ]
 }

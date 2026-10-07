@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "flashfire",
+    "flashfire",
     "h:weakarmor"
   ],
   "eggGroups": [
@@ -68,7 +69,17 @@
       }
     },
     "herd": {
-      "maxSize": "9"
+      "maxSize": 9,
+      "toleratedLeaders": [
+        {
+          "pokemon": "armarouge alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "ceruledge alpha",
+          "tier": 1
+        }
+      ]
     },
     "combat": {
       "willDefendSelf": true,
@@ -198,5 +209,9 @@
   "lightingData": {
     "lightLevel": 10,
     "liquidGlowMode": "LAND"
-  }
+  },
+  "nestTypes": [
+    "fiery",
+    "rocky"
+  ]
 }

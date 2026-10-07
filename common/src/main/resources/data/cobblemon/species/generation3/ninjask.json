@@ -16,6 +16,7 @@
   "aspects": [],
   "abilities": [
     "speedboost",
+    "speedboost",
     "h:infiltrator"
   ],
   "eggGroups": [
@@ -77,7 +78,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "ninjask",
@@ -215,5 +216,10 @@
         "percentage": 5.0
       }
     ]
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "rocky",
+    "shroomy"
+  ]
 }

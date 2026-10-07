@@ -65,7 +65,7 @@
       "canLook": false
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "xatu",
@@ -247,5 +247,8 @@
     "legacy:toxic"
   ],
   "preEvolution": "natu",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "twiggy"
+  ]
 }

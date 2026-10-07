@@ -69,11 +69,13 @@ object PokemonBrain {
         SensorType.NEAREST_LIVING_ENTITIES,
         SensorType.HURT_BY,
         SensorType.NEAREST_PLAYERS,
+        CobblemonSensors.ALPHA_LEVEL_MATCHING,
         CobblemonSensors.POKEMON_DISTURBANCE,
         CobblemonSensors.POKEMON_DEFEND_OWNER,
         CobblemonSensors.POKEMON_DROWSY,
         CobblemonSensors.POKEMON_ADULT,
         SensorType.IS_IN_WATER,
+        CobblemonSensors.NEARBY_GROWABLE_CROPS,
         CobblemonSensors.NEARBY_GROWABLE_CROPS,
         CobblemonSensors.NEARBY_BEE_HIVE,
         CobblemonSensors.NEARBY_FLOWER,
@@ -160,6 +162,7 @@ object PokemonBrain {
             ImmutableSet.of(Pair.of(MemoryModuleType.LOOK_TARGET, MemoryStatus.VALUE_PRESENT))
         )
 
+
         brain.setCoreActivities(setOf(Activity.CORE))
         brain.setDefaultActivity(Activity.IDLE)
         brain.useDefaultActivity()
@@ -192,6 +195,8 @@ object PokemonBrain {
         CobblemonMemories.NEARBY_GROWABLE_CROPS,
         MemoryModuleType.AVOID_TARGET,
         CobblemonMemories.POKEMON_SLEEPING,
+        CobblemonMemories.POKEMON_SLEEPING,
+    //    CobblemonMemories.RECENTLY_ATE_GRASS,
         CobblemonMemories.HIVE_LOCATION,
         CobblemonMemories.HIVE_COOLDOWN,
         CobblemonMemories.NEARBY_FLOWER,
@@ -246,14 +251,14 @@ object PokemonBrain {
 //        add(0 toDF EatGrassTask())
         add(0 toDF AttackAngryAtTask.create())
 //        add(0 toDF MoveToOwnerTask.create(completionRange = 4, maxDistance = 14F, teleportDistance = 24F))
-        add(0 toDF WalkTowardsParentSpeciesTask.create(ADULT_FOLLOW_RANGE, 0.4f))
+//        add(0 toDF WalkTowardsParentSpeciesTask.create(ADULT_FOLLOW_RANGE, 0.4f))
         if (pokemon.form.behaviour.combat.willDefendOwner) {
             add(0 toDF DefendOwnerTask.create())
         }
         add(0 toDF SwapActivityTask.possessing(MemoryModuleType.ATTACK_TARGET, Activity.FIGHT))
         add(0 toDF SwapActivityTask.possessing(MemoryModuleType.AVOID_TARGET, Activity.AVOID))
-
-//        add(0 toDF HuntPlayerTask()) // commenting this out to test other things
+        //        add(0 toDF HuntPlayerTask()) // commenting this out to test other things
+        //add(0 toDF GuardNestTask.create())
         add(1 toDF FertilizerTask())
 
         if (pokemon.species.primaryType.name.equals("fire", true)) {

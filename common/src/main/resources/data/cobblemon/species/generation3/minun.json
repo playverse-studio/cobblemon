@@ -15,6 +15,7 @@
   "aspects": [],
   "abilities": [
     "minus",
+    "minus",
     "h:voltabsorb"
   ],
   "eggGroups": [
@@ -210,7 +211,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "6",
+      "maxSize": 6,
       "toleratedLeaders": [
         {
           "pokemon": "pikachu",
@@ -233,5 +234,8 @@
     "combat": {
       "willDefendOwner": true
     }
-  }
+  },
+  "nestTypes": [
+    "grassy"
+  ]
 }
