@@ -161,3 +161,7 @@ transitive-accessible class net/minecraft/client/sounds/LoopingAudioStream$NoClo
 transitive-accessible method net/minecraft/client/sounds/LoopingAudioStream$NoCloseBuffer <init> (Ljava/io/InputStream;)V
 
 transitive-accessible field com/mojang/blaze3d/audio/Channel QUEUED_BUFFER_COUNT I
+
+transitive-accessible method net/minecraft/world/level/block/BaseEntityBlock createTickerHelper (Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/world/level/block/entity/BlockEntityTicker;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;
+
+transitive-accessible class net/minecraft/server/level/ServerPlayer$RespawnPosAngle
