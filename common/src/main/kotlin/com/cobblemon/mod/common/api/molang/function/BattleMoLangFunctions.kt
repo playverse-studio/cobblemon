@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.api.molang.function
 
 import com.bedrockk.molang.runtime.MoParams
+import com.bedrockk.molang.runtime.struct.VariableStruct
 import com.bedrockk.molang.runtime.value.DoubleValue
 import com.bedrockk.molang.runtime.value.StringValue
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle
@@ -19,7 +20,9 @@ object BattleMoLangFunctions : AbstractMoLangFunctionHolder<PokemonBattle>() {
     override fun PokemonBattle.moLangFunctions(): MutableMap<String, (MoParams) -> Any> {
         val battle = this
         val functions = hashMapOf<String, (MoParams) -> Any>()
+        val variables = VariableStruct()
 
+        functions["variables"] = { variables }
         functions["environment"] = { battle.runtime.environment }
         functions["battle_id"] = { StringValue(battle.battleId.toString()) }
         functions["battle_type"] = { StringValue(battle.format.toString()) }
