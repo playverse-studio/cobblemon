@@ -10,6 +10,7 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
+import com.cobblemon.mod.common.api.ai.booleanVariable
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.ai.resolveBoolean
 import com.cobblemon.mod.common.api.ai.resolveInt
@@ -29,6 +30,10 @@ class Cry(
     val atEntities: Boolean,
     val atRandom: Boolean
 ) : Objective {
+    companion object {
+        const val CRY_CATEGORY = "pokemon_cries"
+    }
+
     var remainingCooldownTicks = ((cooldownTicks - variation)..(cooldownTicks + variation)).random()
 
     override fun getDescription(entity: LivingEntity) = when {
@@ -83,12 +88,12 @@ class Cry(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (remainingCooldownTicks > 0) {
+        if (entity !is PokemonEntity) {
+            return ObjectiveStatus.INVALID
+        } else if (remainingCooldownTicks > 0) {
             remainingCooldownTicks--
             return ObjectiveStatus.INACTIVE
         }
-
-        entity as PokemonEntity
 
         if (entity.isBattling) return ObjectiveStatus.BLOCKED
 
@@ -111,8 +116,8 @@ class Cry(
     class Config : ObjectiveConfig {
         val cooldownTicks = createVariable("400")
         val variation = createVariable("200")
-        val atEntities = createVariable("false")
-        val atRandom = createVariable("false")
+        val atEntities = booleanVariable(CRY_CATEGORY, "cries_at_entities",false).asExpressible()
+        val atRandom = booleanVariable(CRY_CATEGORY, "cries_at_random",false).asExpressible()
 
         override fun getVariables(
             entity: LivingEntity,
@@ -128,6 +133,5 @@ class Cry(
             atEntities.resolveBoolean(ctx.runtime),
             atRandom.resolveBoolean(ctx.runtime)
         )
-
     }
 }

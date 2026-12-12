@@ -576,6 +576,11 @@ class CobblemonConfig {
         it.addFunction("despawner_max_age_ticks") { DoubleValue(despawnerMaxAgeTicks) }
         it.addFunction("monitor_alpha_rate") { DoubleValue(monitorAlphaRate) }
         it.addFunction("monitor_shiny_rate") { DoubleValue(monitorShinyRate) }
+        it.addFunction("type_gem_max_connected") { DoubleValue(typeGemMaxConnected) }
+        it.addFunction("type_gem_min_growth") { DoubleValue(typeGemMinGrowth) }
+        it.addFunction("type_gem_growth_chance") { DoubleValue(typeGemGrowthChance) }
+        it.addFunction("type_gem_initial_expansion_cycles") { DoubleValue(typeGemInitialExpansionCycles) }
+        it.addFunction("type_gem_tick_chance") { DoubleValue(typeGemTickChance) }
     }
 
     fun clone(): CobblemonConfig {

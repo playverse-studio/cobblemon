@@ -457,8 +457,12 @@
       "ai": [
         {
           "type": "apply_behaviours",
+          "variables": {
+            "cries_at_random": false,
+            "cries_at_entities": true
+          },
           "behaviours": [
-            "cobblemon:pokemon_cries_at_entities"
+            "cobblemon:pokemon_cries"
           ]
         }
       ]
@@ -644,8 +648,12 @@
       "ai": [
         {
           "type": "apply_behaviours",
+          "variables": {
+            "cries_at_random": false,
+            "cries_at_entities": true
+          },
           "behaviours": [
-            "cobblemon:pokemon_cries_at_entities"
+            "cobblemon:pokemon_cries"
           ]
         }
       ]
@@ -847,8 +855,12 @@
       "ai": [
         {
           "type": "apply_behaviours",
+          "variables": {
+            "cries_at_random": false,
+            "cries_at_entities": true
+          },
           "behaviours": [
-            "cobblemon:pokemon_cries_at_entities"
+            "cobblemon:pokemon_cries"
           ]
         }
       ]
@@ -864,9 +876,13 @@
   "ai": [
     {
       "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": false,
+        "cries_at_entities": true
+      },
       "behaviours": [
-        "cobblemon:pokemon_rams",
-        "cobblemon:pokemon_cries_at_entities"
+        "cobblemon:pokemon_cries",
+        "cobblemon:pokemon_rams"
       ]
     }
   ]

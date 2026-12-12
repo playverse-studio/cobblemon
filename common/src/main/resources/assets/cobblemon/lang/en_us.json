@@ -3968,6 +3968,15 @@
   "cobblemon.behaviour.moves_in_fluid.name": "Moves In Fluid",
   "cobblemon.behaviour.moves_in_fluid.desc": "Supports moving in fluid, particularly the vertical stability while submerged",
 
+  "cobblemon.behaviour.pokemon.pokemon_cries.name": "Pokémon Cries",
+  "cobblemon.behaviour.pokemon.pokemon_cries.desc": "Allows cries at random or at entities.",
+  "cobblemon.entity.variable.cries_at_random.name": "Cries at Random",
+  "cobblemon.entity.variable.cries_at_random.desc": "Whether cries can occur randomly.",
+  "cobblemon.entity.variable.cries_at_entities.name": "Cries at Entities",
+  "cobblemon.entity.variable.cries_at_entities.desc": "Whether it will cry at other entities.",
+  "cobblemon.behaviour.pokemon.pokemon_breeding.name": "Pokémon Breeds",
+  "cobblemon.behaviour.pokemon.pokemon_breeding.desc": "Allows the Pokémon to breed with other Pokémon using nests.",
+
   "npc.sacchi.name": "Professor Sacchi",
   "cobblemon.move.pound": "Pound",
   "cobblemon.move.pound.desc": "The target is physically pounded with a long tail, a foreleg, or the like.",

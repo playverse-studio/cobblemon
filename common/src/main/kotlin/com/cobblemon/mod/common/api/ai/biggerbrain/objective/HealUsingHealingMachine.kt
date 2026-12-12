@@ -75,7 +75,6 @@ class HealUsingHealingMachine(
 
         remainingCooldownTicks = cooldownTicks
 
-
         entity as NPCEntity
 
         val party = entity.party ?: return ObjectiveStatus.INVALID // It needs a fuckin party bro

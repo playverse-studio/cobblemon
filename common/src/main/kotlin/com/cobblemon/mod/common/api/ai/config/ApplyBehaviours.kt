@@ -13,8 +13,11 @@ import com.cobblemon.mod.common.CobblemonBehaviours
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
 import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asVariables
+import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
+import com.cobblemon.mod.common.entity.MoLangScriptingEntity
 import com.cobblemon.mod.common.util.asExpression
+import com.cobblemon.mod.common.util.resolve
 import com.google.gson.annotations.SerializedName
 import com.mojang.datafixers.util.Either
 import net.minecraft.resources.ResourceLocation
@@ -22,6 +25,8 @@ import net.minecraft.world.entity.LivingEntity
 
 class ApplyBehaviours : BehaviourConfig {
     var condition: ExpressionOrEntityVariable = Either.left("true".asExpression())
+    @SerializedName("variables")
+    var variableValues = mutableMapOf<String, ExpressionLike>()
     @SerializedName("behaviours", alternate = ["behaviors"])
     val behaviours = mutableListOf<ResourceLocation>()
 
@@ -46,6 +51,12 @@ class ApplyBehaviours : BehaviourConfig {
 
     override fun configure(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext) {
         if (!checkCondition(behaviourConfigurationContext, condition)) return
+
+        if (entity is MoLangScriptingEntity) {
+            variableValues.forEach { (variableName, valueExpression) ->
+                entity.config.setDirectly(variableName, behaviourConfigurationContext.runtime.resolve(valueExpression))
+            }
+        }
 
         val applicableBehaviours = behaviours.mapNotNull {
             val resolvedBehaviour = CobblemonBehaviours.behaviours[it]
