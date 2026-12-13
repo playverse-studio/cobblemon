@@ -7415,5 +7415,12 @@
     "cobblemon.ui.pokedex.evolution.shedder.tooltip": "Ngoài ra cần một bóng chứa Pokémon và một chỗ trống trong đội hình",
     "cobblemon.ui.pokedex.evolution.or": "HOẶC",
     "key.cobblemon.ridingfreelook": "Mở góc nhìn tự do khi cưỡi Pokémon",
-    "key.cobblemon.toggleridingstatsgui": "Hiển thị giao diện chỉ số thú cưỡi"
+    "key.cobblemon.toggleridingstatsgui": "Hiển thị giao diện chỉ số thú cưỡi",
+    "cobblemon.ui.edit.habitat.spawn.weight": "Trọng số",
+    "cobblemon.ui.edit.habitat.spawn.modifiers": "Thuộc tính (vd: shiny gender=male)",
+    "cobblemon.ui.edit.habitat.spawn.phases": "Pha (vd: 1-3, 5)",
+    "cobblemon.ui.edit.habitat.spawn.level_range": "Phạm vi cấp độ (thấp nhất - cao nhất)",
+    "cobblemon.ui.edit.habitat.spawn.time_of_day": "Buổi",
+    "cobblemon.ui.edit.habitat.spawn.time_of_day.value": "Buổi: %s",
+    "cobblemon.ui.edit.habitat.spawn.time_of_day.any": "Bất kỳ"
 }
