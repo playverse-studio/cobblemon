@@ -9,17 +9,14 @@
 package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.bedrockk.molang.Expression
-import com.cobblemon.mod.common.CobblemonActivities
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementTracker
-import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
+import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.MovementTrackerFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.pokemon.status.Statuses
@@ -27,12 +24,11 @@ import com.cobblemon.mod.common.api.storage.party.PartyStore
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.pokemon.status.PersistentStatusContainer
 import com.cobblemon.mod.common.util.asExpression
-import com.cobblemon.mod.common.util.getMemorySafely
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveBoolean
-import com.mojang.datafixers.util.Either
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.ai.memory.MemoryModuleType
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.phys.AABB
 
 /**
  * Sleeps the entity.
@@ -51,11 +47,11 @@ class GoToSleep(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (brain.isFixation(fixation)) {
-            return ObjectiveStatus.FIXATED
-        } else if (brain.fixation != null) {
+        brain.checkObjectivePrerequisites<PokemonEntity>(fixation = fixation)?.let { return it }
+
+        entity as PokemonEntity
+
+        if (brain.fixation != null) {
             fixation = null
             return ObjectiveStatus.BLOCKED
         }
@@ -67,15 +63,12 @@ class GoToSleep(
         val hasSleepStatus = entity.pokemon.status?.status === Statuses.SLEEP
         if (entity.behaviour.resting.canSleep && entity.canSleepAt(entity.blockPosition().below()) || hasSleepStatus) {
             if (!hasSleepStatus) {
-                if (mainThreadRuntime.resolveBoolean(onlyFromStatus)) {
+                if (molang.resolveBoolean(onlyFromStatus)) {
                     return ObjectiveStatus.BLOCKED
                 }
                 entity.pokemon.status = PersistentStatusContainer(Statuses.SLEEP)
             }
-            entity.brain.eraseMemory(MemoryModuleType.WALK_TARGET)
-            entity.navigation.stop()
-            entity.brain.setActiveActivityToFirstValid(listOf(CobblemonActivities.POKEMON_SLEEPING_ACTIVITY))
-            entity.brain.setMemory(CobblemonMemories.POKEMON_SLEEPING, true)
+            brain.setMemory(CobblemonMemories.POKEMON_SLEEPING, true)
 
             // Become fixated
             fixation = brain.fixate(
@@ -89,20 +82,13 @@ class GoToSleep(
         return ObjectiveStatus.BLOCKED
     }
 
-
-
     class SleepFixation(
         val objective: GoToSleep,
         override val movementTracker: MovementTracker?,
     ) : EntityFixation, MovementTrackerFixation {
 
-        override fun getDescription(entity: LivingEntity): String {
-            return "Sleeping"
-        }
-        override fun tickMovementFixation(): MovementStatus? {
-            return MovementStatus.PENDING
-        }
-
+        override fun getDescription(entity: LivingEntity) = "Sleeping"
+        override fun tickMovementFixation() = MovementStatus.PENDING
         override fun canDistract(distraction: Distraction, entity: LivingEntity): Boolean {
             if (distraction.isIdleBoredom) {
                 return false
@@ -112,12 +98,32 @@ class GoToSleep(
         }
 
         override fun tick(entity: LivingEntity, brain: BiggerBrain): Boolean {
-            if (!entity.brain.getMemorySafely(CobblemonMemories.POKEMON_DROWSY).orElse(false)) {
+            if (brain.getMemory(CobblemonMemories.POKEMON_DROWSY) != true) {
                 wakeUp(entity)
                 return false
             }
+
+            entity as PokemonEntity
+
+            // Players nearby will interrupt sleep, unless sneaking or invisible
+            val nearbyPlayers = entity.level().getEntitiesOfClass(
+                Player::class.java,
+                entity.boundingBox.inflate(4.0, 2.0, 4.0)
+            )
+            val disturbedPlayer = nearbyPlayers.firstOrNull {
+                !it.isCrouching && !it.hasEffect(MobEffects.INVISIBILITY) && !it.isSpectator
+            }
+
+            if (disturbedPlayer != null) {
+                wakeUp(entity)
+                entity.lookAt(disturbedPlayer, 30.0f, 30.0f)
+
+                return false
+            }
+
             return true
         }
+
         fun wakeUp(entity: LivingEntity) {
             if (entity !is PokemonEntity) return
             val hasSleepStatus = entity.pokemon.status?.status == Statuses.SLEEP
@@ -127,29 +133,17 @@ class GoToSleep(
             if (hasSleepStatus) {
                 entity.pokemon.status = null
             }
+            entity.brain.eraseMemory(CobblemonMemories.POKEMON_DROWSY)
             entity.brain.eraseMemory(CobblemonMemories.POKEMON_SLEEPING)
-            entity.brain.useDefaultActivity()
-
         }
     }
 
     class Config : ObjectiveConfig {
-
-        val onlyFromStatus: ExpressionOrEntityVariable = Either.left("false".asExpression())
-        override fun getVariables(
-            entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ) = listOf(
-            onlyFromStatus
-        ).asVariables()
-
+        val onlyFromStatus = createVariable("false")
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) = variables(onlyFromStatus)
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ): Objective {
-            return GoToSleep(
-                onlyFromStatus = onlyFromStatus.asSimplifiedExpression(entity)
-            )
-        }
+            ctx: BehaviourConfigurationContext
+        ) = GoToSleep(onlyFromStatus = onlyFromStatus.asSimplifiedExpression(entity))
     }
 }

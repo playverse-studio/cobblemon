@@ -230,6 +230,9 @@
       ]
     },
     "moving": {
+      "walk": {
+        "walkSpeed": 0.3
+      },
       "swim": {
         "avoidsWater": true,
         "canSwimInLava": true
@@ -253,5 +256,13 @@
   "nestTypes": [
     "fiery",
     "rocky"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_avoids_rain"
+      ]
+    }
   ]
 }

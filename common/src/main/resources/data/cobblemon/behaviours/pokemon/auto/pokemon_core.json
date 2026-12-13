@@ -31,7 +31,7 @@
     },
     {
       "type": "apply_behaviours",
-      "condition": "q.entity.behaviour.resting.can_sleep",
+      "condition": "q.entity.behaviour.resting.can_sleep && !q.entity.is_in_party",
       "behaviours": [
         "cobblemon:pokemon_sleeps"
       ]
@@ -41,13 +41,6 @@
       "condition": "q.entity.behaviour.moving.swim.can_swim_in_water || q.entity.behaviour.moving.swim.can_swim_in_lava",
       "behaviours": [
         "cobblemon:moves_in_fluid"
-      ]
-    },
-    {
-      "type": "apply_behaviours",
-      "condition": "q.entity.behaviour.moving.swim.avoids_water",
-      "behaviours": [
-        "cobblemon:pokemon_move_out_of_water"
       ]
     },
     {

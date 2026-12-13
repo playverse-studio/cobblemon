@@ -73,7 +73,7 @@
         "avoidsWater": true
       },
       "fly": {
-        "canFly": true
+        "canFly": false
       }
     },
     "combat": {
@@ -352,6 +352,7 @@
     }
   },
   "nestTypes": [
-    "grassy"
+    "grassy",
+    "leafy"
   ]
 }

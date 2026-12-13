@@ -73,7 +73,8 @@
     },
     "moving": {
       "swim": {
-        "avoidsWater": true
+        "avoidsWater": true,
+        "canWalkOnWater": true
       },
       "fly": {
         "canFly": true
@@ -339,5 +340,17 @@
   "nestTypes": [
     "rocky",
     "shroomy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": false,
+        "cries_at_entities": true
+      },
+      "behaviours": [
+        "cobblemon:pokemon_cries"
+      ]
+    }
   ]
 }

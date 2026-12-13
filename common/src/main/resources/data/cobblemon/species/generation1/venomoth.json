@@ -162,7 +162,6 @@
     "tm:infestation",
     "tm:leechlife",
     "tm:lunge",
-    "tm:megadrain",
     "tm:nightshade",
     "tm:ominouswind",
     "tm:pounce",
@@ -231,6 +230,7 @@
     "legacy:frustration",
     "legacy:headbutt",
     "legacy:hiddenpower",
+    "legacy:megadrain",
     "legacy:mimic",
     "legacy:naturalgift",
     "legacy:psywave",
@@ -272,7 +272,15 @@
     }
   },
   "nestTypes": [
-    "grassy",
+    "leafy",
     "shroomy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_avoids_rain"
+      ]
+    }
   ]
 }

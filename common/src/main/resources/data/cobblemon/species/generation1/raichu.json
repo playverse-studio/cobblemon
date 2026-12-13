@@ -576,13 +576,39 @@
       "battleOnly": false,
       "nestTypes": [
         "grassy",
+        "leafy",
         "sandy",
         "twiggy"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "variables": {
+            "cries_at_random": false,
+            "cries_at_entities": true
+          },
+          "behaviours": [
+            "cobblemon:pokemon_cries"
+          ]
+        }
       ]
     }
   ],
   "nestTypes": [
     "grassy",
+    "leafy",
     "twiggy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": false,
+        "cries_at_entities": true
+      },
+      "behaviours": [
+        "cobblemon:pokemon_cries"
+      ]
+    }
   ]
 }

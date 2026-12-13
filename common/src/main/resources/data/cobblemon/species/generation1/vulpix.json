@@ -108,7 +108,12 @@
   "ai": [
     {
       "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": true,
+        "cries_at_entities": true
+      },
       "behaviours": [
+        "cobblemon:pokemon_cries",
         "cobblemon:pokemon_fox"
       ]
     }
@@ -484,7 +489,6 @@
         }
       },
       "nestTypes": [
-        "grassy",
         "icy",
         "twiggy"
       ]
@@ -492,7 +496,6 @@
   ],
   "nestTypes": [
     "fiery",
-    "grassy",
     "twiggy"
   ]
 }

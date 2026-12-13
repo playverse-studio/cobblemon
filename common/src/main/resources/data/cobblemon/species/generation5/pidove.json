@@ -222,7 +222,14 @@
     }
   ],
   "nestTypes": [
-    "leafy",
     "twiggy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_randomly_follows_players"
+      ]
+    }
   ]
 }

@@ -10,27 +10,17 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
-import com.cobblemon.mod.common.api.ai.biggerbrain.MovementTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.RegularMovementTracker
-import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.comfortDistraction
-import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.idleBoredomDistraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndMoveFixation
-import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.MovementTrackerFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.ai.resolveFloat
 import com.cobblemon.mod.common.api.ai.resolveInt
-import com.cobblemon.mod.common.entity.PoseType
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
-import com.cobblemon.mod.common.entity.pokemon.ai.PokemonMoveControl
-import com.cobblemon.mod.common.util.asExpression
-import com.mojang.datafixers.util.Either
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.behavior.EntityTracker
@@ -55,20 +45,13 @@ class WalkTowardsParent(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID // its gotta be a pokemon to have a parent species
-        } else if (brain.isFixation(fixation)) {
-            return ObjectiveStatus.FIXATED // we are already fixated on this objectives fixation
-        } else if (brain.fixation != null) {
-            fixation = null // our brain has chosen another fixation
-        }
+        // It's gotta be a pokemon to have a parent species
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            cooldownTicks = cooldownTicks--,
+            fixation = fixation
+        )?.let { return it }
 
-        // Check to see if the cooldown has been completed
-        // TODO: should cooldown checks happen first? Do we only want them ticked down
-        if (cooldownTicks > 0) {
-            cooldownTicks--
-            return ObjectiveStatus.INACTIVE
-        }
+        entity as PokemonEntity
 
         // if no trusted adult is around then the objective is inactive
         val adult = brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_ADULT) ?: return ObjectiveStatus.INACTIVE
@@ -92,35 +75,35 @@ class WalkTowardsParent(
                 distractionTypes = setOf(DistractionType.DAMAGE, DistractionType.FORCE), // We are very fine to ignore this movement if forced or hurt
                 lookingTracker = LookingTracker.forTargetEntity(entity, adult),
                 movementTracker = movementTracker,
-                onMovementComplete = { _, _ -> cooldownTicks = 60 }
+                onMovementComplete = { _, _, _ -> cooldownTicks = 60 }
             )
         )
         return ObjectiveStatus.FIXATED // We are now fixated on
     }
 
     class Config : ObjectiveConfig {
-        val minRange: ExpressionOrEntityVariable = Either.left("5".asExpression())
-        val maxRange: ExpressionOrEntityVariable = Either.left("16".asExpression())
-        val speed: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
+        val minRange = createVariable("5")
+        val maxRange = createVariable("16")
+        val speed = createVariable("0.4")
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ) = listOf(
+            ctx: BehaviourConfigurationContext
+        ) = variables(
             minRange,
             maxRange,
             speed
-        ).asVariables()
+        )
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective? {
             if (entity !is PokemonEntity) return null
             return WalkTowardsParent(
-                minRange = minRange.resolveInt(behaviourConfigurationContext.runtime),
-                maxRange = maxRange.resolveInt(behaviourConfigurationContext.runtime),
-                speed = speed.resolveFloat(behaviourConfigurationContext.runtime)
+                minRange = minRange.resolveInt(ctx.runtime),
+                maxRange = maxRange.resolveInt(ctx.runtime),
+                speed = speed.resolveFloat(ctx.runtime)
             )
         }
     }

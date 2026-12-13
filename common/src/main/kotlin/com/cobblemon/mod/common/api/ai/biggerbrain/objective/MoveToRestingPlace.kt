@@ -10,19 +10,23 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonMemories
-import com.cobblemon.mod.common.api.ai.*
-import com.cobblemon.mod.common.api.ai.biggerbrain.*
-import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
+import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
+import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
+import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.comfortDistraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
-import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.MovementTrackerFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
+import com.cobblemon.mod.common.api.ai.movement.MovementIntent
+import com.cobblemon.mod.common.api.ai.movement.TraversalPolicy
+import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.api.pokemon.status.Statuses
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
-import com.cobblemon.mod.common.util.*
-import com.mojang.datafixers.util.Either
+import com.cobblemon.mod.common.util.asExpression
+import com.cobblemon.mod.common.util.getBlockPositions
+import com.cobblemon.mod.common.util.random
+import com.cobblemon.mod.common.util.resolveBoolean
+import com.cobblemon.mod.common.util.resolveDouble
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.ai.memory.WalkTarget
 import net.minecraft.world.phys.AABB
 
 
@@ -47,27 +51,22 @@ class MoveToRestingPlace(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        }
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            fixation = movementTask,
+            cooldownTicks = remainingCooldownTicks--,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
+
+        entity as PokemonEntity
+
         brain.getMemory(CobblemonMemories.POKEMON_DROWSY)
             ?: return ObjectiveStatus.INACTIVE
-
-
-        if (brain.isFixation(movementTask)) {
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        }
-
-        if (remainingCooldownTicks > 0) {
-            remainingCooldownTicks--
-        }
 
         val hasSleepStatus = entity.pokemon.status?.status === Statuses.SLEEP
         if (hasSleepStatus) return ObjectiveStatus.INACTIVE // Already sleeping
 
         if (entity.behaviour.resting.canSleep) {
-            if (mainThreadRuntime.resolveBoolean(onlyFromStatus)) {
+            if (molang.resolveBoolean(onlyFromStatus)) {
                 return ObjectiveStatus.BLOCKED
             }
 
@@ -76,84 +75,52 @@ class MoveToRestingPlace(
                 return ObjectiveStatus.INACTIVE
             }
 
-            val hSearchDistance = mainThreadRuntime.resolveDouble(horizontalSearchDistance)
-            val vSearchDistance = mainThreadRuntime.resolveDouble(verticalSearchDistance)
+            val hSearchDistance = molang.resolveDouble(horizontalSearchDistance)
+            val vSearchDistance = molang.resolveDouble(verticalSearchDistance)
 
-            val positionList = entity.level()
-                .getBlockPositions(AABB.ofSize(entity.position(), hSearchDistance, vSearchDistance, hSearchDistance))
-                .filter(entity::canSleepAt)
-            val position = if (positionList.isEmpty()) null else positionList.random(1).firstOrNull()
+            val (movementTask, status) = brain.tryMovementFixation(
+                blockPos = {
+                    val positionList = entity.level()
+                        .getBlockPositions(AABB.ofSize(entity.position(), hSearchDistance, vSearchDistance, hSearchDistance))
+                        .filter(entity::canSleepAt)
+                    if (positionList.isEmpty()) null else positionList.random(1).firstOrNull()
+                },
+                speedMultiplier = speedMultiplier,
+                closeEnoughDistance = 0,
+                traversalPolicy = { TraversalPolicy.forIntent(entity, MovementIntent.IDLE) },
+                description = "Moving to a resting place",
+                distraction = comfortDistraction
+            )
 
-            if (position != null && brain.distract(comfortDistraction)) {
-                val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
-                val movementTracker = RegularMovementTracker.attempt(
-                    entity = entity,
-                    walkTarget = WalkTarget(
-                        position,
-                        speedMultiplier,
-                        0
-                    )
-                )
-                if (movementTracker != null) {
-                    // Become fixated
-                    movementTask = brain.fixate(
-                        fixation = MoveToRestingPlaceFixation(
-                            movementTracker = movementTracker,
-                        )
-                    )
-                }
-
-            } else {
-                return ObjectiveStatus.INACTIVE
-            }
-            return ObjectiveStatus.ACTIVE
+            this.movementTask = movementTask
+            return status
         }
         return ObjectiveStatus.INACTIVE
     }
 
-
-    class MoveToRestingPlaceFixation(
-        override val movementTracker: MovementTracker,
-    ) : EntityFixation, MovementTrackerFixation {
-        override fun getDescription(entity: LivingEntity) = "Moving to a resting place"
-        override fun canDistract(distraction: Distraction, entity: LivingEntity): Boolean {
-            return distraction.isDamage || distraction.isForce || movementTracker.lastStatus == MovementStatus.COMPLETED
-        }
-
-        override fun onDistract(distraction: Distraction, entity: LivingEntity) {
-            movementTracker.stop()
-        }
-
-        override fun tick(entity: LivingEntity, brain: BiggerBrain): Boolean {
-            val movementStatus = tickMovementFixation()
-            if (movementStatus == MovementStatus.COMPLETED) return false
-            return movementStatus != MovementStatus.FAILED
-        }
-    }
-
     class Config : ObjectiveConfig {
-        val ticksBetweenAttempts: ExpressionOrEntityVariable = Either.left("60".asExpression())
-        val horizontalSearchDistance: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val verticalSearchDistance: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
-        val onlyFromStatus: ExpressionOrEntityVariable = Either.left("false".asExpression())
+        val ticksBetweenAttempts = createVariable("60")
+        val horizontalSearchDistance = createVariable("10.0")
+        val verticalSearchDistance = createVariable("10.0")
+        val speedMultiplier = createVariable("0.4")
+        val onlyFromStatus = createVariable("false")
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ) = listOf(
+            ctx: BehaviourConfigurationContext
+        ) = variables(
             ticksBetweenAttempts,
             horizontalSearchDistance,
             verticalSearchDistance,
             speedMultiplier,
             onlyFromStatus
-        ).asVariables()
+        )
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(behaviourConfigurationContext.runtime)
+            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)
             return MoveToRestingPlace(
                 ticksBetweenAttempts = ticksBetweenAttempts,
                 horizontalSearchDistance = horizontalSearchDistance.asSimplifiedExpression(entity),

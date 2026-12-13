@@ -9,22 +9,28 @@
 package com.cobblemon.mod.common.api.ai.config.objective
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
+import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AggressiveBehaviour
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AvoidLight
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.CircleAround
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AvoidTarget
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Dance
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.DefendOwner
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Breed
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Cry
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.DefendNest
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EggRecovery
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Defensive
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EatGrass
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EatHeldItem
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FaceSun
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FindAir
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FocusDuringBattle
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FriendlyBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.GatherNectar
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.GoToSleep
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.HarvestSweetBerryBush
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.HealUsingHealingMachine
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Herd
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.LookAtNearbyEntities
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.MaintainFluidY
@@ -37,16 +43,26 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.MoveToRestingPlace
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.PickupItem
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WanderAround
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.JumpOutOfWater
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.LookAtSpeaker
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.LookInDirection
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.KidnapEntity
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.NeutralBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.PointToSpawn
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.RamTarget
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.RandomFollowPlayer
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SeekShelter
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SkittishBehaviour
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SleepOnTrainerBed
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.TerritorialBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WalkTowardsParent
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WalkOutOfWater
 import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
+import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.mojang.datafixers.util.Either
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.LivingEntity
+import kotlin.jvm.optionals.getOrNull
 
 interface ObjectiveConfig {
     companion object {
@@ -72,6 +88,7 @@ interface ObjectiveConfig {
             cobblemonResource("pickup_item") to PickupItem.Config::class.java,
             cobblemonResource("eat_held_item") to EatHeldItem.Config::class.java,
             cobblemonResource("gather_nectar") to GatherNectar.Config::class.java,
+            cobblemonResource("find_air") to FindAir.Config::class.java,
             cobblemonResource("dance") to Dance.Config::class.java,
             cobblemonResource("defend_owner") to DefendOwner.Config::class.java,
             cobblemonResource("point_to_spawn") to PointToSpawn.Config::class.java,
@@ -84,12 +101,25 @@ interface ObjectiveConfig {
             cobblemonResource("combat_neutral") to NeutralBehaviour.Config::class.java,
             cobblemonResource("combat_skittish") to SkittishBehaviour.Config::class.java,
             cobblemonResource("behaviour_friendly") to FriendlyBehaviour.Config::class.java,
-
-
+            cobblemonResource("sleep_on_trainer_bed") to SleepOnTrainerBed.Config::class.java,
+            cobblemonResource("seek_shelter") to SeekShelter.Config::class.java,
+            cobblemonResource("avoid_light") to AvoidLight.Config::class.java,
+            cobblemonResource("face_sun") to FaceSun.Config::class.java,
+            cobblemonResource("cry") to Cry.Config::class.java,
+            cobblemonResource("rams") to RamTarget.Config::class.java,
+            cobblemonResource("randomly_follow_players") to RandomFollowPlayer.Config::class.java,
+            cobblemonResource("kidnap_entity") to KidnapEntity.Config::class.java,
+            cobblemonResource("look_in_direction") to LookInDirection.Config::class.java,
+            cobblemonResource("look_at_speaker") to LookAtSpeaker.Config::class.java,
+            cobblemonResource("run_script") to RunScript.Config::class.java,
+            cobblemonResource("heal_using_healing_machine") to HealUsingHealingMachine.Config::class.java
             )
     }
 
+    fun variables(vararg variables: ExpressionOrEntityVariable) = variables.mapNotNull { it.right().getOrNull() }
+    fun createVariable(defaultExpression: String): ExpressionOrEntityVariable = Either.left(defaultExpression.asExpression())
+
     /** The variables that this objective config uses. These are used to declare variables on the entity cleanly. */
-    fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): List<MoLangConfigVariable>
-    fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective?
+    fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext): List<MoLangConfigVariable>
+    fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective?
 }

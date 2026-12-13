@@ -6,6 +6,7 @@
   "maleRatio": 0.5,
   "height": 17,
   "weight": 910,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.gogoat.desc"
   ],
@@ -232,8 +233,15 @@
   "preEvolution": "skiddo",
   "evolutions": [],
   "nestTypes": [
-    "leafy",
     "grassy",
     "rocky"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_rams"
+      ]
+    }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "name": "cobblemon.behaviour.pokemon.pokemon_cries.name",
+  "description": "cobblemon.behaviour.pokemon.pokemon_cries.desc",
+  "entityType": "cobblemon:pokemon",
+  "configurations": [
+    {
+      "type": "cobblemon:add_objectives",
+      "objectivesByPriority": {
+        "0": ["cobblemon:cry"]
+      }
+    }
+  ]
+}

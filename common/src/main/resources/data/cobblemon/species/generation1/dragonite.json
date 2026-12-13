@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 22,
   "weight": 2100,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.dragonite.desc"
   ],
@@ -419,5 +420,17 @@
   "nestTypes": [
     "rocky",
     "watery"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": false,
+        "cries_at_entities": true
+      },
+      "behaviours": [
+        "cobblemon:pokemon_cries"
+      ]
+    }
   ]
 }

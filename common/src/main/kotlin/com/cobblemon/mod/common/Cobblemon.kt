@@ -11,6 +11,7 @@ package com.cobblemon.mod.common
 import com.cobblemon.mod.common.CobblemonBuildDetails.smallCommitHash
 import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.SeasonResolver
+import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.DisconnectAwareFixation
 import com.cobblemon.mod.common.api.data.DataProvider
 import com.cobblemon.mod.common.api.drop.CommandDropEntry
 import com.cobblemon.mod.common.api.drop.DropEntry
@@ -33,6 +34,7 @@ import com.cobblemon.mod.common.api.pokemon.experience.ExperienceGroups
 import com.cobblemon.mod.common.api.pokemon.experience.StandardExperienceCalculator
 import com.cobblemon.mod.common.api.pokemon.feature.ChoiceSpeciesFeatureProvider
 import com.cobblemon.mod.common.api.pokemon.feature.FlagSpeciesFeatureProvider
+import com.cobblemon.mod.common.api.pokemon.feature.GlobalSpeciesFeatures
 import com.cobblemon.mod.common.api.pokemon.feature.IntSpeciesFeatureProvider
 import com.cobblemon.mod.common.api.pokemon.feature.SpeciesFeatures
 import com.cobblemon.mod.common.api.pokemon.feature.WeightedChoiceSpeciesFeatureProvider
@@ -89,12 +91,14 @@ import com.cobblemon.mod.common.config.LastChangedVersion
 import com.cobblemon.mod.common.config.constraint.IntConstraint
 import com.cobblemon.mod.common.config.starter.StarterConfig
 import com.cobblemon.mod.common.data.CobblemonDataProvider
+import com.cobblemon.mod.common.entity.npc.NPCEntity
 import com.cobblemon.mod.common.events.AdvancementHandler
 import com.cobblemon.mod.common.events.CallbackHandler
 import com.cobblemon.mod.common.events.EntityCallbackHandler
 import com.cobblemon.mod.common.events.PokedexHandler
 import com.cobblemon.mod.common.events.ServerTickHandler
 import com.cobblemon.mod.common.events.StatHandler
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.net.messages.client.settings.ServerSettingsPacket
 import com.cobblemon.mod.common.permission.LaxPermissionValidator
 import com.cobblemon.mod.common.platform.events.PlatformEvents
@@ -106,6 +110,8 @@ import com.cobblemon.mod.common.pokemon.aspects.GENDER_ASPECT
 import com.cobblemon.mod.common.pokemon.aspects.MARK_ASPECT
 import com.cobblemon.mod.common.pokemon.aspects.SHINY_ASPECT
 import com.cobblemon.mod.common.pokemon.evolution.variants.BlockClickEvolution
+import com.cobblemon.mod.common.pokemon.feature.GoatHornRegrowthSpeciesFeature
+import com.cobblemon.mod.common.pokemon.feature.GoatHornRegrowthSpeciesFeatureProvider
 import com.cobblemon.mod.common.pokemon.feature.SlowpokeTailRegrowthSpeciesFeature
 import com.cobblemon.mod.common.pokemon.feature.SlowpokeTailRegrowthSpeciesFeatureProvider
 import com.cobblemon.mod.common.pokemon.feature.TagSeasonResolver
@@ -144,7 +150,9 @@ import net.minecraft.client.Minecraft
 import net.minecraft.commands.synchronization.SingletonArgumentInfo
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.phys.AABB
 import net.minecraft.server.packs.PackType
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.NameTagItem
@@ -190,8 +198,9 @@ object Cobblemon {
 
     val serverPlayerStructs = mutableMapOf<UUID, ObjectValue<Player>>()
     /** Player UUID to entity UUID that they're brain debuggin' */
-    val serverPlayerDebuggingPokemonBrainEntities = mutableMapOf<UUID, UUID>()
-
+    val serverPlayerDebuggingBrainEntities = mutableMapOf<UUID, UUID>()
+    /** Player UUIDs of players receiving realtimemove collision shape data**/
+    val serverPlayerDebuggingMoveCollisions = mutableSetOf<UUID>()
     val statistics: CobblemonStats = CobblemonStats
 
     @JvmStatic
@@ -261,14 +270,31 @@ object Cobblemon {
             it.requestWallpapers()
             sendServerSettingsPacketToPlayer(it)
         }
+        PlatformEvents.SERVER_ENTITY_UNLOAD.subscribe { entity ->
+            if (entity is PokemonEntity || entity is NPCEntity) {
+                (entity.biggerBrain.fixation as? DisconnectAwareFixation)?.onEntityUnload()
+            }
+        }
         PlatformEvents.SERVER_PLAYER_LOGOUT.subscribe {
+            val player = it.player
+            val level = player.level() as? ServerLevel
+            if (level != null) {
+                val radius = (player.server.playerList.simulationDistance + 1) * 16.0
+                level.getEntitiesOfClass(PokemonEntity::class.java, player.boundingBox.inflate(radius))
+                    .forEach { pokemon ->
+                        (pokemon.biggerBrain.fixation as? DisconnectAwareFixation)?.onPlayerDisconnect(player)
+                    }
+            }
             PCLinkManager.removeLink(it.player.uuid)
             BattleRegistry.onPlayerDisconnect(it.player)
             storage.onPlayerDisconnect(it.player)
             playerDataManager.onPlayerDisconnect(it.player)
             RequestManager.onLogoff(it.player)
             serverPlayerStructs.remove(it.player.uuid)
-            serverPlayerDebuggingPokemonBrainEntities.remove(it.player.uuid)
+            serverPlayerDebuggingBrainEntities.remove(it.player.uuid)
+        }
+        PlatformEvents.PLAYER_RESPAWN.subscribe {
+            serverPlayerStructs.remove(it.player.uuid)
         }
         PlatformEvents.PLAYER_DEATH.subscribe {
             PCLinkManager.removeLink(it.player.uuid)
@@ -351,6 +377,11 @@ object Cobblemon {
         SpeciesFeatures.register(
             SlowpokeTailRegrowthSpeciesFeature.NAME,
             SlowpokeTailRegrowthSpeciesFeatureProvider
+        )
+
+        GlobalSpeciesFeatures.register(
+            GoatHornRegrowthSpeciesFeature.NAME,
+            GoatHornRegrowthSpeciesFeatureProvider
         )
 
         CustomPokemonProperty.register(UncatchableProperty)

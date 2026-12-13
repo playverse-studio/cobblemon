@@ -254,8 +254,6 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
     val battleIds: Set<UUID>
         get() = entityData.get(BATTLE_IDS)
 
-    var actionEffect: ActionEffectContext? = null
-
     /** Essentially a cached form of what was serialized to make memory reloads still work despite dynamic brain activities on class change. */
     private var brainDynamic: Dynamic<*>? = null
 
@@ -420,7 +418,8 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
 
     override fun customServerAiStep() {
         super.customServerAiStep()
-        getBrain().tick(level() as ServerLevel, this)
+//        getBrain().tick(level() as ServerLevel, this)
+        biggerBrain.tick()
     }
 
     override fun sendDebugPackets() {

@@ -15,6 +15,18 @@ removed_behaviour_pokemon = []
 no_form_entry_files = []
 no_behaviour_forms = []
 
+ai_behaviour_mapping = {
+    'eats_grass': 'cobblemon:pokemon_eats_grass',
+    'faces_spawn': 'cobblemon:pokemon_points_to_spawn',
+    'avoids_rain': 'cobblemon:pokemon_avoids_rain',
+    'avoids_light': 'cobblemon:pokemon_avoids_light',
+    'avoids_sky_light': 'cobblemon:pokemon_avoids_sky_light',
+    'faces_sun': 'cobblemon:pokemon_faces_sun',
+    'rams': 'cobblemon:pokemon_rams',
+    "follows_players": "cobblemon:pokemon_randomly_follows_players",
+    "kidnaps_children": "cobblemon:pokemon_kidnaps_children"
+}
+
 form_entry_mapping = {
     "Alolan": "Alola",
     "Galarian": "Galar",
@@ -236,6 +248,11 @@ def apply_behaviour(pokemon_form, behaviour_row):
         behaviour['herd'] = herd
     elif 'herd' in behaviour:
         del behaviour['herd']
+    ai = build_species_specific(behaviour_row, pokemon_form.get('ai', []))
+    if ai:
+        pokemon_form['ai'] = ai
+    elif 'ai' in pokemon_form:
+        del pokemon_form['ai']
 
     assign(behaviour, 'fireImmune', behaviour_row['Fire Immune'] == True, False)
 
@@ -383,6 +400,54 @@ def build_herd(behaviour_row, herd):
         if leaders:
             herd['toleratedLeaders'] = leaders
     return herd
+
+CRY_RANDOM = 'cobblemon:pokemon_cries_randomly'
+CRY_ENTITIES = 'cobblemon:pokemon_cries_at_entities'
+CRY_BOTH = 'cobblemon:pokemon_cries_both'
+cry_behaviours = {CRY_RANDOM, CRY_ENTITIES, CRY_BOTH}
+
+def to_bool(value):
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in ('true', '1', 'yes', 'y', 'x')
+
+def get_cry_behaviour(behaviour_row):
+    random_cry = to_bool(behaviour_row.get('Cry (Random)', False))
+    entity_cry = to_bool(behaviour_row.get('Cry (Entities)', False))
+    if random_cry and entity_cry:
+        return CRY_BOTH
+    if random_cry:
+        return CRY_RANDOM
+    if entity_cry:
+        return CRY_ENTITIES
+    return None
+
+def build_species_specific(behaviour_row, ai):
+    specific = behaviour_row['Species Specific']
+    wanted = [b for tag, b in ai_behaviour_mapping.items() if tag in specific]
+
+    cry = get_cry_behaviour(behaviour_row)
+    if cry:
+        wanted.append(cry)
+
+    managed = set(ai_behaviour_mapping.values()) | cry_behaviours
+
+    ai = ai if isinstance(ai, list) else []
+    entry = next((e for e in ai if e.get('type') == 'apply_behaviours'), None)
+
+    existing = entry.get('behaviours', []) if entry else []
+    kept = [b for b in existing if b not in managed]
+    behaviours = kept + [b for b in wanted if b not in kept]
+
+    if behaviours:
+        if entry is None:
+            ai.append({'type': 'apply_behaviours', 'behaviours': behaviours})
+        else:
+            entry['behaviours'] = behaviours
+    elif entry is not None:
+        ai.remove(entry)
+
+    return ai
 
 def download_spreadsheet_data(url, max_retries=10):
     delay = 1

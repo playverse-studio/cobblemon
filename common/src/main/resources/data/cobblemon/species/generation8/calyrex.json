@@ -224,6 +224,7 @@
         "72:healpulse",
         "80:solarbeam",
         "88:futuresight",
+        "form_change:glaciallance",
         "tm:agility",
         "tm:allyswitch",
         "tm:assurance",
@@ -377,7 +378,11 @@
             "item": "cobblemon:never_melt_ice"
           }
         ]
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "icy"
+      ]
     },
     {
       "name": "Shadow",
@@ -451,6 +456,7 @@
         "72:healpulse",
         "80:solarbeam",
         "88:futuresight",
+        "form_change:astralbarrage",
         "tm:agility",
         "tm:allyswitch",
         "tm:assurance",
@@ -592,7 +598,10 @@
             "item": "cobblemon:spell_tag"
           }
         ]
-      }
+      },
+      "nestTypes": [
+        "grassy"
+      ]
     }
   ],
   "behaviour": {
@@ -613,5 +622,8 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "grassy"
+  ]
 }

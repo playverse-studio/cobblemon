@@ -298,12 +298,6 @@
       "learnableMoves": [
         "thunderpunch"
       ],
-      "requirements": [
-        {
-          "variant": "biome",
-          "biomeAnticondition": "#cobblemon:evolution/regional/pikachu_alolabiome"
-        }
-      ],
       "requiredContext": "cobblemon:thunder_stone"
     },
     {
@@ -318,10 +312,6 @@
         {
           "variant": "biome",
           "biomeCondition": "#cobblemon:evolution/regional/pikachu_alolabiome"
-        },
-        {
-          "variant": "biome",
-          "biomeAnticondition": "#cobblemon:evolution/regional/pikachu_kantobiome"
         }
       ],
       "requiredContext": "cobblemon:thunder_stone"
@@ -400,11 +390,14 @@
           "requirements": [
             {
               "variant": "biome",
-              "biomeAnticondition": "#cobblemon:evolution/regional/pikachu_alolabiome"
+              "biomeCondition": "#cobblemon:evolution/regional/pikachu_kantobiome"
             },
             {
-              "variant": "biome",
-              "biomeCondition": "#cobblemon:evolution/regional/pikachu_kantobiome"
+              "variant": "negate",
+              "inner": {
+                "variant": "biome",
+                "biomeCondition": "#cobblemon:evolution/regional/pikachu_alolabiome"
+              }
             }
           ],
           "requiredContext": "cobblemon:thunder_stone"
@@ -417,12 +410,6 @@
           "learnableMoves": [
             "psychic"
           ],
-          "requirements": [
-            {
-              "variant": "biome",
-              "biomeAnticondition": "#cobblemon:evolution/regional/pikachu_kantobiome"
-            }
-          ],
           "requiredContext": "cobblemon:thunder_stone"
         }
       ]
@@ -430,6 +417,19 @@
   ],
   "nestTypes": [
     "grassy",
+    "leafy",
     "twiggy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": false,
+        "cries_at_entities": true
+      },
+      "behaviours": [
+        "cobblemon:pokemon_cries"
+      ]
+    }
   ]
 }

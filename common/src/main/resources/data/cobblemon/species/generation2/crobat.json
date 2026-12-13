@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 18,
   "weight": 750,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.crobat.desc"
   ],
@@ -136,6 +137,9 @@
       },
       "swim": {
         "avoidsWater": true
+      },
+      "walk": {
+        "canWalk": false
       }
     },
     "resting": {
@@ -301,5 +305,13 @@
   "evolutions": [],
   "nestTypes": [
     "rocky"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_avoids_rain"
+      ]
+    }
   ]
 }

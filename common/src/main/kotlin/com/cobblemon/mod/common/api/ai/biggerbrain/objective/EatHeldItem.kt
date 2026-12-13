@@ -9,10 +9,9 @@
 package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
+import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.PickupItem.Companion.dropItem
 import com.cobblemon.mod.common.api.ai.biggerbrain.sense.PokemonItemSense.Companion.PICKUP_ITEMS
@@ -21,22 +20,17 @@ import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.pokemon.ai.ObtainableItem
-import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.findMatchingEntry
 import com.cobblemon.mod.common.util.getObjectList
 import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolve
 import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.particles.ItemParticleOption
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.sounds.SoundEvents
-import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 
 /**
@@ -59,17 +53,16 @@ class EatHeldItem(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (brain.isFixation(fixation)) {
-            return ObjectiveStatus.FIXATED
-        } else if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (remainingCooldownTicks > 0) {
-            remainingCooldownTicks--
-            return ObjectiveStatus.INACTIVE
-        }
-        val itemStack: ItemStack = entity.pokemon.heldItem()
-        // FORCE so it still takes over nearly anything, as before, but respects fixations that refuse everything.
-        if (canEat(itemStack, entity) && brain.distract(Distraction.FORCE)) {
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            cooldownTicks = remainingCooldownTicks--,
+            fixation = fixation,
+            ifIneligible = { remainingCooldownTicks = 120 }
+        )?.let { return it }
+
+        entity as PokemonEntity
+
+        val itemStack = entity.pokemon.heldItem()
+        if (canEat(itemStack, entity) && brain.distract(distraction)) {
             fixation = brain.fixate(EatHeldItemFixation(this))
             remainingCooldownTicks = 120
             return ObjectiveStatus.FIXATED
@@ -91,7 +84,7 @@ class EatHeldItem(
                 val itemStack: ItemStack = entity.pokemon.heldItem()
                 val itemConfig = objective.pickupItems.findMatchingEntry(entity.registryAccess(), itemStack)
                 if (objective.canEat(itemStack, entity)) {
-                    if (ticksRemaining < 0) {
+                    if (ticksRemaining-- < 0) {
                         var resultItemStack = itemStack.finishUsingItem(world, entity)
                         val configuredReturnItem = itemConfig?.returnItem
                         resultItemStack = if (configuredReturnItem != ItemStack.EMPTY) ItemStack(BuiltInRegistries.ITEM.get(configuredReturnItem))
@@ -118,14 +111,15 @@ class EatHeldItem(
                             }
                         }
                         return false
-                    } else if ((itemConfig?.fullnessValue ?: 0) > 0 && entity.random.nextFloat() < 0.4f) {
-                        ticksRemaining--
+                    }
+
+                    if ((itemConfig?.fullnessValue ?: 0) > 0 && entity.random.nextFloat() < 0.4f) {
                         entity.playSound(entity.getEatingSound(itemStack), 1.0f, 1.0f)
                         world.broadcastEntityEvent(entity, 45.toByte())
                         spawnFoodParticles(entity, itemStack)
                     }
+                    return true
                 }
-                return true
             }
             return false
         }
@@ -145,27 +139,26 @@ class EatHeldItem(
     }
 
     class Config : ObjectiveConfig {
-        var cooldownTicks: ExpressionOrEntityVariable = Either.left("120".asExpression())
-        override fun getVariables(
-            entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ) = listOf(
-            cooldownTicks
-        ).asVariables()
+        var cooldownTicks = createVariable("120")
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) = variables(cooldownTicks)
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ): Objective? {
+            ctx: BehaviourConfigurationContext
+        ): Objective {
             var pickupItems = emptyList<ObtainableItem>()
             if (entity is PokemonEntity) {
-                 pickupItems = entity.config.getObjectList<ObtainableItem>(PICKUP_ITEMS)
+                 pickupItems = entity.config.getObjectList(PICKUP_ITEMS)
             }
-            val cooldownTicks = cooldownTicks.resolveInt(behaviourConfigurationContext.runtime)
+            val cooldownTicks = cooldownTicks.resolveInt(ctx.runtime)
             return EatHeldItem(
-                    cooldownTicks = cooldownTicks,
-                    pickupItems = pickupItems
-                )
+                cooldownTicks = cooldownTicks,
+                pickupItems = pickupItems
+            )
         }
+    }
+
+    companion object {
+        val distraction = Distraction(DistractionType.IDLE_BOREDOM)
     }
 }

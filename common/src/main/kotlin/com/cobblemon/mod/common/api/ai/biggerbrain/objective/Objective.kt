@@ -8,9 +8,10 @@
 
 package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
+import com.bedrockk.molang.runtime.MoLangRuntime
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
+import com.cobblemon.mod.common.util.mainThreadRuntime
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.ai.memory.MemoryModuleType
 
 /**
  * An ongoing priority for an entity. Objectives are managed by the [BiggerBrain] system. Objectives can act out
@@ -29,9 +30,8 @@ interface Objective {
         val OBJECTIVE_TAG_WANDERING = "WANDERING"
     }
 
-    /** The memory types that, upon being changed, should trigger [onMemoryChanged]. */
-    val observedMemories: List<MemoryModuleType<*>>
-        get() = emptyList()
+    val molang: MoLangRuntime
+        get() = mainThreadRuntime
 
     /** Gets a current description for this objective. This is purely used for the debug overlay. */
     fun getDescription(entity: LivingEntity): String

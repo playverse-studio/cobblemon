@@ -46,10 +46,10 @@
   "features": [
     "snake-pattern"
   ],
-  "baseScale": 0.8,
+  "baseScale": 0.7,
   "hitbox": {
-    "width": 1.7,
-    "height": 0.4,
+    "width": 1.5,
+    "height": 1.3,
     "fixed": false
   },
   "behaviour": {
@@ -251,5 +251,17 @@
   "nestTypes": [
     "rocky",
     "sandy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": false,
+        "cries_at_entities": true
+      },
+      "behaviours": [
+        "cobblemon:pokemon_cries"
+      ]
+    }
   ]
 }

@@ -89,6 +89,7 @@ object DataKeys {
     const val POKEMON_ORIGINAL_TRAINER_NAME = "PokemonOriginalTrainerName"
     const val POKEMON_ORIGINAL_TRAINER_TYPE = "PokemonOriginalTrainerType"
     const val POKEMON_ORIGINAL_TRAINER_FRIENDSHIP = "PokemonOriginalTrainerFriendship"
+    const val POKEMON_MET_DATA = "PokemonMetData"
 
     const val POKEMON_PROPERTIES_MOVES = "Moves"
     const val POKEMON_PROPERTIES_HELDITEM = "HeldItem"
@@ -179,6 +180,9 @@ object DataKeys {
     const val HAS_BEEN_SHEARED = "sheared"
     const val CAN_BE_COLORED = "color"
     const val TAIL_REGROWTH_SECONDS = "TailRegrowthSeconds"
+    const val GOAT_HORN_REGROWTH_SECONDS = "GoatHornRegrowthSeconds"
+    const val GOAT_LEFT_HORN_REGROWTH_SECONDS = "GoatLeftHornRegrowthSeconds"
+    const val GOAT_RIGHT_HORN_REGROWTH_SECONDS = "GoatRightHornRegrowthSeconds"
 
     // Variants
     const val IS_MOOSHTANK = "mooshtank"

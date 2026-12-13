@@ -437,8 +437,21 @@
         }
       },
       "nestTypes": [
-        "grassy",
-        "rocky"
+        "leafy",
+        "rocky",
+        "shroomy"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "variables": {
+            "cries_at_random": true,
+            "cries_at_entities": true
+          },
+          "behaviours": [
+            "cobblemon:pokemon_cries"
+          ]
+        }
       ]
     }
   ],
@@ -464,7 +477,20 @@
     "behaviour": null
   },
   "nestTypes": [
-    "grassy",
-    "rocky"
+    "leafy",
+    "rocky",
+    "shroomy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": true,
+        "cries_at_entities": true
+      },
+      "behaviours": [
+        "cobblemon:pokemon_cries"
+      ]
+    }
   ]
 }

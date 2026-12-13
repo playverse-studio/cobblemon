@@ -302,7 +302,19 @@
             }
           ]
         }
-      }
+      },
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_avoids_rain"
+          ]
+        }
+      ],
+      "nestTypes": [
+        "grassy",
+        "leafy"
+      ]
     }
   ],
   "riding": {
@@ -329,7 +341,20 @@
     }
   },
   "nestTypes": [
-    "leafy",
-    "grassy"
+    "grassy",
+    "leafy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": true,
+        "cries_at_entities": true
+      },
+      "behaviours": [
+        "cobblemon:pokemon_cries",
+        "cobblemon:pokemon_avoids_rain"
+      ]
+    }
   ]
 }

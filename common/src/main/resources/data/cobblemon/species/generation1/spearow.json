@@ -52,6 +52,9 @@
   },
   "behaviour": {
     "moving": {
+      "walk": {
+        "walkSpeed": 0.18
+      },
       "fly": {
         "canFly": true
       },
@@ -216,5 +219,17 @@
   "nestTypes": [
     "rocky",
     "twiggy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "variables": {
+        "cries_at_random": true,
+        "cries_at_entities": false
+      },
+      "behaviours": [
+        "cobblemon:pokemon_cries"
+      ]
+    }
   ]
 }
