@@ -7459,5 +7459,9 @@
     "cobblemon.ui.time_range.any": "Bất kỳ",
     "cobblemon.ui.time_range.day": "Sáng",
     "cobblemon.ui.time_range.midnight": "Nửa đêm",
-    "cobblemon.ui.time_range.dawn": "Bình minh"
+    "cobblemon.ui.time_range.dawn": "Bình minh",
+    "cobblemon.ui.time_range.dusk": "Hoàng hôn",
+    "cobblemon.ui.time_range.twilight": "Chạng vạng",
+    "cobblemon.ui.time_range.morning": "Buổi sáng",
+    "cobblemon.ui.time_range.afternoon": "Buổi chiều"
 }
