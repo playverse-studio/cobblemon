@@ -7463,5 +7463,8 @@
     "cobblemon.ui.time_range.dusk": "Hoàng hôn",
     "cobblemon.ui.time_range.twilight": "Chạng vạng",
     "cobblemon.ui.time_range.morning": "Buổi sáng",
-    "cobblemon.ui.time_range.afternoon": "Buổi chiều"
+    "cobblemon.ui.time_range.afternoon": "Buổi chiều",
+    "cobblemon.ui.time_range.predawn": "Trước bình minh",
+    "cobblemon.ui.time_range.noon": "Trưa",
+    "cobblemon.ui.time_range.night": "Tối"
 }
