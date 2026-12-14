@@ -7451,5 +7451,11 @@
     "cobblemon.ui.moon_phase.full_moon": "Trăng rằm",
     "cobblemon.ui.moon_phase.waning_gibbous": "Trăng khuyết cuối",
     "cobblemon.ui.moon_phase.third_quarter": "Trăng bán nguyệt cuối",
-    "cobblemon.ui.moon_phase.waning_crescent": "Trăng lưỡi liềm cuối"
+    "cobblemon.ui.moon_phase.waning_crescent": "Trăng lưỡi liềm cuối",
+    "cobblemon.ui.moon_phase.new_moon": "Trăng non",
+    "cobblemon.ui.moon_phase.waxing_crescent": "Trăng lưỡi liềm đầu",
+    "cobblemon.ui.moon_phase.first_quarter": "Trăng bán nguyệt đầu",
+    "cobblemon.ui.moon_phase.waxing_gibbous": "Trăng khuyết đầu",
+    "cobblemon.ui.time_range.any": "Bất kỳ",
+    "cobblemon.ui.time_range.day": "Sáng"
 }
