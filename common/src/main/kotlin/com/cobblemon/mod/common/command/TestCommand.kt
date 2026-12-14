@@ -18,6 +18,7 @@ import com.cobblemon.mod.common.api.callback.PartySelectPokemonDTO
 import com.cobblemon.mod.common.api.item.ability.AbilityChanger
 import com.cobblemon.mod.common.api.npc.NPCClasses
 import com.cobblemon.mod.common.api.pokemon.PokemonProperties
+import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.api.scheduling.ServerTaskTracker
 import com.cobblemon.mod.common.api.scheduling.taskBuilder
 import com.cobblemon.mod.common.api.text.aqua
@@ -25,9 +26,11 @@ import com.cobblemon.mod.common.api.text.gray
 import com.cobblemon.mod.common.api.text.green
 import com.cobblemon.mod.common.api.text.red
 import com.cobblemon.mod.common.api.text.text
+import com.cobblemon.mod.common.battles.BattleBuilder
 import com.cobblemon.mod.common.battles.BattleFormat
 import com.cobblemon.mod.common.battles.BattleRegistry
 import com.cobblemon.mod.common.battles.BattleSide
+import com.cobblemon.mod.common.battles.actor.MultiPokemonBattleActor
 import com.cobblemon.mod.common.battles.actor.PlayerBattleActor
 import com.cobblemon.mod.common.battles.actor.PokemonBattleActor
 import com.cobblemon.mod.common.battles.pokemon.BattlePokemon
@@ -53,6 +56,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.network.chat.Component
 import net.minecraft.world.phys.AABB
 import com.mojang.serialization.JsonOps
+import net.minecraft.server.level.ServerLevel
 import java.io.File
 import java.io.PrintWriter
 
@@ -105,33 +109,75 @@ object TestCommand {
 //            extractMovesData()
 //            // Player variables
 //            val player = context.source.entity as ServerPlayerEntity
-//            val party = player.party()
+            //Everything below is for testing proposes
+            //so unless stated otherwise comment it if me or someone else forgot to comment it
+            /*
+            val party = player.party()
 //            party.heal()
 //
-//            val playerActor = PlayerBattleActor(
-//                player.uuid,
-//                party.toBattleTeam()
-//            )
+            val playerActor = PlayerBattleActor(
+                player.uuid,
+                party.toBattleTeam()
+            )
 //
 //            // Enemy variables
-//            val pokemon = Pokemon().apply { species = PokemonSpecies.random() }.also { it.initialize() }
-//            val enemyPokemon = BattlePokemon(pokemon)
+            val pokemon = Pokemon().apply { species = PokemonSpecies.random() }.also { it.initialize() }
+            val enemyPokemon = BattlePokemon(pokemon)
 //
-//            val enemyPokemon2 = BattlePokemon(PokemonSpecies.random().create())
-//            val enemyPokemon3 = BattlePokemon(PokemonSpecies.random().create())
-//            val enemyPokemon4 = BattlePokemon(PokemonSpecies.random().create())
+            val enemyPokemon2 = BattlePokemon(PokemonSpecies.random().create())
+            val enemyPokemon3 = BattlePokemon(PokemonSpecies.random().create())
+            val enemyPokemon4 = BattlePokemon(PokemonSpecies.random().create())
 //
-//            enemyPokemon.effectedPokemon.sendOut(player.level() as ServerLevel, player.pos.add(2.0, 0.0, 0.0))
-//            enemyPokemon2.effectedPokemon.sendOut(player.level() as ServerLevel, player.pos.add(-2.0, 0.0, 0.0))
-//            enemyPokemon3.effectedPokemon.sendOut(player.level() as ServerLevel, player.pos.add(0.0, 0.0, 2.0))
-//            enemyPokemon4.effectedPokemon.sendOut(player.level() as ServerLevel, player.pos.add(0.0, 0.0, -2.0))
+            enemyPokemon.effectedPokemon.sendOut(
+                player.level() as ServerLevel,
+                player.position().add(2.0, 0.0, 0.0),
+                null
+            )
+            enemyPokemon2.effectedPokemon.sendOut(
+                player.level() as ServerLevel,
+                player.position().add(-2.0, 0.0, 0.0),
+                null
+            )
+            enemyPokemon3.effectedPokemon.sendOut(
+                player.level() as ServerLevel,
+                player.position().add(0.0, 0.0, 2.0),
+                null
+            )
+            enemyPokemon4.effectedPokemon.sendOut(
+                player.level() as ServerLevel,
+                player.position().add(0.0, 0.0, -2.0),
+                null
+            )
 //
 //            // Start the battle
-//            BattleRegistry.startBattle(
-//                battleFormat = BattleFormat.GEN_8_DOUBLES,
-//                side1 = BattleSide(playerActor),
-//                side2 = BattleSide(MultiPokemonBattleActor(listOf(enemyPokemon, enemyPokemon2, enemyPokemon3, enemyPokemon4)))
-//            )
+            /*BattleRegistry.startBattle(
+                battleFormat = BattleFormat.GEN_9_DOUBLES,
+                side1 = BattleSide(playerActor),
+                side2 = BattleSide(
+                    MultiPokemonBattleActor(
+                        listOf(
+                            enemyPokemon,
+                            enemyPokemon2,
+                            enemyPokemon3,
+                            enemyPokemon4
+                        )
+                    )
+                )
+            )*/
+            //Broken needs fixing (not urgent).
+            if (enemyPokemon.entity is PokemonEntity) {
+                Cobblemon.LOGGER.info("Dev fight started")
+                BattleBuilder.pve(
+                    player = player,
+                    pokemonEntity = enemyPokemon.entity!!,
+                    leadingPokemon = player.uuid,
+                    battleFormat = BattleFormat.GEN_9_DOUBLES,
+                    cloneParties = true,
+                    fleeDistance = Cobblemon.config.defaultFleeDistance,
+                    healFirst = true,
+                    party = player.party()
+                )
+            }*/
 
 //            val player = context.source.entity as ServerPlayerEntity
 //            player.giveItemStack(PokemonItem.from(PokemonSpecies.random(), "alolan"))
@@ -149,7 +195,8 @@ object TestCommand {
         val cloneTeam = player.party().toBattleTeam(true)
         cloneTeam.forEach { it.effectedPokemon.level = 100 }
         val scanBox = AABB.ofSize(player.position(), 9.0, 9.0, 9.0)
-        val results = player.level().getEntities(CobblemonEntities.POKEMON, scanBox) { entityPokemon -> entityPokemon.pokemon.isWild() }
+        val results = player.level()
+            .getEntities(CobblemonEntities.POKEMON, scanBox) { entityPokemon -> entityPokemon.pokemon.isWild() }
         val pokemonEntity = results.firstOrNull()
         if (pokemonEntity == null) {
             context.source.sendFailure(Component.literal("Cannot find any wild Pokémon in a 9x9x9 area"))
@@ -158,7 +205,13 @@ object TestCommand {
         BattleRegistry.startBattle(
             BattleFormat.GEN_9_SINGLES,
             BattleSide(PlayerBattleActor(player.uuid, cloneTeam)),
-            BattleSide(PokemonBattleActor(pokemonEntity.pokemon.uuid, BattlePokemon(pokemonEntity.pokemon), Cobblemon.config.defaultFleeDistance))
+            BattleSide(
+                PokemonBattleActor(
+                    pokemonEntity.pokemon.uuid,
+                    BattlePokemon(pokemonEntity.pokemon),
+                    Cobblemon.config.defaultFleeDistance
+                )
+            )
         )
     }
 
@@ -173,7 +226,13 @@ object TestCommand {
             )
         )
         this.trade = trade
-        playerEntity.sendPacket(TradeStartedPacket(trade.player2.uuid, trade.player2.name.copy(), trade.player2.party.mapNullPreserving(TradeStartedPacket::TradeablePokemon)))
+        playerEntity.sendPacket(
+            TradeStartedPacket(
+                trade.player2.uuid,
+                trade.player2.name.copy(),
+                trade.player2.party.mapNullPreserving(TradeStartedPacket::TradeablePokemon)
+            )
+        )
 
         taskBuilder()
             .interval(0.5F) // Run every half second
@@ -195,7 +254,8 @@ object TestCommand {
         val trade = this.trade ?: return
         val dummy = trade.player2 as DummyTradeParticipant
 
-        val currentDebugId = 0 // Change this number to some other number and hot reload when you want the later code block to run once.
+        val currentDebugId =
+            0 // Change this number to some other number and hot reload when you want the later code block to run once.
 
         if (lastDebugId != currentDebugId) {
             // Some code here, when hotswapped, will immediately run.
@@ -226,11 +286,11 @@ object TestCommand {
                 }
 
                 val posX = cols[index].toFloat()
-                val posY = cols[index+1].toFloat()
-                val posZ = cols[index+2].toFloat()
-                val rotX = cols[index+3].toFloat()
-                val rotY = cols[index+4].toFloat()
-                val rotZ = cols[index+5].toFloat()
+                val posY = cols[index + 1].toFloat()
+                val posZ = cols[index + 2].toFloat()
+                val rotX = cols[index + 3].toFloat()
+                val rotY = cols[index + 4].toFloat()
+                val rotZ = cols[index + 5].toFloat()
 
                 val position = JsonObject()
                 position.addProperty("x", posX)
@@ -352,34 +412,46 @@ object TestCommand {
     private fun testHiddenAbilityThroughoutEvolutions(): Component {
         // Hidden ability test, Dragonite HA differs from Dratini/Dragonair we need to ensure he keeps that ability until the end
         // Skip Dratini cause same HA irrelevant for this test
-        val pokemon = PokemonProperties.parse("dragonair level=${Cobblemon.config.maxPokemonLevel} hiddenability=true").create()
-        val dragonite = pokemon.evolutions.firstOrNull() ?: return Component.literal("✖ Failed to find Dragonair » Dragonite evolution").red()
+        val pokemon =
+            PokemonProperties.parse("dragonair level=${Cobblemon.config.maxPokemonLevel} hiddenability=true").create()
+        val dragonite = pokemon.evolutions.firstOrNull()
+            ?: return Component.literal("✖ Failed to find Dragonair » Dragonite evolution").red()
         dragonite.evolutionMethod(pokemon)
         val failed = pokemon.ability.index != 0 || pokemon.ability.priority != Priority.LOW || pokemon.ability.forced
         val symbol = if (failed) "✖" else "✔"
-        val result = Component.literal(" $symbol Dratini line final Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
+        val result =
+            Component.literal(" $symbol Dratini line final Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
         return if (failed) result.red() else result.green()
     }
 
     private fun testMiddleStageSingleAbility(): Component {
-        val pokemon = PokemonProperties.parse("scatterbug level=${Cobblemon.config.maxPokemonLevel} ability=compoundeyes").create()
-        val spewpa = pokemon.evolutions.firstOrNull() ?: return Component.literal("✖ Failed to find Scatterbug » Spewpa evolution").red()
+        val pokemon =
+            PokemonProperties.parse("scatterbug level=${Cobblemon.config.maxPokemonLevel} ability=compoundeyes")
+                .create()
+        val spewpa = pokemon.evolutions.firstOrNull()
+            ?: return Component.literal("✖ Failed to find Scatterbug » Spewpa evolution").red()
         spewpa.evolutionMethod(pokemon)
-        val vivillon = pokemon.evolutions.firstOrNull() ?: return Component.literal("✖ Failed to find Spewpa » Vivillon evolution").red()
+        val vivillon =
+            pokemon.evolutions.firstOrNull() ?: return Component.literal("✖ Failed to find Spewpa » Vivillon evolution")
+                .red()
         vivillon.evolutionMethod(pokemon)
         val failed = pokemon.ability.index != 1 || pokemon.ability.priority != Priority.LOWEST || pokemon.ability.forced
         val symbol = if (failed) "✖" else "✔"
-        val result = Component.literal(" $symbol Scatterbug line final Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
+        val result =
+            Component.literal(" $symbol Scatterbug line final Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
         return if (failed) result.red() else result.green()
     }
 
     private fun testForcedAbility(): Component {
-        val pokemon = PokemonProperties.parse("magikarp level=${Cobblemon.config.maxPokemonLevel} ability=adaptability").create()
-        val gyarados = pokemon.evolutions.firstOrNull() ?: return Component.literal("✖ Failed to find Magikarp » Gyarados evolution").red()
+        val pokemon =
+            PokemonProperties.parse("magikarp level=${Cobblemon.config.maxPokemonLevel} ability=adaptability").create()
+        val gyarados = pokemon.evolutions.firstOrNull()
+            ?: return Component.literal("✖ Failed to find Magikarp » Gyarados evolution").red()
         gyarados.evolutionMethod(pokemon)
         val failed = !pokemon.ability.forced || pokemon.ability.template.name != "adaptability"
         val symbol = if (failed) "✖" else "✔"
-        val result = Component.literal(" $symbol Magikarp line forced Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
+        val result =
+            Component.literal(" $symbol Magikarp line forced Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
         return if (failed) result.red() else result.green()
     }
 
@@ -388,7 +460,8 @@ object TestCommand {
         pokemon.updateAbility(Abilities.getOrException("adaptability").create(false))
         val failed = !pokemon.ability.forced
         val symbol = if (failed) "✖" else "✔"
-        val result = Component.literal(" $symbol Rattata illegal non-forced (name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
+        val result =
+            Component.literal(" $symbol Rattata illegal non-forced (name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
         return if (failed) result.red() else result.green()
     }
 
@@ -396,7 +469,8 @@ object TestCommand {
         val pokemon = PokemonProperties.parse("rattata").create()
         val failed = !AbilityChanger.COMMON_ABILITY.performChange(pokemon)
         val symbol = if (failed) "✖" else "✔"
-        val result = Component.literal(" $symbol Rattata capsule Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
+        val result =
+            Component.literal(" $symbol Rattata capsule Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
         return if (failed) result.red() else result.green()
     }
 
@@ -405,7 +479,8 @@ object TestCommand {
         // It shouldn't change
         val failed = AbilityChanger.HIDDEN_ABILITY.performChange(pokemon)
         val symbol = if (failed) "✖" else "✔"
-        val result = Component.literal(" $symbol Magikarp patch Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
+        val result =
+            Component.literal(" $symbol Magikarp patch Ability(name=${pokemon.ability.name}, priority=${pokemon.ability.priority}, index=${pokemon.ability.index}, forced=${pokemon.ability.forced})")
         return if (failed) result.red() else result.green()
     }
 
@@ -427,10 +502,12 @@ object TestCommand {
         PartySelectCallbacks.create(
             player,
             pokemon = party.toList().map {
-                PartySelectPokemonDTO(it, true, listOf(
-                    Component.literal("Nature: ").gray().append(it.nature.displayName.asTranslated().green()),
-                    Component.literal("Ability: ").gray().append(it.ability.displayName.asTranslated().aqua()),
-                ))
+                PartySelectPokemonDTO(
+                    it, true, listOf(
+                        Component.literal("Nature: ").gray().append(it.nature.displayName.asTranslated().green()),
+                        Component.literal("Ability: ").gray().append(it.ability.displayName.asTranslated().aqua()),
+                    )
+                )
             }.toList()
         ) { player, index ->
 
@@ -439,8 +516,7 @@ object TestCommand {
 
     private fun tryTamePokemon(player: ServerPlayer) {
         val pokemon = player.traceFirstEntityCollision(entityClass = PokemonEntity::class.java)
-        if (pokemon == null)
-        {
+        if (pokemon == null) {
             player.sendSystemMessage("Not looking at pokemon".text())
             return
         }

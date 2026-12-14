@@ -96,7 +96,7 @@ object BattleBuilder {
                 errors.participantErrors[actor] += BattleStartError.insufficientPokemon(
                     actorEntity = player,
                     requiredCount = battleFormat.battleType.slotsPerActor,
-                    hadCount = actor.pokemonList.filter { it.health > 0 }.size
+                    usableCount = actor.pokemonList.filter { it.health > 0 }.size
                 )
             }
 
@@ -174,7 +174,7 @@ object BattleBuilder {
                 errors.participantErrors[actor] += BattleStartError.insufficientPokemon(
                     actorEntity = player,
                     requiredCount = battleFormat.battleType.slotsPerActor,
-                    hadCount = actor.pokemonList.size
+                    usableCount = actor.pokemonList.size //Potentially broken, needs testing with another player
                 )
             }
 
@@ -253,11 +253,11 @@ object BattleBuilder {
         val wildActor = PokemonBattleActor(pokemonEntity.pokemon.uuid, BattlePokemon(pokemonEntity.pokemon), fleeDistance)
         val errors = ErroredBattleStart()
 
-        if (playerTeam.isNotEmpty() && playerTeam[0].health <= 0){
+        if (playerTeam.isNotEmpty() && playerTeam[0].health <= 0) {
             errors.participantErrors[playerActor] += BattleStartError.insufficientPokemon(
-               actorEntity = player,
+                actorEntity = player,
                 requiredCount = battleFormat.battleType.slotsPerActor,
-                hadCount = playerActor.pokemonList.size
+                usableCount = playerActor.pokemonList.count { it.health > 0 }
             )
         }
 
@@ -265,7 +265,7 @@ object BattleBuilder {
             errors.participantErrors[playerActor] += BattleStartError.insufficientPokemon(
                 actorEntity = player,
                 requiredCount = battleFormat.battleType.slotsPerActor,
-                hadCount = playerActor.pokemonList.size
+                usableCount = playerActor.pokemonList.size //Potentially broken, I was unable to test due to double format being broken on pve (or I'm stupid)
             )
         }
 
@@ -349,12 +349,12 @@ object BattleBuilder {
             npcPartyStores.add(npcParty)
         }
 
-        val playerAvailablePokemon = playerActor.pokemonList.count { it.health > 0 }
-        if (playerAvailablePokemon < battleFormat.battleType.slotsPerActor) {
+        val usableCount = playerActor.pokemonList.count { it.health > 0 }
+        if (usableCount < battleFormat.battleType.slotsPerActor) {
             errors.participantErrors[playerActor] += BattleStartError.insufficientPokemon(
                 actorEntity = player,
                 requiredCount = battleFormat.battleType.slotsPerActor,
-                hadCount = playerAvailablePokemon
+                usableCount = usableCount
             )
         }
 
@@ -376,7 +376,7 @@ object BattleBuilder {
             errors.participantErrors[npcActor] += BattleStartError.insufficientPokemon(
                 actorEntity = npcEntity,
                 requiredCount = battleFormat.battleType.slotsPerActor,
-                hadCount = npcActor.pokemonList.size
+                usableCount = npcActor.pokemonList.size
             )
         }
 
@@ -430,8 +430,8 @@ interface BattleStartError {
         fun insufficientPokemon(
             actorEntity: Entity,
             requiredCount: Int,
-            hadCount: Int
-        ) = InsufficientPokemonError(actorEntity, requiredCount, hadCount)
+            usableCount: Int
+        ) = InsufficientPokemonError(actorEntity, requiredCount, usableCount)
         fun incorrectActorCount(
             requiredCount: Int,
             hadCount: Int
@@ -453,21 +453,21 @@ class CanceledError(
 class InsufficientPokemonError(
     val actorEntity: Entity,
     val requiredCount: Int,
-    val hadCount: Int
+    val usableCount: Int
 ) : BattleStartError {
     override fun getMessageFor(entity: Entity): MutableComponent {
         return if (actorEntity == entity) {
-            val key = if (hadCount == 0) "no_pokemon" else "insufficient_pokemon.personal"
+            val key = if (usableCount == 0) "no_pokemon" else "insufficient_pokemon.personal"
             battleLang(
                 "error.$key",
-                hadCount,
+                usableCount,
                 requiredCount
             )
         } else {
             battleLang(
                 "error.insufficient_pokemon",
                 actorEntity.effectiveName(),
-                hadCount,
+                usableCount,
                 requiredCount
             )
         }
