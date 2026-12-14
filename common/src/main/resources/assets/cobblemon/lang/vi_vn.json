@@ -7457,5 +7457,7 @@
     "cobblemon.ui.moon_phase.first_quarter": "Trăng bán nguyệt đầu",
     "cobblemon.ui.moon_phase.waxing_gibbous": "Trăng khuyết đầu",
     "cobblemon.ui.time_range.any": "Bất kỳ",
-    "cobblemon.ui.time_range.day": "Sáng"
+    "cobblemon.ui.time_range.day": "Sáng",
+    "cobblemon.ui.time_range.midnight": "Nửa đêm",
+    "cobblemon.ui.time_range.dawn": "Bình minh"
 }
