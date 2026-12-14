@@ -32,6 +32,7 @@
 - Fixed a 1.5-second visual delay in damage and fainting animations when combining Pledge moves in double battles.
 - Fixed flying mounts taking off after a single jump press on NeoForge instead of a double press
 - Avoid updating helditem representations if nothing has actually changed
+- Fixed a confusing chat error when trying to battle with no pokémon
 
 ### Developer
 - Fixed JsonArray to MoValue conversion not working properly. 

@@ -265,7 +265,7 @@ object BattleBuilder {
             errors.participantErrors[playerActor] += BattleStartError.insufficientPokemon(
                 actorEntity = player,
                 requiredCount = battleFormat.battleType.slotsPerActor,
-                usableCount = playerActor.pokemonList.size //Potentially broken, I was unable to test due to double format being broken on pve (or I'm stupid)
+                usableCount = playerActor.pokemonList.size
             )
         }
 
