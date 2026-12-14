@@ -7470,5 +7470,6 @@
     "cobblemon.ui.time_range.evening": "Buổi tối",
     "cobblemon.ui.pokedex.requirement.weather.tooltip.thundering": "Tiến hóa khi trời giông bão",
     "cobblemon.ui.pokedex.requirement.weather.tooltip.raining": "Tiến hóa khi trời mưa",
-    "cobblemon.ui.pokedex.requirement.use_move.tooltip": "Phải dùng chiêu %1$s trong chiến đấu"
+    "cobblemon.ui.pokedex.requirement.use_move.tooltip": "Phải dùng chiêu %1$s trong chiến đấu",
+    "cobblemon.ui.pokedex.requirement.time_range.tooltip": "Tiến hóa khi %1$s"
 }
