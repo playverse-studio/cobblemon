@@ -990,7 +990,7 @@
     "cobblemon.species.vullaby.name": "Vullaby",
     "cobblemon.move.sludge": "Bùn Độc",
     "cobblemon.species.stonjourner.name": "Stonjourner",
-    "advancements.cobblemon.harvest_apricorn.description": "Nhấp chuột phải để thu hoạch một Cây Apricorn đã trưởng thành",
+    "advancements.cobblemon.harvest_apricorn.description": "Nhấp chuột phải để thu hoạch một cây bóng sồi trưởng thành",
     "cobblemon.battle.end.torment": "%1$s không còn bị quấy rối nữa!",
     "cobblemon.move.tripledive": "Ba Lần Lặn",
     "cobblemon.move.icefang.desc": "Cắn mục tiêu bằng răng nanh lạnh buốt. Có khả năng khiến mục tiêu chùn bước hoặc đóng băng.",
@@ -6977,7 +6977,7 @@
     "item.cobblemon.psychic_gem.tooltip_1": "Tăng sức mạnh của chiêu thức Tâm linh đầu tiên của người cầm",
     "item.cobblemon.ice_gem.tooltip_2": "Tiêu hao khi sử dụng",
     "cobblemon.fishing_bait_effects.egg_group.tooltip": "%1$s%% - Cơ hội %3$s× cho Nhóm Trứng %2$s",
-    "cobblemon.config.ui.base_apricorn_tree_generation_chance.tooltip": "Hệ Số Nhân Theo Cơ Hội Dựa Trên Quần Xã Sinh Vật Để Cây Apricorn Xuất Hiện Trong Quá Trình Tạo Thế Giới.",
+    "cobblemon.config.ui.base_apricorn_tree_generation_chance.tooltip": "Hệ số nhân của tỉ lệ theo quần xã để cây bóng sồi xuất hiện trong quá trình tạo thế giới.",
     "cobblemon.config.ui.base_apricorn_tree_generation_chance": "Tỉ lệ cơ bản để xuất hiện cây bóng sồi",
     "cobblemon.cosmetic.held_logs.spruce": "Gỗ Vân Sam",
     "cobblemon.held_item.forbidden": "Bạn không thể đưa %1$s để %2$s giữ.",
@@ -7504,5 +7504,7 @@
     "cobblemon.ui.pokedex.info.form.alcremie-mintcream": "Kem bạc hà",
     "tag.item.cobblemon.berries.colour.blue": "Quả mọng xanh nước biển",
     "tag.item.cobblemon.berries.colour.light_blue": "Quả mọng xanh nước biển nhạt",
-    "tag.item.cobblemon.berries.colour.cyan": "Quả mọng lục lam"
+    "tag.item.cobblemon.berries.colour.cyan": "Quả mọng lục lam",
+    "advancements.cobblemon.plant_all_apricorn_sprouts": "Trồng rừng bóng sồi",
+    "advancements.cobblemon.plant_all_apricorn_sprouts.description": "Trồng tất cả các màu của cây bóng sồi"
 }
