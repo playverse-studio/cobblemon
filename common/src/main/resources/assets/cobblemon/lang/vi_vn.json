@@ -2242,7 +2242,7 @@
     "cobblemon.move.fleurcannon": "Pháo Hoa",
     "cobblemon.species.nosepass.desc": "Với giác quan từ tính cực kỳ chính xác, Nosepass theo bản năng tự hướng mình đến một vị trí địa lý cụ thể. Trong khi lý do đằng sau hành vi này vẫn còn là bí ẩn, những người du hành thường sử dụng Nosepass như một hướng dẫn viên trong những chuyến đi dài. Tuy nhiên, nếu một Nosepass thấy mình ở một chiều không gian khác, nó sẽ trở nên choáng váng và mất phương hướng, không thể xác định vị trí của chính mình.",
     "cobblemon.pokedex.variation.region_bias": "Khu vực Ưu tiên",
-    "advancements.cobblemon.craft_apricorn_balls": "Kurt Sẽ Tự Hào",
+    "advancements.cobblemon.craft_apricorn_balls": "Ông Kurt sẽ rất tự hào",
     "cobblemon.ui.pokedex.info.form.vivillon-wings-fancy": "Hoa mỹ",
     "cobblemon.ability.download.desc": "So sánh chỉ số Phòng Thủ và Phòng Thủ Đặc Biệt của đối thủ trước khi tăng chỉ số Tấn Công hoặc Sp. Atk của mình - tùy thuộc vào cái nào sẽ hiệu quả hơn.",
     "item.cobblemon.sitrus_berry": "Quả Sitrus",
@@ -7505,6 +7505,6 @@
     "tag.item.cobblemon.berries.colour.blue": "Quả mọng xanh nước biển",
     "tag.item.cobblemon.berries.colour.light_blue": "Quả mọng xanh nước biển nhạt",
     "tag.item.cobblemon.berries.colour.cyan": "Quả mọng lục lam",
-    "advancements.cobblemon.plant_all_apricorn_sprouts": "Trồng rừng bóng sồi",
+    "advancements.cobblemon.plant_all_apricorn_sprouts": "Trồng cây gây bóng sồi",
     "advancements.cobblemon.plant_all_apricorn_sprouts.description": "Trồng tất cả các màu của cây bóng sồi"
 }
