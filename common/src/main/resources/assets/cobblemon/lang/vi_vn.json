@@ -7481,7 +7481,7 @@
     "cobblemon.ui.pokedex.requirement.properties.nickname": "Phải được đặt tên là %1$s",
     "cobblemon.ui.pokedex.requirement.properties.type": "Phải mang hệ %1$s",
     "cobblemon.ui.pokedex.requirement.properties.nature": "Phải có tính cách %1$s",
-    "cobblemon.ui.pokedex.requirement.properties.held_item": "Phải đang giữ vật phẩm %1$s",
+    "cobblemon.ui.pokedex.requirement.properties.held_item": "đang giữ vật phẩm %1$s",
     "cobblemon.ui.pokedex.requirement.properties.and": "%1$s và %2$s",
     "cobblemon.ui.pokedex.requirement.nickname.malamar": "Phải được đặt tên là §aDinnerbone§r hoặc §aGrumm§r",
     "cobblemon.ui.pokedex.requirement.moon_phase.tooltip": "Tiến hóa cần đúng vào đêm %1$s",
