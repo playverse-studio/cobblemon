@@ -7443,7 +7443,7 @@
     "cobblemon.ui.edit.habitat.validation.phases_list": "Pha phải dùng định dạng số nguyên theo phạm vi, vd: 1-3 hoặc 1, 3-5, 6.",
     "cobblemon.ui.edit.habitat.validation.min_light": "Độ sáng thấp nhất phải từ 0 đến 15.",
     "cobblemon.ui.edit.habitat.validation.max_light": "Độ sáng cao nhất phải từ 0 đến 15.",
-    "cobblemon.ui.pokedex.requirement.battle_critical_hits.tooltip": "Phải tung được %1$s đòn chí mạng trong chiến đấu",
+    "cobblemon.ui.pokedex.requirement.battle_critical_hits.tooltip": "Phải tung được %1$s đòn chí mạng trong 1 trận đấu",
     "cobblemon.ui.pokedex.requirement.biome.anticondition.tooltip": "Phải không ở trong quần xã %1$s",
     "cobblemon.ui.pokedex.requirement.advancement.tooltip": "Người chơi phải có thành tựu %1$s",
     "cobblemon.ui.pokedex.requirement.biome.both.tooltip": "Phải ở trong quần xã %1$s và không ở trong quần xã %2$s",
@@ -7471,5 +7471,6 @@
     "cobblemon.ui.pokedex.requirement.weather.tooltip.thundering": "Tiến hóa khi trời giông bão",
     "cobblemon.ui.pokedex.requirement.weather.tooltip.raining": "Tiến hóa khi trời mưa",
     "cobblemon.ui.pokedex.requirement.use_move.tooltip": "Phải dùng chiêu %1$s trong chiến đấu",
-    "cobblemon.ui.pokedex.requirement.time_range.tooltip": "Tiến hóa khi %1$s"
+    "cobblemon.ui.pokedex.requirement.time_range.tooltip": "Tiến hóa khi %1$s",
+    "cobblemon.ui.pokedex.requirement.blocks_traveled.tooltip": "Phải di chuyển qua %1$s khối"
 }
