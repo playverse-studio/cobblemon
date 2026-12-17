@@ -7477,5 +7477,12 @@
     "cobblemon.ui.pokedex.requirement.structure.both.tooltip": "Cần ở trong phạm vi công trình %1$s và không ở trong %1$s",
     "cobblemon.ui.pokedex.requirement.structure.anticondition.tooltip": "Cần không ở trong phạm vi công trình %1$s",
     "cobblemon.ui.pokedex.requirement.stat_equal.tooltip": "Chỉ số %1$s phải ngang với chỉ số %2$s",
-    "cobblemon.ui.pokedex.requirement.stat_compare.tooltip": "Chỉ số %1$s phải cao hơn chỉ số %2$s"
+    "cobblemon.ui.pokedex.requirement.stat_compare.tooltip": "Chỉ số %1$s phải cao hơn chỉ số %2$s",
+    "cobblemon.ui.pokedex.requirement.properties.nickname": "Phải được đặt tên là %1$s",
+    "cobblemon.ui.pokedex.requirement.properties.type": "Phải mang hệ %1$s",
+    "cobblemon.ui.pokedex.requirement.properties.nature": "Phải có tính cách %1$s",
+    "cobblemon.ui.pokedex.requirement.properties.held_item": "Phải đang giữ vật phẩm %1$s",
+    "cobblemon.ui.pokedex.requirement.properties.and": "%1$s và %2$s",
+    "cobblemon.ui.pokedex.requirement.nickname.malamar": "Phải được đặt tên là §aDinnerbone§r hoặc §aGrumm§r",
+    "cobblemon.ui.pokedex.requirement.moon_phase.tooltip": "Phải tiến hóa trong đêm %1$s"
 }
