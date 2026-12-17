@@ -7498,5 +7498,6 @@
     "cobblemon.ui.pokedex.requirement.recoil.tooltip": "Phải tự phản lại %1$s sát thương trong 1 trận đấu",
     "cobblemon.ui.pokedex.requirement.properties.custom.cocoon_species": "kén %1$s",
     "cobblemon.ui.pokedex.requirement.property_range.tooltip": "Cần %1$s ở giữa %2$s và %3$s",
-    "cobblemon.ui.pokedex.requirement.pokemon_properties.tooltip": "Phải là %1$s"
+    "cobblemon.ui.pokedex.requirement.pokemon_properties.tooltip": "Phải là %1$s",
+    "cobblemon.ui.pokedex.requirement.negate.tooltip": "Không phải: %1$s"
 }
