@@ -7474,5 +7474,5 @@
     "cobblemon.ui.pokedex.requirement.time_range.tooltip": "Tiến hóa khi %1$s",
     "cobblemon.ui.pokedex.requirement.blocks_traveled.tooltip": "Phải di chuyển qua %1$s khối",
     "cobblemon.ui.pokedex.requirement.structure.tooltip": "Cần ở trong phạm vi công trình %1$s",
-    "cobblemon.ui.pokedex.requirement.structure.both.tooltip": "Phải ở trong phạm vi công trình %1$s và không phải %1$s"
+    "cobblemon.ui.pokedex.requirement.structure.both.tooltip": "Cần ở trong phạm vi công trình %1$s và không phải %1$s"
 }
