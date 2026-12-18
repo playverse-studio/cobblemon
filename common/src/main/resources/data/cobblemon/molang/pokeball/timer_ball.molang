@@ -1,0 +1,5 @@
+!q.pokemon.in_battle ? return 1.0;
+
+t.catchrate = ((q.battle.turn ?: 1.0) * (1229.0 / 4096.0));
+
+return t.catchrate > 4.0 ? 4.0 : t.catchrate;

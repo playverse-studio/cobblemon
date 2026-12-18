@@ -8,12 +8,9 @@
 
 package com.cobblemon.mod.common.api.pokeball.catching.modifiers
 
-import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.pokeball.PokeBalls
 import com.cobblemon.mod.common.api.pokeball.catching.CatchRateModifier
-import com.cobblemon.mod.common.api.pokedex.PokedexEntryProgress
 import com.cobblemon.mod.common.api.pokemon.status.Status
-import com.cobblemon.mod.common.api.spawning.fishing.FishingSpawnCause
 import com.cobblemon.mod.common.api.tags.CobblemonBiomeTags
 import com.cobblemon.mod.common.api.types.ElementalType
 import com.cobblemon.mod.common.battles.BattleRegistry
@@ -50,47 +47,6 @@ object CatchRateModifiers {
             2.5F
         else
             1F
-    }
-
-    /**
-     * Used by [PokeBalls.LURE_BALL].
-     * Checks if the entity has an aspect for being spawned from fishing.
-     * If yes boosts the catch rate by *4
-     */
-    val LURE = WorldStateModifier { _, entity ->
-        if (FishingSpawnCause.FISHED_ASPECT in entity.aspects)
-            4F
-        else
-            1F
-    }
-
-    /**
-     * Used by [PokeBalls.HEAVY_BALL].
-     * The base implementation of the heavy ball modifier mechanics.
-     */
-    val WEIGHT_BASED: CatchRateModifier = DynamicMultiplierModifier({ _, pokemon ->
-        // Remember we use hectograms not kilograms
-        when {
-            pokemon.form.weight >= 3000F -> 4F
-            pokemon.form.weight in 2000F..2999F -> 2.5F
-            pokemon.form.weight in 1000F..1999F -> 1.5F
-            else -> 1F
-        }
-    }) { _, pokemon -> pokemon.form.weight >= 1000F }
-
-    /**
-     * Used by [PokeBalls.REPEAT_BALL].
-     * Checks if the entity is registered as caught in the thrower's pokedex data.
-     * If yes boosts the catch rate by *2.5
-     */
-    val REPEAT: CatchRateModifier = WorldStateModifier { thrower, pokemon ->
-        val playerDexData = Cobblemon.playerDataManager.getPokedexData(thrower.uuid)
-        val speciesId = pokemon.pokemon.species.resourceIdentifier
-        val knowledge = playerDexData.getKnowledgeForSpecies(speciesId)
-        when (knowledge) {
-            PokedexEntryProgress.OWNED -> 3.5F
-            else -> 1F
-        }
     }
 
     /**
