@@ -1,0 +1,11 @@
+{
+  "model_2d": "cobblemon:poke_ball/dive_ball",
+  "model_3d": "cobblemon:item/poke_ball/dive_ball_model",
+  "water_drag": 0.99,
+  "throw_power": 1.25,
+  "modifier": {
+    "variant": "expression",
+    "query": "q.pokemon.is_underwater ? 3.5 : 1.0"
+  },
+  "effects": []
+}
