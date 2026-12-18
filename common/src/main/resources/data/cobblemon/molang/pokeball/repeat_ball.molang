@@ -1,0 +1,4 @@
+!q.thrower.is_player ? return 1.0;
+
+q.thrower.pokedex.has_caught(q.pokemon.species.identifier) ? return 3.5;
+return 1.0;

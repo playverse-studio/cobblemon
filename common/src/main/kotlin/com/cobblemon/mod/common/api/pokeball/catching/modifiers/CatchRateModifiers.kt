@@ -26,36 +26,6 @@ import com.cobblemon.mod.common.battles.BattleRegistry
  */
 object CatchRateModifiers {
     /**
-     * Used by [PokeBalls.DIVE_BALL].
-     * This is the Minecraft interpretation of the generation 3 mechanic.
-     */
-    val SUBMERGED_IN_WATER = WorldStateModifier { _, entity -> if (entity.isUnderWater) 3.5F else 1F }
-
-    /**
-     * Used by [PokeBalls.NEST_BALL].
-     * See the [Bulbapedia article](https://bulbapedia.bulbagarden.net/wiki/Nest_Ball) for more info.
-     */
-    val NEST: CatchRateModifier = DynamicMultiplierModifier({ _, pokemon -> (41 - pokemon.level) / 10F }) { _, pokemon -> pokemon.level < 30 }
-
-    /**
-     * Used by [PokeBalls.MOON_BALL].
-     * Boosts the catch rate 1.5× during Moon Phases 2 and 6 between the times of 12000 – 24000.
-     * 2.5× during Moon Phases 1 and 7 between the times of 12000 – 24000.
-     * 4× during Moon Phase 0 between the times of 12000 – 24000.
-     * 1× otherwise.
-     */
-    val MOON_PHASES: CatchRateModifier = WorldStateModifier { _, entity ->
-        if (entity.level().dayTime % 24000 < 12000)
-            return@WorldStateModifier 1F
-        when (entity.level().moonPhase) {
-            2, 6 -> 1.5F
-            1, 7 -> 2.5F
-            0 -> 4F
-            else -> 1F
-        }
-    }
-
-    /**
      * Used by [PokeBalls.DUSK_BALL].
      * Boosts the catch rate by various values depending on the light level.
      * *3 on light level of 0.
