@@ -322,8 +322,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     // </editor-fold>
 
     init {
-        create("friend_ball", effects = listOf("q.pokemon.set_friendship(150.0)".asExpressionLike()))
-        create("moon_ball", CatchRateModifiers.MOON_PHASES)
         create("net_ball", CatchRateModifiers.typeBoosting(3F, ElementalTypes.BUG, ElementalTypes.WATER))
         create("dive_ball", CatchRateModifiers.SUBMERGED_IN_WATER, waterDragValue = 0.99F)
         create("nest_ball", CatchRateModifiers.NEST)
@@ -331,7 +329,7 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
         create("timer_ball", CatchRateModifiers.turnBased { turn -> (1F + turn * (1229F / 4096F)).coerceAtMost(4F) })
         create("luxury_ball" /*effects = listOf(FriendshipEarningBoostEffect(2F))*/)
         create("dusk_ball", CatchRateModifiers.LIGHT_LEVEL)
-        create("heal_ball", effects = listOf("q.pokemon.heal()".asExpressionLike()))
+//        create("heal_ball", effects = listOf("q.pokemon.heal()".asExpressionLike()))
         create("quick_ball", CatchRateModifiers.turnBased { turn -> if (turn == 1) 5F else 1F })
         create("park_ball", CatchRateModifiers.PARK)
         create("dream_ball", CatchRateModifiers.statusBoosting(4F, Statuses.SLEEP))
