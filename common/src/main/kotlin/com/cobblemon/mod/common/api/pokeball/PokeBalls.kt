@@ -322,8 +322,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     // </editor-fold>
 
     init {
-        create("dive_ball", CatchRateModifiers.SUBMERGED_IN_WATER, waterDragValue = 0.99F)
-        create("nest_ball", CatchRateModifiers.NEST)
         create("repeat_ball", CatchRateModifiers.REPEAT)
         create("timer_ball", CatchRateModifiers.turnBased { turn -> (1F + turn * (1229F / 4096F)).coerceAtMost(4F) })
         create("luxury_ball" /*effects = listOf(FriendshipEarningBoostEffect(2F))*/)

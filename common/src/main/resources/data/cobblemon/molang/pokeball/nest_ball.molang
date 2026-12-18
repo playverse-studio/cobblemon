@@ -1,0 +1,2 @@
+(q.pokemon.level >= 30) ? return 1.0;
+return (41 - q.pokemon.level) / 10.0;
