@@ -322,7 +322,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     // </editor-fold>
 
     init {
-        create("net_ball", CatchRateModifiers.typeBoosting(3F, ElementalTypes.BUG, ElementalTypes.WATER))
         create("dive_ball", CatchRateModifiers.SUBMERGED_IN_WATER, waterDragValue = 0.99F)
         create("nest_ball", CatchRateModifiers.NEST)
         create("repeat_ball", CatchRateModifiers.REPEAT)

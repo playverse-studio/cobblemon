@@ -1,4 +1,4 @@
-q.pokemon.gender == 'N' ? return 1.0
+q.pokemon.gender == 'N' ? return 1.0;
 
 !q.same_gender_in_party
   ? return 1.0

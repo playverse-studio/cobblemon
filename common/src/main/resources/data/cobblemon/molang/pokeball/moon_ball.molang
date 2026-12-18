@@ -1,5 +1,5 @@
-(q.world.time_of_day < 12000) ? return 1.0
-(q.world.moon_phase == 2 || q.world.moon_phase == 2) ? return 1.5
-(q.world.moon_phase == 1 || q.world.moon_phase == 7) ? return 2.5
-(q.world.moon_phase == 0) ? return 4.0
-return 1.0
+(q.world.time_of_day < 12000) ? return 1.0;
+(q.world.moon_phase == 2 || q.world.moon_phase == 2) ? return 1.5;
+(q.world.moon_phase == 1 || q.world.moon_phase == 7) ? return 2.5;
+(q.world.moon_phase == 0) ? return 4.0;
+return 1.0;

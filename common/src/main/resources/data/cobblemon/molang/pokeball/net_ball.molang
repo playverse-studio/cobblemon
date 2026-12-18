@@ -1,0 +1,8 @@
+t.has_type = 0.0;
+
+q.for_each(t.type, q.pokemon.types, {
+    (t.type == 'bug' || t.type == 'water') ? t.has_type = 1.0;
+});
+
+(t.has_type == 1.0) ? return 3.0;
+return 1.0;
