@@ -62,6 +62,7 @@ object WorldMoLangFunctions : AbstractMoLangFunctionHolder<Holder<Level>>() {
         }
         functions["game_time"] = { DoubleValue(world.gameTime.toDouble()) }
         functions["time_of_day"] = { DoubleValue((world.dayTime % 24000).toDouble()) }
+        functions["moon_phase"] = { DoubleValue(world.moonPhase.toDouble()) }
         functions["server"] = { server()?.asMoLangValue() ?: DoubleValue.ZERO }
         functions["is_raining_at"] = { params ->
             val x = params.getInt(0)
