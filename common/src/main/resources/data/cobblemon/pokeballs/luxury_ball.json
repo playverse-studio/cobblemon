@@ -1,0 +1,17 @@
+{
+  "model_2d": "cobblemon:poke_ball/luxury_ball",
+  "model_3d": "cobblemon:item/poke_ball/luxury_ball_model",
+  "water_drag": 0.8,
+  "throw_power": 1.25,
+  "modifier": {
+    "variant": "simple",
+    "value": 1.0
+  },
+  "effects": [
+    {
+      "type": "lingering",
+      "callback": "cobblemon:friendship_updated",
+      "query": "cobblemon:luxury_ball"
+    }
+  ]
+}

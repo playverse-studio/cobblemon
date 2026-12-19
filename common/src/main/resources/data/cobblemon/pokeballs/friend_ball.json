@@ -9,7 +9,7 @@
   },
   "effects": [
     {
-      "type": "expression",
+      "type": "instant",
       "query": "q.pokemon.set_friendship(150.0)"
     }
   ]

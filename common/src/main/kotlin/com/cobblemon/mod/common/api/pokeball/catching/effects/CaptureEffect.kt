@@ -20,13 +20,10 @@ import net.minecraft.world.entity.LivingEntity
  * @since May 7th, 2022
  */
 interface CaptureEffect {
-    val lingering: Boolean
-
     /**
      * Apply this capture effect.
      *
-     * @param thrower The [LivingEntity] that threw the Pokéball.
      * @param pokemon The [Pokemon] being affected.
      */
-    fun apply(thrower: LivingEntity, pokemon: Pokemon)
+    fun apply(pokemon: Pokemon)
 }

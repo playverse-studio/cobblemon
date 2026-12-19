@@ -29,10 +29,7 @@ object CobblemonCatchRateModifierAdapter : CatchRateModifierAdapter {
 
     init {
         this.registerType(SimpleModifier.VARIANT, SimpleModifier::class)
-        this.registerType(BaseStatModifier.VARIANT, BaseStatModifier::class)
         this.registerType(GuaranteedModifier.VARIANT, GuaranteedModifier::class)
-        this.registerType(PropertyBasedModifier.VARIANT, PropertyBasedModifier::class)
-        this.registerType(LabelModifier.VARIANT, LabelModifier::class)
         this.registerType(ExpressionModifier.VARIANT, ExpressionModifier::class)
     }
 

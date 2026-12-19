@@ -48,36 +48,4 @@ object CatchRateModifiers {
         else
             1F
     }
-
-    /**
-     * Used by [PokeBalls.NET_BALL].
-     * Boosts the catch rate if the target is of the given types.
-     *
-     * @param multiplier The multiplier to be applied if the target has any of the accepted [types].
-     * @param types The [ElementalType]s that will trigger the multiplier.
-     * @return The multiplier modifier.
-     */
-    fun typeBoosting(multiplier: Float, vararg types: ElementalType): CatchRateModifier = MultiplierModifier(multiplier) { _, pokemon -> pokemon.types.any { type -> types.contains(type) } }
-
-    /**
-     * Used by [PokeBalls.DREAM_BALL].
-     * Boosts the catch rate if the target has any of the given status conditions.
-     *
-     * @param multiplier The multiplier to be applied if the target has any of the accepted [status].
-     * @param status The [Status]' that will trigger the multiplier.
-     * @return The multiplier modifier.
-     */
-    fun statusBoosting(multiplier: Float, vararg status: Status): CatchRateModifier = MultiplierModifier(multiplier) { _, pokemon -> status.contains(pokemon.status?.status ?: return@MultiplierModifier false ) }
-
-    /**
-     * Used by [PokeBalls.QUICK_BALL] and [PokeBalls.TIMER_BALL].
-     * Boosts the catch rate based on the number of turns a battle has lasted.
-     *
-     * @param multiplierCalculator Resolves the multiplier based on the number of turns.
-     * @return The multiplier modifier.
-     */
-    fun turnBased(multiplierCalculator: (turn: Int) -> Float) = BattleModifier {  player, _, _ ->
-        val battle = BattleRegistry.getBattleByParticipatingPlayer(player) ?: return@BattleModifier 1F
-        multiplierCalculator.invoke(battle.turn)
-    }
 }

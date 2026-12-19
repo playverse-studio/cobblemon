@@ -14,8 +14,11 @@ import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.events.CobblemonEvents
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMoLangValue
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.moLangFunctionMap
+import com.cobblemon.mod.common.api.pokeball.catching.effects.LingeringEffect
 import com.cobblemon.mod.common.platform.events.PlatformEvents
+import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.cobblemonResource
+import net.minecraft.resources.ResourceLocation
 
 /**
  * Handles the registration of the default Cobblemon event hooks into callbacks.
@@ -43,7 +46,10 @@ object CallbackHandler {
         CobblemonEvents.POKEMON_HEALED.subscribe { CobblemonCallbacks.run(cobblemonResource("pokemon_healed"), it.context, it.functions) }
         CobblemonEvents.POKEMON_ASPECTS_CHANGED.subscribe { CobblemonCallbacks.run(cobblemonResource("pokemon_aspects_changed"), it.context) }
         CobblemonEvents.LEVEL_UP_EVENT.subscribe { CobblemonCallbacks.run(cobblemonResource("level_up"), it.context, it.functions) }
-        CobblemonEvents.FRIENDSHIP_UPDATED.subscribe { CobblemonCallbacks.run(cobblemonResource("friendship_updated"), it.context, it.functions) }
+        CobblemonEvents.FRIENDSHIP_UPDATED.subscribe {
+            CobblemonCallbacks.run(cobblemonResource("friendship_updated"), it.context, it.functions)
+            runPokeBallEffects(cobblemonResource("friendship_updated"), it.pokemon)
+        }
         CobblemonEvents.FULLNESS_UPDATED.subscribe { CobblemonCallbacks.run(cobblemonResource("fullness_updated"), it.context, it.functions) }
         CobblemonEvents.HYPER_TRAINED_IV_PRE.subscribe { CobblemonCallbacks.run(cobblemonResource("hyper_trained_iv_pre"), it.context, it.functions) }
         CobblemonEvents.HYPER_TRAINED_IV_POST.subscribe { CobblemonCallbacks.run(cobblemonResource("hyper_trained_iv_post"), it.context) }
@@ -108,5 +114,22 @@ object CallbackHandler {
         PlatformEvents.RIGHT_CLICK_BLOCK.subscribe { CobblemonCallbacks.run(cobblemonResource("right_clicked_block"), it.context, it.functions) }
         PlatformEvents.RIGHT_CLICK_ENTITY.subscribe { CobblemonCallbacks.run(cobblemonResource("right_clicked_entity"), it.context, it.functions) }
         PlatformEvents.PLAYER_DEATH.subscribe { CobblemonCallbacks.run(cobblemonResource("player_died"), it.context) }
+    }
+
+    /**
+     * TODO: proof of concept - refactor later before feature release
+     * See conversation in DC(code) midnight 19.12.2026
+     * TL;DR refactor via injection of exact pokeball effects into callback registry on datapack load
+     * Pros - this fn goes away
+     * Cons - need to segregate pokeball effects from generic callbacks
+     * Runs lingering effects for pokeballs based on provided callback identifier and provided pokemon
+     */
+    private fun runPokeBallEffects(callback: ResourceLocation, pokemon: Pokemon) {
+        if (pokemon.isWild()) return
+        // Assemble all lingering effects for particular poke ball
+        pokemon.caughtBall.effects.filterIsInstance<LingeringEffect>().forEach { effect ->
+            if (effect.callback != callback) return@forEach
+            effect.apply(pokemon)
+        }
     }
 }
