@@ -319,8 +319,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
 
     init {
         /**
-//        create("heal_ball", effects = listOf("q.pokemon.heal()".asExpressionLike()))
-        create("quick_ball", CatchRateModifiers.turnBased { turn -> if (turn == 1) 5F else 1F })
         create("park_ball", CatchRateModifiers.PARK)
         create("dream_ball", CatchRateModifiers.statusBoosting(4F, Statuses.SLEEP))
         create(
