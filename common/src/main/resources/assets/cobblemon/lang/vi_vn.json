@@ -6466,7 +6466,7 @@
     "item.cobblemon.choice_band.tooltip": "Tăng Tấn Công của người giữ, nhưng khóa nó chỉ sử dụng một chiêu thức",
     "item.cobblemon.choice_specs.tooltip": "Tăng Tấn Công Đặc Biệt của người giữ, nhưng khóa nó chỉ sử dụng một chiêu thức",
     "item.cobblemon.cleanse_tag.tooltip": "Không có hiệu ứng",
-    "item.cobblemon.covert_cloak.tooltip": "Bảo vệ người giữ khỏi các hiệu ứng bổ sung khi bị tấn công bởi một chiêu thức gây sát thương",
+    "item.cobblemon.covert_cloak.tooltip": "Bảo vệ quái thú trang bị khỏi hiệu ứng phụ từ các chiêu tấn công của đối thủ",
     "item.cobblemon.eject_button.tooltip_1": "Hoán đổi người giữ ra ngoài khi bị tấn công bởi một chiêu thức gây sát thương",
     "item.cobblemon.eject_button.tooltip_2": "Tiêu hao khi sử dụng",
     "item.cobblemon.eject_pack.tooltip_1": "Hoán đổi người giữ nếu bất kỳ chỉ số nào bị giảm",
