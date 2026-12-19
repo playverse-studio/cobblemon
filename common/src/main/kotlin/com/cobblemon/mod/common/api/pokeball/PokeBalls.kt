@@ -11,16 +11,11 @@ package com.cobblemon.mod.common.api.pokeball
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonItems
-import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.data.ServerJsonDataRegistry
-import com.cobblemon.mod.common.api.events.CobblemonEvents
 import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.pokeball.catching.effects.CaptureEffect
 import com.cobblemon.mod.common.api.pokeball.catching.CatchRateModifier
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.CatchRateModifiers
 import com.cobblemon.mod.common.api.pokeball.catching.modifiers.ExpressionModifier
-import com.cobblemon.mod.common.api.pokemon.labels.CobblemonPokemonLabels
-import com.cobblemon.mod.common.api.pokemon.status.Statuses
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.item.components.PokeBallComponent
 import com.cobblemon.mod.common.net.messages.client.pokeballs.PokeBallsRegistrySyncPacket
@@ -38,7 +33,6 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.packs.PackType
 import net.minecraft.util.LowerCaseEnumTypeAdapterFactory
 import java.awt.Color
-import kotlin.math.roundToInt
 
 /**
  * The data registry for [PokeBall]s.
