@@ -10,7 +10,6 @@ package com.cobblemon.mod.common.api.molang.function
 
 import com.bedrockk.molang.runtime.MoParams
 import com.bedrockk.molang.runtime.value.DoubleValue
-import com.cobblemon.mod.common.client.gui.pokedex.renderTooltip
 import net.minecraft.core.Holder
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.biome.Biome

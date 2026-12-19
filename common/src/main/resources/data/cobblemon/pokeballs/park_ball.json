@@ -1,0 +1,11 @@
+{
+  "model_2d": "cobblemon:poke_ball/park_ball",
+  "model_3d": "cobblemon:item/poke_ball/park_ball_model",
+  "water_drag": 0.8,
+  "throw_power": 1.25,
+  "modifier": {
+    "variant": "expression",
+    "query": "q.biome.has_tag('#cobblemon:is_temperate') ? 2.5 : 1.0"
+  },
+  "effects": []
+}
