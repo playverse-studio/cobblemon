@@ -1,0 +1,3 @@
+(q.pokemon.light_level == 0.0) ? return 3.5;
+(q.pokemon.light_level <= 1.0 || q.pokemon.light_level <= 7.0) ? return 3.0;
+return 1.0;

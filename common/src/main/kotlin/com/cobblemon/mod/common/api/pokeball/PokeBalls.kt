@@ -318,8 +318,7 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     // </editor-fold>
 
     init {
-        create("luxury_ball" /*effects = listOf(FriendshipEarningBoostEffect(2F))*/)
-        create("dusk_ball", CatchRateModifiers.LIGHT_LEVEL)
+        /**
 //        create("heal_ball", effects = listOf("q.pokemon.heal()".asExpressionLike()))
         create("quick_ball", CatchRateModifiers.turnBased { turn -> if (turn == 1) 5F else 1F })
         create("park_ball", CatchRateModifiers.PARK)
@@ -339,6 +338,7 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
                 .forEach { increment *= it.multiplier }
             event.newFriendship = event.pokemon.friendship + increment.roundToInt()
         }
+        */
     }
 
     override fun reload(
