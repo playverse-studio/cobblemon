@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.util
 
+import com.bedrockk.molang.runtime.value.StringValue
 import com.cobblemon.mod.common.Cobblemon
 import com.mojang.brigadier.StringReader
 import com.mojang.brigadier.exceptions.CommandSyntaxException
@@ -64,3 +65,16 @@ fun StringReader.asIdentifierDefaultingNamespace(namespace: String = Cobblemon.M
         throw SimpleCommandExceptionType(Component.translatable("argument.id.invalid")).createWithContext(this)
     }
 }
+
+/**
+ * Returns molangified resource location for current instance
+ * @return The converted [StringValue]
+ */
+fun ResourceLocation.asMoLangValue(): StringValue = StringValue(this.toString())
+
+/**
+ * Returns molangified resource location for passed object
+ * @param location The [ResourceLocation] to convert
+ * @return The converted [StringValue]
+ */
+fun ResourceLocation.asMoLangValue(location: ResourceLocation): StringValue = StringValue(location.toString())
