@@ -77,11 +77,18 @@ class TrackerSide {
             trackMon.pokemon = pokemon.effectedPokemon
             trackMon.species = pokemon.effectedPokemon.species
             trackMon.form = pokemon.effectedPokemon.form
-            trackMon.currentHp = pokemon.maxHealth
-            trackMon.currentHpPercent = pokemon.health.toDouble() / pokemon.maxHealth.toDouble()
             trackMon.currentAbility = pokemon.effectedPokemon.ability
             trackMon.moves = pokemon.effectedPokemon.moveSet.toList()
         }
+
+        // in updateAlliedActiveState, after the active loop
+        side.actors.flatMap { it.pokemonList }.forEach { pokemon ->
+            val trackMon = actors.flatMap { it.party }.firstOrNull { it.id == pokemon.uuid } ?: return@forEach
+            trackMon.currentHp = pokemon.health
+            trackMon.currentHpPercent = pokemon.health.toDouble() / pokemon.maxHealth.toDouble()
+            trackMon.currentStatus = pokemon.effectedPokemon.status?.status?.showdownName
+        }
+
         //TODO count turns where applicable?
         sideHazards = side.contextManager.get(BattleContext.Type.HAZARD)?.map { it.id } ?: emptyList()
         tailwindCondition = side.contextManager.get(BattleContext.Type.TAILWIND)?.firstOrNull()?.id
@@ -112,6 +119,7 @@ class TrackerSide {
             if (trackMon.currentAbility != null || resetAbility) {
                 trackMon.currentAbility = (trackMon.form?.abilities ?: trackMon.species!!.abilities).first().template.create() //educated guess, abilities of a pokemon are known
             }
+            trackMon.currentHp = pokemon.health
             trackMon.currentHpPercent = pokemon.health.toDouble() / pokemon.maxHealth.toDouble()
         }
         //TODO count turns where applicable?
@@ -210,7 +218,7 @@ fun createAllied(pokemon: BattlePokemon) : TrackerPokemon {
     trackerMon.pokemon = pokemon.effectedPokemon
     trackerMon.species = pokemon.effectedPokemon.species
     trackerMon.form = pokemon.effectedPokemon.form
-    trackerMon.currentHp = pokemon.maxHealth
+    trackerMon.currentHp = pokemon.health
     trackerMon.currentHpPercent = pokemon.health.toDouble() / pokemon.maxHealth.toDouble()
     trackerMon.currentAbility = pokemon.effectedPokemon.ability
     trackerMon.moves = pokemon.effectedPokemon.moveSet.toList()

@@ -248,7 +248,7 @@ object AIUtility {
 
     val entryHazards = listOf("spikes", "stealthrock", "stickyweb", "toxicspikes")
     val antiHazardsMoves = listOf("rapidspin", "defog", "tidyup")
-    val antiBoostMoves = listOf("slearsmog","haze")
+    val antiBoostMoves = listOf("clearsmog","haze")
     val pivotMoves = listOf("uturn", "flipturn", "partingshot", "batonpass", "shedtail", "voltswitch", "teleport")
     val setupMoves = setOf("tailwind", "trickroom", "auroraveil", "lightscreen", "reflect")
     val selfRecoveryMoves = listOf("healorder", "milkdrink", "recover", "rest", "roost", "slackoff", "softboiled")
@@ -281,7 +281,7 @@ object AIUtility {
     }
 
     val typeImmuneAbilities = mapOf(
-        "lightingrod" to ElementalTypes.ELECTRIC,
+        "lightningrod" to ElementalTypes.ELECTRIC,
         "flashfire" to ElementalTypes.FIRE,
         "levitate" to ElementalTypes.GROUND,
         "sapsipper" to ElementalTypes.GRASS,

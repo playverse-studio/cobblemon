@@ -159,12 +159,12 @@ class StrongBattleAI(skill: Int) : BattleAI {
         }
         val weather = when {
             // Sunny Weather
-            activeTracker.currentWeather == "sunny" && (moveData.getEffectiveElementalType(attacker.pokemon) == ElementalTypes.FIRE || moveData.name == "hydrosteam") -> 1.5
-            activeTracker.currentWeather == "sunny" && moveData.getEffectiveElementalType(attacker.pokemon) == ElementalTypes.WATER -> 0.5
+            activeTracker.currentWeather == "sunnyday" && (moveData.getEffectiveElementalType(attacker.pokemon) == ElementalTypes.FIRE || moveData.name == "hydrosteam") -> 1.5
+            activeTracker.currentWeather == "sunnyday" && moveData.getEffectiveElementalType(attacker.pokemon) == ElementalTypes.WATER -> 0.5
 
             // Rainy Weather
-            activeTracker.currentWeather == "raining" && moveData.getEffectiveElementalType(attacker.pokemon) == ElementalTypes.WATER-> 1.5
-            activeTracker.currentWeather == "raining" && moveData.getEffectiveElementalType(attacker.pokemon) == ElementalTypes.FIRE-> 0.5
+            activeTracker.currentWeather == "raindance" && moveData.getEffectiveElementalType(attacker.pokemon) == ElementalTypes.WATER-> 1.5
+            activeTracker.currentWeather == "raindance" && moveData.getEffectiveElementalType(attacker.pokemon) == ElementalTypes.FIRE-> 0.5
 
             // Add other cases below for weather
 
@@ -172,7 +172,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
         }
         val damageTypeMultiplier = moveDamageMultiplier(attacker, moveData, opponent)
         val burn = when {
-            (opponent.pokemon?.status?.status?.showdownName ?: opponent.currentStatus) == Statuses.BURN.showdownName && moveData.damageCategory == DamageCategories.PHYSICAL -> 0.5
+            (attacker.pokemon?.status?.status?.showdownName ?: attacker.currentStatus) == Statuses.BURN.showdownName && moveData.damageCategory == DamageCategories.PHYSICAL -> 0.5
             else -> 1.0
         }
         val hitsExpected = expectedHits(moveData)
@@ -211,6 +211,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
     ): ShowdownActionResponse {
         updateActiveTracker(aiSide, battle)
 
+        val activeTrackerPokemon = activeTracker.alliedSide.activePokemon.first { it.id == activeBattlePokemon.battlePokemon!!.uuid }
         val actorTracker = activeTracker.alliedSide.actors.first { it.uuid == activeBattlePokemon.actor.uuid }
         val availableSwitches = actorTracker.party
             .map {Pair(it, activeBattlePokemon.actor.pokemonList.first { poke -> poke.uuid == it.id })}
@@ -224,6 +225,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
                 ?: return PassActionResponse
 
             bestSwitch.second.willBeSwitchedIn = true
+            activeTrackerPokemon.firstTurn = false
             return SwitchActionResponse(bestSwitch.second.uuid)
         }
         if (moveset == null) {
@@ -234,7 +236,6 @@ class StrongBattleAI(skill: Int) : BattleAI {
             return@choose chooseMove(it, activeBattlePokemon)
         }
 
-        val activeTrackerPokemon = activeTracker.alliedSide.activePokemon.first { it.id == activeBattlePokemon.battlePokemon!!.uuid }
         val opponents = activeTracker.opponentSide.activePokemon
 
         // Update protect count if it's on cooldown and implement a random reduction to the count to not be predictable
@@ -252,6 +253,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
 
         val randomMove = availableMoves.randomOrNull()
         if (randomMove == null) {
+            activeTrackerPokemon.firstTurn = false
             if (moveset.moves.any { it.id == "struggle" })
                 return MoveActionResponse("struggle")
             else throw IllegalActionChoiceException(activeBattlePokemon.actor,
@@ -260,18 +262,22 @@ class StrongBattleAI(skill: Int) : BattleAI {
 
         if (!checkSkillLevel()) return chooseMove(randomMove.first, activeBattlePokemon)
 
+        val shouldSwitch = checkSwitchOutSkill() && shouldSwitchOut(aiSide, battle, activeBattlePokemon, moveset)
+
         // switch out based on current matchup on the field
-        if (checkSwitchOutSkill() && shouldSwitchOut(aiSide, battle, activeBattlePokemon, moveset)) {
-            considerSwitching(activeBattlePokemon, activeTrackerPokemon, opponents, availableMoves, availableSwitches, battle, aiSide)?.let { return it }
+        if (shouldSwitch) {
+            considerSwitching(activeBattlePokemon, activeTrackerPokemon, opponents, availableMoves, availableSwitches, battle, aiSide)?.let {
+                return it
+            }
         }
 
         // If HP is below 30% and not switching out, always use the most damaging move
-        if (activeTrackerPokemon.currentHpPercent < 0.3 && !shouldSwitchOut(aiSide, battle, activeBattlePokemon, moveset)) {
+        if (activeTrackerPokemon.currentHpPercent < 0.3 && !shouldSwitch) {
             findAndUseMostDamagingMove(activeBattlePokemon, activeTrackerPokemon, opponents, availableMoves, moveset, battle, aiSide)?.let { return it }
         }
 
         // Decision-making based on move availability and switch-out condition
-        if (!shouldSwitchOut(aiSide, battle, activeBattlePokemon, moveset)) {
+        if (!shouldSwitch) {
             val nRemainingMons = activeTracker.alliedSide.actors.sumOf { actor -> actor.party.filter { it.currentHpPercent > 0 }.size }
             val nOppRemainingMons = activeTracker.opponentSide.actors.sumOf { actor -> actor.party.filter { it.currentHpPercent > 0 }.size }
 
@@ -279,7 +285,6 @@ class StrongBattleAI(skill: Int) : BattleAI {
             availableMoves.firstOrNull { activeTrackerPokemon.currentStatus == Statuses.SLEEP.showdownName && it.first.id == "sleeptalk" }?.let {
                 return chooseMove(it.first, activeBattlePokemon)
             }
-
 
             // Fake Out
             availableMoves.firstOrNull { it.first.id == "fakeout" && activeTrackerPokemon.firstTurn }?.let { fakeOut ->
@@ -419,11 +424,15 @@ class StrongBattleAI(skill: Int) : BattleAI {
             // Protect style moves
             for (move in availableMoves) {
                 if (move.first.id in AIUtility.protectMoves) {
-                    // Stall out side conditions
-                    if ((activeTracker.opponentSide.screenCondition != null || activeTracker.opponentSide.tailwindCondition != null) &&
-                        (activeTracker.alliedSide.screenCondition == null || activeTracker.alliedSide.tailwindCondition == null)  ||
-                        opponents.any { it.currentStatus == null } &&
-                        activeTrackerPokemon.protectCount == 0 && opponents.none { it.currentAbility?.name == "unseenfist"}) {
+                    val opponentsHaveScreens = activeTracker.opponentSide.screenCondition != null || activeTracker.opponentSide.tailwindCondition != null
+                    val alliesHaveScreens = activeTracker.alliedSide.screenCondition != null || activeTracker.alliedSide.tailwindCondition != null
+                    val shouldStallBecauseOfScreens = opponentsHaveScreens && !alliesHaveScreens
+                    val shouldStallBecauseOpponentHasStatus = opponents.any { it.currentStatus != null } // todo shouldn't this just be painful statuses
+
+                    if ((shouldStallBecauseOfScreens || shouldStallBecauseOpponentHasStatus) &&
+                        activeTrackerPokemon.protectCount == 0 &&
+                        opponents.none { it.currentAbility?.name == "unseenfist" }
+                    ) {
                         activeTrackerPokemon.protectCount = 3
                         return chooseMove(move.first, activeBattlePokemon)
                     }
@@ -441,14 +450,14 @@ class StrongBattleAI(skill: Int) : BattleAI {
         }
 
         // switch out
-        if (shouldSwitchOut(aiSide, battle, activeBattlePokemon, moveset)) {
+        if (shouldSwitch) {
             val bestEstimation = availableSwitches.maxByOrNull { estimateMatchup(activeBattlePokemon, aiSide, battle, it.first) }
             bestEstimation?.let {
                 it.second.willBeSwitchedIn = true
+                activeTrackerPokemon.firstTurn = false
                 return SwitchActionResponse(it.second.uuid)
             }
         }
-        activeTrackerPokemon.firstTurn = false
 
         return chooseMove(randomMove.first, activeBattlePokemon)
     }
@@ -496,7 +505,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
         // TODO: Need to check for Safeguard and Misty Terrain
         val ability = target.pokemon?.ability?.name ?: target.currentAbility ?: return false
         return listOf("comatose", "purifyingsalt").contains(ability) ||
-                (activeTracker.currentWeather == "sunny" && ability == "leafguard")
+                (activeTracker.currentWeather == "sunnyday" && ability == "leafguard")
     }
 
     fun shouldSwitchOut(side: BattleSide, battle: PokemonBattle, activeBattlePokemon: ActiveBattlePokemon, moveset: ShowdownMoveset): Boolean {
@@ -526,7 +535,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
             return false
         }
 
-        if(bestSwitchScore < 1) {
+        if (bestSwitchScore < 1) {
             return false
         }
         // todo add some way to keep track of the player's boosting to see if it needs to switch out to something that can stop it
@@ -557,11 +566,10 @@ class StrongBattleAI(skill: Int) : BattleAI {
             return false
 
 
-
         // ...and a 'good' reason to switch out
-        if (opponentActiveTracker.any { it.boosts.getOrDefault(Stats.ACCURACY, 0) <= accuracySwitchThreshold } ||
-            opponentActiveTracker.any { it.boosts.getOrDefault(Stats.DEFENCE, 0) <= -3 } ||
-            opponentActiveTracker.any { it.boosts.getOrDefault(Stats.SPECIAL_DEFENCE, 0) <= -3 }
+        if (activeTrackerPokemon.boosts.getOrDefault(Stats.ACCURACY, 0) <= accuracySwitchThreshold ||
+            activeTrackerPokemon.boosts.getOrDefault(Stats.DEFENCE, 0) <= -3 ||
+            activeTrackerPokemon.boosts.getOrDefault(Stats.SPECIAL_DEFENCE, 0) <= -3
         )
             return true
 
@@ -640,25 +648,25 @@ class StrongBattleAI(skill: Int) : BattleAI {
     }
 
     // returns an approximate number of hits for a given move for estimation purposes
-    fun expectedHits(move: MoveTemplate): Int {
+    fun expectedHits(move: MoveTemplate): Double {
         val minMaxHits = AIUtility.multiHitMoves[move.name]
         if (move.name == "triplekick" || move.name == "tripleaxel") {
             //Triple Kick and Triple Axel have an accuracy check for each hit, and also
             //rise in BP for each hit
-            return (1 + 2 * 0.9 + 3 * 0.81).toInt()
+            return 1 + 2 * 0.9 + 3 * 0.81
         }
         if (move.name == "populationbomb") {
             // population bomb hits until it misses, 90% accuracy
-            return 7
+            return 7.0
         }
         return if (minMaxHits == null)
         // non multihit move
-            1
+            1.0
         else if (minMaxHits.first == minMaxHits.second)
-            minMaxHits.first
+            minMaxHits.first.toDouble()
         else {
             // It hits 2-5 times
-            (2 + 3) / 3 + (4 + 5) / 6
+            (2 + 3) / 3.0 + (4 + 5) / 6.0
         }
     }
 
@@ -741,7 +749,8 @@ class StrongBattleAI(skill: Int) : BattleAI {
             if (move.first.target == MoveTarget.self) {
                 return chooseMove(move.first, activeBattlePokemon, activeBattlePokemon)
             } else if (singleTargetList != null) {
-                val potentialTarget =  singleTargetList.associateWith { moveDamageMultiplier(activeTrackerPokemon, move.second, opponents.first {opp -> opp.id == it.battlePokemon!!.uuid}) }
+                val potentialTarget =  singleTargetList
+                    .associateWith { moveDamageMultiplier(activeTrackerPokemon, move.second, opponents.first {opp -> opp.id == it.battlePokemon!!.uuid}) }
                     .maxByOrNull { it.value }
                 if (potentialTarget != null && potentialTarget.value > 0)
                     return chooseMove(move.first, activeBattlePokemon, potentialTarget.key)
@@ -765,6 +774,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
         val bestMatchup = availableSwitches.find { estimateMatchup(activeBattlePokemon, aiSide, battle, it.first) == bestEstimation }
         bestMatchup?.let {
             it.second.willBeSwitchedIn = true
+            activeTrackerPokemon.firstTurn = false
             return SwitchActionResponse(it.second.uuid)
         }
         return null
@@ -791,7 +801,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
                     .maxByOrNull { it.value }
                 if (potentialTarget != null && potentialTarget.value > 0)
                     return chooseMove(move.first, activeBattlePokemon, potentialTarget.key)
-            } else if (multiTargetList != null && !multiTargetList.isNotEmpty()) {
+            } else if (multiTargetList != null && multiTargetList.isNotEmpty()) {
                 // multi target move
                 // we need to check if our side is affected and if it is, weigh it up against opponents
                 val (allies, opponents) = multiTargetList.partition { it.isAllied(activeBattlePokemon) }
@@ -834,7 +844,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
                 if (singleTargetList != null && singleTargetList.isNotEmpty()) {
                     val sensibleTargets = opponents
                         .filter { it.id in singleTargetList.map { it.battlePokemon!!.uuid } }
-                        .filterNot { (calculateDamage(move.first, activeTrackerPokemon, it) >= (it.currentHpPercent * statusDamageConsiderationThreshold)) }
+                        .filterNot { (calculateDamage(move.first, activeTrackerPokemon, it) >= ((it.currentHp ?: 0) * statusDamageConsiderationThreshold)) }
                         .filter {
                             (if (isPersistent) it.currentStatus == null else it.currentVolatile != status) &&
                                     it.currentHpPercent > 0.3 &&
@@ -859,7 +869,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
                                 }
                             }
                             Statuses.SLEEP.showdownName -> {
-                                if (move.first.id in listOf("spore", "sleeppoweder")) {
+                                if (move.first.id in listOf("spore", "sleeppowder")) {
                                     return chooseMove(move.first, activeBattlePokemon, singleTargetList.first { it.battlePokemon!!.uuid == potentialTarget.id })
                                 }
                             }
@@ -950,7 +960,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
             }
 
             // if opposing pokemon is steel type or poison type value this higher
-            if (move.first.id == "soak" && value.first?.battlePokemon?.effectedPokemon?.species?.types?.none { type -> type.name == "steel" || type.name == "posion"} == true)
+            if (move.first.id == "soak" && value.first?.battlePokemon?.effectedPokemon?.species?.types?.none { type -> type.name == "steel" || type.name == "poison"} == true)
                 value = value.first to 200.0 // change this to not be so hardcoded but valued for different circumstances
 
 
@@ -963,7 +973,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
             // todo stealth rock. Make list of all active hazards to get referenced
 
             // reduce value of Pivot moves if user doesn't want to switchout anyways todo unless maybe it was the only damaging move and needs to
-            if(move.first.id in AIUtility.pivotMoves && opponents.all { moveDamageMultiplier(activeTrackerPokemon, move.second, it) != 0.0 }
+            if (move.first.id in AIUtility.pivotMoves && opponents.all { moveDamageMultiplier(activeTrackerPokemon, move.second, it) != 0.0 }
                 && (!shouldSwitchOut(aiSide, battle, activeBattlePokemon, moveset) && opponents.none { !mostDamagingMove(move.first, moveset, activeTrackerPokemon, it)}))
                 value = null to 0.0
 
@@ -976,6 +986,7 @@ class StrongBattleAI(skill: Int) : BattleAI {
     }
 
     private fun chooseMove(move: InBattleMove, activeBattlePokemon: ActiveBattlePokemon, target: ActiveBattlePokemon? = null): MoveActionResponse {
+        activeTracker.alliedSide.activePokemon.first { it.id == activeBattlePokemon.battlePokemon!!.uuid }.firstTurn = false
         val targets = if (move.mustBeUsed()) null else move.target.targetList(activeBattlePokemon)
         if (targets.isNullOrEmpty())
             return MoveActionResponse(move.id)
