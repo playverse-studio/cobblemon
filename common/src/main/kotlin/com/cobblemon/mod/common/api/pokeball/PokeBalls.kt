@@ -319,8 +319,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
 
     init {
         /**
-        create("park_ball", CatchRateModifiers.PARK)
-        create("dream_ball", CatchRateModifiers.statusBoosting(4F, Statuses.SLEEP))
         create(
             "beast_ball",
             DynamicMultiplierModifier({ _, pokemon -> if (pokemon.hasLabels(CobblemonPokemonLabels.ULTRA_BEAST)) 5F else 0.1F }) { _, _ -> true })
