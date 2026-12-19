@@ -458,8 +458,8 @@ object PokemonMoLangFunctions : AbstractMoLangFunctionHolder<Pokemon>() {
         functions["is_alpha"] = { DoubleValue(pokemon.isAlpha) }
         functions["size_category"] = { StringValue(pokemon.getSizeCategory().name) }
         functions["full_heal"] = { pokemon.heal() }
-        // TODO: uuh no so sure about status, raise question
         functions["status"] = { pokemon.status?.status?.name?.asMoLangValue() ?: DoubleValue.ZERO }
+        functions["has_label"] = { params -> DoubleValue(pokemon.hasLabels(params.getString(0))) }
 
         return functions
     }
