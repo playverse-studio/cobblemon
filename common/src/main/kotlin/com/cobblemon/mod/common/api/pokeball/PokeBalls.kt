@@ -44,6 +44,7 @@ import kotlin.math.roundToInt
  * The data registry for [PokeBall]s.
  * All the pokeball fields are guaranteed to exist
  */
+@Suppress("unused")
 object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     // <editor-fold desc="Registry definitions">
     override val type = PackType.SERVER_DATA
@@ -316,26 +317,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     @get:JvmName("getStrangeBall")
     val STRANGE_BALL = create("strange_ball")
     // </editor-fold>
-
-    init {
-        /**
-        create(
-            "beast_ball",
-            DynamicMultiplierModifier({ _, pokemon -> if (pokemon.hasLabels(CobblemonPokemonLabels.ULTRA_BEAST)) 5F else 0.1F }) { _, _ -> true })
-
-        // Luxury ball effect, low priority as it must be triggered before soothe bell as of gen 4
-        CobblemonEvents.FRIENDSHIP_UPDATED.subscribe(priority = Priority.LOW) { event ->
-            if (!event.earned) return@subscribe
-
-            var increment = (event.newFriendship - event.pokemon.friendship).toFloat()
-            if (increment <= 0) return@subscribe
-
-            event.pokemon.caughtBall.effects.filterIsInstance<FriendshipEarningBoostEffect>()
-                .forEach { increment *= it.multiplier }
-            event.newFriendship = event.pokemon.friendship + increment.roundToInt()
-        }
-        */
-    }
 
     override fun reload(
         data: Map<ResourceLocation, PokeBall>,
