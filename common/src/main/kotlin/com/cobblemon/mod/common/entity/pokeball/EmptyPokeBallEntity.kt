@@ -50,6 +50,7 @@ import com.cobblemon.mod.common.net.messages.client.battle.BattleCaptureStartPac
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormEntityParticlePacket
 import com.cobblemon.mod.common.net.messages.client.spawn.SpawnPokeballPacket
 import com.cobblemon.mod.common.pokeball.PokeBall
+import com.cobblemon.mod.common.pokemon.PokemonMetData
 import com.cobblemon.mod.common.pokemon.ai.PokemonBrain
 import com.cobblemon.mod.common.pokemon.properties.UncatchableProperty
 import com.cobblemon.mod.common.util.asArrayValue
@@ -379,7 +380,8 @@ class EmptyPokeBallEntity : ThrowableItemProjectile, PosableEntity, WaterDragMod
                             .withQueryValue("pokemon", pokemon.asMoLangValue())
 
                         pokemon.pokemon.caughtBall = pokeBall
-                        pokeBall.effects.forEach { effect -> effect.resolve(effectsRuntime) }
+                        pokeBall.effects.forEach { effect -> effect.apply(player, pokemon.pokemon) }
+                        pokemon.pokemon.metData = PokemonMetData.create(player, pokemon.pokemon)
                         party.add(pokemon.pokemon)
                         val leashHolder = pokemon.leashHolder
 
