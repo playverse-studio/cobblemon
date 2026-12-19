@@ -41,6 +41,7 @@ import com.cobblemon.mod.common.util.getOrNull
 import com.cobblemon.mod.common.util.getStringOrNull
 import com.cobblemon.mod.common.util.isStandingOn
 import com.cobblemon.mod.common.util.resolve
+import com.cobblemon.mod.common.util.toBlockPos
 import com.cobblemon.mod.common.util.worldRegistry
 import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerLevel
@@ -100,6 +101,7 @@ object EntityMoLangFunctions : AbstractMoLangFunctionHolder<Entity>() {
         functions["is_on_fire"] = { DoubleValue(entity.isOnFire) }
         functions["is_invisible"] = { DoubleValue(entity.isInvisible) }
         functions["is_riding"] = { DoubleValue(entity.isPassenger) }
+        functions["light_level"] = { DoubleValue(entity.level().getMaxLocalRawBrightness(entity.position().toBlockPos())) }
         functions["set_name"] = { params ->
             val name = params.getString(0)
             entity.customName = name.text()
