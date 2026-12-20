@@ -260,6 +260,7 @@ object CobblemonFabric : CobblemonImplementation {
         EntityDataSerializers.registerSerializer(UUIDSetDataSerializer)
         EntityDataSerializers.registerSerializer(NPCPlayerTextureSerializer)
         EntityDataSerializers.registerSerializer(RideBoostsDataSerializer)
+        EntityDataSerializers.registerSerializer(MovementIntentDataSerializer)
     }
 
     override fun registerItems() {

@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.net.messages.client.spawn
 
+import com.cobblemon.mod.common.api.ai.movement.MovementIntent
 import com.cobblemon.mod.common.api.npc.NPCClasses
 import com.cobblemon.mod.common.entity.PoseType
 import com.cobblemon.mod.common.entity.npc.NPCEntity
@@ -45,6 +46,7 @@ class SpawnNPCPacket(
     var hitboxEyesHeight: Float = 1.62F,
     var hitboxScale: Float = 1F,
     var renderScale: Float = 1F,
+    var movementIntent: MovementIntent = MovementIntent.IDLE,
     vanillaSpawnPacket: ClientboundAddEntityPacket
 ) : SpawnExtraDataEntityPacket<SpawnNPCPacket, NPCEntity>(vanillaSpawnPacket) {
 
@@ -65,6 +67,7 @@ class SpawnNPCPacket(
         entity.hitboxEyesHeight,
         entity.hitboxScale,
         entity.renderScale,
+        entity.movementIntent,
         vanillaSpawnPacket
     )
 
@@ -86,6 +89,7 @@ class SpawnNPCPacket(
         buffer.writeFloat(hitboxEyesHeight)
         buffer.writeFloat(hitboxScale)
         buffer.writeFloat(renderScale)
+        buffer.writeEnumConstant(this.movementIntent)
     }
 
     override fun applyData(entity: NPCEntity, level: ClientLevel) {
@@ -105,6 +109,7 @@ class SpawnNPCPacket(
         entity.hitboxEyesHeight = this.hitboxEyesHeight
         entity.hitboxScale = this.hitboxScale
         entity.renderScale = this.renderScale
+        entity.movementIntent = this.movementIntent
     }
 
     override fun checkType(entity: Entity): Boolean = entity is NPCEntity
@@ -131,9 +136,10 @@ class SpawnNPCPacket(
             val hitboxEyesHeight = buffer.readFloat()
             val hitboxScale = buffer.readFloat()
             val renderScale = buffer.readFloat()
+            val movementIntent = buffer.readEnumConstant(MovementIntent::class.java)
             val vanillaPacket = decodeVanillaPacket(buffer)
 
-            return SpawnNPCPacket(npc, resourceIdentifier, aspects, level, battleIds, name, poseType, texture, hideNameTag, hitboxWidth, hitboxHeight, hitboxEyesHeight, hitboxScale, renderScale, vanillaPacket)
+            return SpawnNPCPacket(npc, resourceIdentifier, aspects, level, battleIds, name, poseType, texture, hideNameTag, hitboxWidth, hitboxHeight, hitboxEyesHeight, hitboxScale, renderScale, movementIntent, vanillaPacket)
         }
     }
 

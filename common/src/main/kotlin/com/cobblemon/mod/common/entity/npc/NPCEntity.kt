@@ -21,12 +21,14 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.booleanVariable
 import com.cobblemon.mod.common.api.ai.config.task.SharedEntityVariables
 import com.cobblemon.mod.common.api.ai.movement.MediumPreferences
+import com.cobblemon.mod.common.api.ai.movement.MovementIntent
 import com.cobblemon.mod.common.api.ai.movement.configFlag
 import com.cobblemon.mod.common.api.entity.PokemonSender
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.addFunctions
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMoLangValue
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.setup
 import com.cobblemon.mod.common.api.net.serializers.IdentifierDataSerializer
+import com.cobblemon.mod.common.api.net.serializers.MovementIntentDataSerializer
 import com.cobblemon.mod.common.api.net.serializers.NPCPlayerTextureSerializer
 import com.cobblemon.mod.common.api.net.serializers.PoseTypeDataSerializer
 import com.cobblemon.mod.common.api.net.serializers.StringSetDataSerializer
@@ -141,6 +143,13 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         set(value) {
             entityData.set(RENDER_SCALE, value)
         }
+
+    var movementIntent: MovementIntent
+        get() = entityData.get(MOVEMENT_INTENT)
+        internal set(value) {
+            entityData.set(MOVEMENT_INTENT, value)
+        }
+
 
     var hitboxScale: Float
         get() = entityData.get(HITBOX_SCALE)
@@ -328,6 +337,7 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         val HITBOX_WIDTH = SynchedEntityData.defineId(NPCEntity::class.java, EntityDataSerializers.FLOAT)
         val HITBOX_HEIGHT = SynchedEntityData.defineId(NPCEntity::class.java, EntityDataSerializers.FLOAT)
         val HITBOX_EYES_HEIGHT = SynchedEntityData.defineId(NPCEntity::class.java, EntityDataSerializers.FLOAT)
+        val MOVEMENT_INTENT = SynchedEntityData.defineId(NPCEntity::class.java, MovementIntentDataSerializer)
 
 //        val BATTLING = Activity.register("npc_battling")
 
@@ -357,6 +367,7 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         builder.define(HITBOX_WIDTH, 0.6F)
         builder.define(HITBOX_HEIGHT, 1.8F)
         builder.define(HITBOX_EYES_HEIGHT, 1.7F)
+        builder.define(MOVEMENT_INTENT, MovementIntent.IDLE)
     }
 
     override fun getAddEntityPacket(serverEntity: ServerEntity) = ClientboundCustomPayloadPacket(

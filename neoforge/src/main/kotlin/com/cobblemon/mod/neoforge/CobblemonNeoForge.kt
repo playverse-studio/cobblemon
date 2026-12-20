@@ -281,6 +281,7 @@ class CobblemonNeoForge : CobblemonImplementation {
                 helper.register(IdentifierDataSerializer.ID, IdentifierDataSerializer)
                 helper.register(UUIDSetDataSerializer.ID, UUIDSetDataSerializer)
                 helper.register(NPCPlayerTextureSerializer.ID, NPCPlayerTextureSerializer)
+                helper.register(MovementIntentDataSerializer.ID, MovementIntentDataSerializer)
             }
         }
     }

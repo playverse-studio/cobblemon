@@ -21,6 +21,8 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.idleBoredomDistra
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndMoveFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
+import com.cobblemon.mod.common.api.ai.movement.MovementIntent
+import com.cobblemon.mod.common.api.ai.movement.TraversalPolicy
 import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
 import com.cobblemon.mod.common.util.asExpression
@@ -115,6 +117,13 @@ class WanderAround(
             return ObjectiveStatus.INVALID
         }
 
+        val intent = MovementIntent.entries.toTypedArray().random()
+        val speed = molang.resolveFloat(speedMultiplier) * when (intent) {
+            MovementIntent.IDLE -> 1.0F
+            MovementIntent.COMFORT -> 1.25F
+            MovementIntent.URGENT -> 1.6F
+        }
+
         remainingCooldownTicks = cooldownTicks
         val walkTarget = types.firstNotNullOfOrNull {
             it.generateWalkTarget(
@@ -124,13 +133,13 @@ class WanderAround(
                 minimumHeight = molang.resolveInt(minimumHeight),
                 maximumHeight = molang.resolveInt(maximumHeight),
                 avoidTargetingAir = molang.resolveBoolean(avoidTargetingAir),
-                speedMultiplier = molang.resolveFloat(speedMultiplier),
+                speedMultiplier = speed,
                 center = wanderControl?.center,
                 maxAttempts = wanderControl?.maxAttempts ?: 4
             )
         } ?: return ObjectiveStatus.ACTIVE
 
-        val movementTracker = RegularMovementTracker.attempt(entity, walkTarget)
+        val movementTracker = RegularMovementTracker.attempt(entity, walkTarget, TraversalPolicy.forIntent(entity, intent))
             ?: return ObjectiveStatus.ACTIVE
 
 

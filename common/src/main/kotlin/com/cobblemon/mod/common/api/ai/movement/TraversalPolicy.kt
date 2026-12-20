@@ -31,7 +31,7 @@ import net.minecraft.world.entity.LivingEntity
 class TraversalPolicy(
     val capabilities: MovementCapabilities,
     /** Shown in debugging. */
-    val description: String,
+    val intent: MovementIntent,
     /** The cost of entering an occupancy in a fluid, or null if it's forbidden. */
     private val pricing: (Occupancy, FluidKind) -> Float?,
 ) {
@@ -45,7 +45,7 @@ class TraversalPolicy(
 
     fun allows(occupancy: Occupancy, fluid: FluidKind) = cost(occupancy, fluid) != null
 
-    override fun toString() = "TraversalPolicy($description)"
+    override fun toString() = "TraversalPolicy($intent)"
 
     companion object {
         /** Path cost of something at the limit of what the entity will put up with. Comparable to the old fluid malus. */
@@ -77,7 +77,7 @@ class TraversalPolicy(
             val pos = BlockPos(Mth.floor(box.minX), Mth.floor(box.minY + 0.5), Mth.floor(box.minZ))
             val currentOccupancy = Occupancy.at(capabilities, entity.eyeHeight, pos, level::getBlockState)
             val currentFluid = FluidKind.of(level.getFluidState(pos))
-            return TraversalPolicy(capabilities, intent.name.lowercase()) { occupancy, fluid ->
+            return TraversalPolicy(capabilities, intent) { occupancy, fluid ->
                 if (within != null && !within(occupancy, fluid)) {
                     return@TraversalPolicy null
                 }
@@ -96,7 +96,7 @@ class TraversalPolicy(
         fun escapeFluid(entity: LivingEntity, fluid: FluidKind): TraversalPolicy {
             val capabilities = MovementCapabilities.of(entity)
             val preferences = MediumPreferences.of(entity)
-            return TraversalPolicy(capabilities, "escape ${fluid.name.lowercase()}") { occupancy, nodeFluid ->
+            return TraversalPolicy(capabilities, MovementIntent.URGENT) { occupancy, nodeFluid ->
                 if (nodeFluid != fluid || fluid == FluidKind.NONE) {
                     val discomfort = preferences.discomfort(occupancy, nodeFluid, capabilities) ?: return@TraversalPolicy null
                     return@TraversalPolicy if (discomfort > MovementIntent.URGENT.tolerance) null else discomfort * DISCOMFORT_COST

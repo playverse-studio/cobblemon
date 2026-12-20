@@ -13,6 +13,9 @@ import com.bedrockk.molang.runtime.value.DoubleValue
 import com.bedrockk.molang.runtime.value.MoValue
 import com.cobblemon.mod.common.CobblemonActivities
 import com.cobblemon.mod.common.CobblemonMemories
+import com.cobblemon.mod.common.api.ai.biggerbrain.RegularMovementTracker
+import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.MovementTrackerFixation
+import com.cobblemon.mod.common.api.ai.movement.MovementIntent
 import com.cobblemon.mod.common.api.dialogue.ActiveDialogue
 import com.cobblemon.mod.common.api.dialogue.DialogueManager
 import com.cobblemon.mod.common.api.dialogue.Dialogues
@@ -45,6 +48,21 @@ class NPCServerDelegate : NPCSideDelegate {
     override fun tick(entity: NPCEntity) {
         super.tick(entity)
         updatePoseType(entity)
+        updateMovementIntent(entity)
+    }
+
+    fun updateMovementIntent(entity: NPCEntity) {
+        val fixation = entity.biggerBrain.fixation
+        var intent = MovementIntent.IDLE
+        if (fixation != null && fixation is MovementTrackerFixation) {
+            val tracker = fixation.movementTracker
+            if (tracker != null && tracker is RegularMovementTracker && tracker.policy != null) {
+                intent = tracker.policy.intent
+            }
+        }
+        if (intent != entity.movementIntent) {
+            entity.movementIntent = intent
+        }
     }
 
     fun updatePoseType(entity: NPCEntity) {

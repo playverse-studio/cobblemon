@@ -29,7 +29,7 @@
     },
     "battle-standing": {
       "poseTypes": ["STAND", "PORTRAIT", "PROFILE"],
-      "condition": "q.in_battle() == true",
+      "condition": "q.in_battle == true",
       "animations": [
         "q.look('head')",
         "q.bedrock('npc_basic', 'battle_idle')"
@@ -38,9 +38,28 @@
     },
     "walk": {
       "poseTypes": ["WALK"],
+      "condition": "q.movement_intent == 'IDLE'",
       "animations": [
         "q.look('head')",
         "q.bedrock('npc_basic', 'ground_walk')"
+      ],
+      "quirks": ["q.bedrock_quirk('npc_basic', 'blink')"]
+    },
+    "jog": {
+      "poseTypes": ["WALK"],
+      "condition": "q.movement_intent == 'COMFORT'",
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('npc_basic', 'ground_jog')"
+      ],
+      "quirks": ["q.bedrock_quirk('npc_basic', 'blink')"]
+    },
+    "run": {
+      "poseTypes": ["WALK"],
+      "condition": "q.movement_intent == 'URGENT'",
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('npc_basic', 'ground_run')"
       ],
       "quirks": ["q.bedrock_quirk('npc_basic', 'blink')"]
     },

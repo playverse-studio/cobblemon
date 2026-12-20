@@ -297,6 +297,7 @@ object NPCMoLangFunctions : AbstractMoLangFunctionHolder<NPCEntity>() {
             npc.npc.battleTheme = soundId
             DoubleValue.ONE
         }
+        functions["movement_intent"] = { _ -> StringValue(npc.movementIntent.name) }
 
         return functions
     }
