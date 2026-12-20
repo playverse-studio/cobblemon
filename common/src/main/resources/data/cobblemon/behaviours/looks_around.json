@@ -3,7 +3,10 @@
   "description": "cobblemon.behaviour.looks_around.desc",
   "configurations": [
     {
-      "type": "cobblemon:add_objectives",
+      "type": "cobblemon:add",
+      "senses": [
+        "cobblemon:nearby_entities"
+      ],
       "objectivesByPriority": {
         "6": [
           "cobblemon:look_at_nearby_entities"

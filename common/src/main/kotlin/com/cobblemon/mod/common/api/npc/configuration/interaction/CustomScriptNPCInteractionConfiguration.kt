@@ -19,6 +19,7 @@ import com.cobblemon.mod.common.util.writeString
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.server.level.ServerPlayer
+import java.util.UUID
 
 /**
  * An [NPCInteractConfiguration] which has a MoLang script defined in the configuration directly
@@ -30,33 +31,34 @@ import net.minecraft.server.level.ServerPlayer
 class CustomScriptNPCInteractionConfiguration : NPCInteractConfiguration {
     override val type: String = "custom_script"
     var script: ExpressionLike = "1".asExpressionLike()
+    override var rInteraction = false
 
     override fun encode(buffer: RegistryFriendlyByteBuf) {
         buffer.writeString(script.getString())
+        buffer.writeBoolean(rInteraction)
     }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
         script = buffer.readString().asExpressionLike()
+        rInteraction = buffer.readBoolean()
     }
 
     override fun writeToNBT(compoundTag: CompoundTag) {
         compoundTag.putString(DataKeys.NPC_INTERACT_CUSTOM_SCRIPT, script.getString())
+        compoundTag.putBoolean(DataKeys.NPC_INTERACT_R_INTERACTION, rInteraction)
     }
 
     override fun readFromNBT(compoundTag: CompoundTag) {
         script = compoundTag.getString(DataKeys.NPC_INTERACT_CUSTOM_SCRIPT).asExpressionLike()
+        rInteraction = compoundTag.getBoolean(DataKeys.NPC_INTERACT_R_INTERACTION)
     }
 
-    override fun interact(npc: NPCEntity, player: ServerPlayer): Boolean {
+    override fun interact(npc: NPCEntity, player: ServerPlayer, selectedPokemonId: UUID?): Boolean {
         val context = mapOf(
             "npc" to npc.struct,
             "player" to player.asMoLangValue()
         )
         script.resolve(npc.runtime, context)
         return true
-    }
-
-    override fun isDifferentTo(other: NPCInteractConfiguration): Boolean {
-        return other !is CustomScriptNPCInteractionConfiguration || other.script.getString() != script.getString()
     }
 }

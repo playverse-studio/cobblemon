@@ -49,10 +49,10 @@ data class BattleFormat(
         }
 
         fun fromFormatIdentifier(id: String): BattleFormat = when (id) {
-            "single_battle", "single", "singles" -> BattleFormat.GEN_9_SINGLES
-            "double_battle", "double", "doubles" -> BattleFormat.GEN_9_DOUBLES
-            "triple_battle", "triple", "triples" -> BattleFormat.GEN_9_TRIPLES
-            else ->  BattleFormat.GEN_9_SINGLES
+            "single_battle", "single", "singles" -> GEN_9_SINGLES
+            "double_battle", "double", "doubles" -> GEN_9_DOUBLES
+            "triple_battle", "triple", "triples" -> GEN_9_TRIPLES
+            else ->  GEN_9_SINGLES
         }
 
         val GEN_9_SINGLES = BattleFormat(

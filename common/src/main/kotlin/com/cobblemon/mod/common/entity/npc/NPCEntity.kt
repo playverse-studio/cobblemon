@@ -26,7 +26,6 @@ import com.cobblemon.mod.common.api.entity.PokemonSender
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.addFunctions
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMoLangValue
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.setup
-import com.cobblemon.mod.common.api.moves.animations.ActionEffectContext
 import com.cobblemon.mod.common.api.net.serializers.IdentifierDataSerializer
 import com.cobblemon.mod.common.api.net.serializers.NPCPlayerTextureSerializer
 import com.cobblemon.mod.common.api.net.serializers.PoseTypeDataSerializer
@@ -60,9 +59,6 @@ import com.cobblemon.mod.common.util.withNPCValue
 import com.mojang.authlib.GameProfile
 import com.mojang.authlib.ProfileLookupCallback
 import com.mojang.serialization.Dynamic
-import java.net.URI
-import java.util.UUID
-import java.util.concurrent.CompletableFuture
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.IntTag
@@ -84,6 +80,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.SimpleContainer
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.AgeableMob
 import net.minecraft.world.entity.Entity
@@ -95,10 +92,14 @@ import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.sensing.Sensor
 import net.minecraft.world.entity.ai.sensing.SensorType
+import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.tags.FluidTags
 import net.minecraft.world.level.material.FluidState
+import java.net.URI
+import java.util.UUID
+import java.util.concurrent.CompletableFuture
 
 class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), PosableEntity, PokemonSender, Schedulable, MoLangScriptingEntity, OmniPathingEntity {
     override val schedulingTracker = SchedulingTracker()
@@ -106,6 +107,7 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
     override val struct = this.asMoLangValue()
 
     val runtime = MoLangRuntime().setup().withNPCValue(value = this)
+    val inventory = SimpleContainer(8)
 
     override var biggerBrain: BiggerBrain
 
@@ -216,6 +218,8 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
     var isLeashable: Boolean? = null
 
     var allowProjectileHits: Boolean? = null
+
+    var enablePoseTypeRecalculation = true
 
     fun getPartyForChallenge(players: List<ServerPlayer>): NPCPartyStore? {
         val party = this.party
@@ -448,6 +452,25 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         return false
     }
 
+    fun tryPickUpItem(itemEntity: ItemEntity): Boolean {
+        val itemStack = itemEntity.item
+        val canFitInInventory = inventory.canAddItem(itemStack)
+        if (!canFitInInventory) {
+            return false
+        }
+
+        onItemPickup(itemEntity)
+        val originalSize = itemStack.count
+        val itemStack2 = inventory.addItem(itemStack)
+        take(itemEntity, originalSize - itemStack2.count)
+        if (itemStack2.isEmpty) {
+            itemEntity.discard()
+        } else {
+            itemStack.count = itemStack2.count
+        }
+        return true
+    }
+
     override fun saveWithoutId(nbt: CompoundTag): CompoundTag {
         super.saveWithoutId(nbt)
         saveScriptingToNBT(nbt)
@@ -473,6 +496,9 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
             val partyNBT = CompoundTag()
             party.saveToNBT(partyNBT, registryAccess())
             nbt.put(DataKeys.NPC_PARTY, partyNBT)
+        }
+        if (!enablePoseTypeRecalculation) {
+            nbt.putBoolean(DataKeys.RECALCULATE_POSE, enablePoseTypeRecalculation)
         }
         val playerTexture = entityData.get(NPC_PLAYER_TEXTURE)
         if (playerTexture.model != NPCPlayerModelType.NONE) {
@@ -527,6 +553,9 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
             val type = nbt.getString(DataKeys.NPC_INTERACT_TYPE)
             val configType = NPCInteractConfiguration.types[type] ?: return@let
             interaction = configType.clazz.getConstructor().newInstance().also { it.readFromNBT(nbt) }
+        }
+        if (nbt.contains(DataKeys.RECALCULATE_POSE)) {
+            enablePoseTypeRecalculation = nbt.getBoolean(DataKeys.RECALCULATE_POSE)
         }
         this.skill = if (nbt.contains(DataKeys.NPC_SKILL)) nbt.getInt(DataKeys.NPC_SKILL) else null
         val partyNBT = nbt.getCompound(DataKeys.NPC_PARTY)
@@ -643,7 +672,7 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
                     return InteractionResult.PASS
                 }
 
-                (interaction ?: npc.interaction)?.interact(this, player)
+                (interaction ?: npc.interaction)?.interact(npc = this, player = player, selectedPokemonId = null)
 //                val battle = getBattleConfiguration()
 //                if (battle.canChallenge) {
 //                    val provider = battle.party
@@ -663,12 +692,12 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
 
     override fun recalling(pokemonEntity: PokemonEntity): CompletableFuture<Unit> {
         playAnimation(RECALL_ANIMATION, pokemonExpressions(pokemonEntity.pokemon))
-        return delayedFuture(seconds = 1.6F)
+        return delayedFuture(seconds = 0.4F)
     }
 
     override fun sendingOut(pokemon: Pokemon): CompletableFuture<Unit> {
         playAnimation(SEND_OUT_ANIMATION, pokemonExpressions(pokemon))
-        return delayedFuture(seconds = 1.6F)
+        return delayedFuture(seconds = 0.2F)
     }
 
     private fun pokemonExpressions(pokemon: Pokemon): List<String> {

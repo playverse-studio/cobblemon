@@ -1,0 +1,1741 @@
+{
+  "entries": [
+    {
+      "pokemon": "poliwag",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 35
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 6
+    },
+    {
+      "pokemon": "poliwhirl",
+      "labels": [
+        "fodder",
+        "strong"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 25,
+        "max": 55
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 3
+    },
+    {
+      "pokemon": "poliwrath",
+      "labels": [
+        "ace",
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 45,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "tentacool",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "tentacruel",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 30,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "slowpoke",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "slowbro",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 8
+      },
+      "npcLevels": {
+        "min": 37,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "shellder",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 45
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "cloyster",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -3,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 45,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "krabby",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 6
+    },
+    {
+      "pokemon": "kingler",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 30,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "horsea",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 35
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "seadra",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 32,
+        "max": 65
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "goldeen",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 35
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 6
+    },
+    {
+      "pokemon": "seaking",
+      "labels": [
+        "strong",
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 33,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "staryu",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "starmie",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -2,
+        "max": 8
+      },
+      "npcLevels": {
+        "min": 40,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "magikarp",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": 0,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 6
+    },
+    {
+      "pokemon": "gyarados",
+      "labels": [
+        "strong",
+        "ace"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 8
+      },
+      "npcLevels": {
+        "min": 20,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "lapras",
+      "labels": [
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 15,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ]
+    },
+    {
+      "pokemon": "chinchou",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "lanturn",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 8
+      },
+      "npcLevels": {
+        "min": 27,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "politoed",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -2,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 45,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "slowking",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -2,
+        "max": 8
+      },
+      "npcLevels": {
+        "min": 40,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "qwilfish",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "qwilfish(hisuian)",
+      "labels": [
+        "fodder"
+      ],
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "corsola",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 3
+    },
+    {
+      "pokemon": "corsola(galarian)",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "remoraid",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 25
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 6
+    },
+    {
+      "pokemon": "octillery",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 25,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 3
+    },
+    {
+      "pokemon": "mantine",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": -2,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 25,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "kingdra",
+      "labels": [
+        "ace",
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -4,
+        "max": 8
+      },
+      "npcLevels": {
+        "min": 45,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "carvanha",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": -3,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "sharpedo",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 30,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "wailmer",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": -4,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "wailord",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 40,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "barboach",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "whiscash",
+      "labels": [
+        "fodder",
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 30,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "corphish",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "crawdaunt",
+      "labels": [
+        "fodder",
+        "strong"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 30,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "feebas",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": 0,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 6
+    },
+    {
+      "pokemon": "milotic",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -2,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 28,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "clamperl",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": 0,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 25
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "huntail",
+      "labels": [
+        "fodder",
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -2,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 25,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "gorebyss",
+      "labels": [
+        "fodder",
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -2,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 25,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "relicanth",
+      "labels": [
+        "fodder",
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -3,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "shellos west",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": 0,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "shellos east",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": 0,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "gastrodon",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 30,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "gastrodon east",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 30,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "finneon",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": 0,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 35
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 6
+    },
+    {
+      "pokemon": "lumineon",
+      "labels": [
+        "fodder",
+        "strong"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 31,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "mantyke",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 25
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "basculin red-striped",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": -3,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "basculin blue-striped",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": -3,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "basculin white-striped",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": -3,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 45
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 3
+    },
+    {
+      "pokemon": "frillish m",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": -2,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "frillish f",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": -2,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 5
+    },
+    {
+      "pokemon": "jellicent",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 40,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "jellicent f",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 40,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "alomomola",
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ]
+    },
+    {
+      "pokemon": "tynamo",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 6
+    },
+    {
+      "pokemon": "eelektrik",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 39,
+        "max": 60
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "eelektross",
+      "labels": [
+        "ace",
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": -3,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 60,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "binacle",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 3
+    },
+    {
+      "pokemon": "barbaracle",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 40,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "skrelp",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": -2,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 50
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "dragalge",
+      "labels": [
+        "strong",
+        "ace"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 50,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "clauncher",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": -2,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "clawitzer",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 37,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "mareanie",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 4
+    },
+    {
+      "pokemon": "toxapex",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 38,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "dewpider",
+      "labels": [
+        "fodder"
+      ],
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 25
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ]
+    },
+    {
+      "pokemon": "araquanid",
+      "labels": [
+        "strong",
+        "ace"
+      ],
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 22,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ]
+    },
+    {
+      "pokemon": "wimpod",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 6,
+      "levelVariation": {
+        "min": 0,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 6
+    },
+    {
+      "pokemon": "golisopod",
+      "labels": [
+        "strong",
+        "ace"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 30,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "bruxish",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "dhelmise",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 8
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "clobbopus",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 35
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 3
+    },
+    {
+      "pokemon": "grapploct",
+      "labels": [
+        "strong",
+        "fodder"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 35,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "cursola",
+      "labels": [
+        "strong",
+        "ace"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 5
+      },
+      "npcLevels": {
+        "min": 38,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "pincurchin",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 2,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "basculegion",
+      "labels": [
+        "strong",
+        "ace"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 44,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "overqwil",
+      "labels": [
+        "strong",
+        "ace"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 30,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 1
+    },
+    {
+      "pokemon": "wiglett",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 4,
+      "levelVariation": {
+        "min": 0,
+        "max": 2
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 30
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 3
+    },
+    {
+      "pokemon": "wugtrio",
+      "labels": [
+        "fodder strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 26,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "finizen",
+      "labels": [
+        "fodder"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": -2,
+        "max": 4
+      },
+      "npcLevels": {
+        "min": 10,
+        "max": 40
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "veluza",
+      "labels": [
+        "fodder",
+        "strong"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 7
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 3
+    },
+    {
+      "pokemon": "dondozo",
+      "labels": [
+        "strong",
+        "ace"
+      ],
+      "maxSelectableTimes": 1,
+      "levelVariation": {
+        "min": 0,
+        "max": 6
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    },
+    {
+      "pokemon": "tatsugiri",
+      "labels": [
+        "fodder",
+        "strong"
+      ],
+      "maxSelectableTimes": 3,
+      "levelVariation": {
+        "min": 0,
+        "max": 3
+      },
+      "npcLevels": {
+        "min": 5,
+        "max": 100
+      },
+      "movesetBuilders": [
+        "cobblemon:npc_basic"
+      ],
+      "weight": 2
+    }
+  ]
+}

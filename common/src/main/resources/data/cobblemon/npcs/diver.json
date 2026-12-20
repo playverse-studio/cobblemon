@@ -1,0 +1,37 @@
+{
+  "hitbox": "player",
+  "variation": {
+    "gender": [
+      "male",
+      "female"
+    ]
+  },
+  "names": [
+    "Diver"
+  ],
+  "modelScale": 0.9,
+  "behaviours": [
+    {
+      "type": "cobblemon:apply_behaviours",
+      "behaviours": [
+        "cobblemon:battler",
+        "cobblemon:standard_battle_interaction",
+        "cobblemon:looks_around",
+        "cobblemon:wanders",
+        "cobblemon:chats",
+        "cobblemon:uses_healing_machine"
+      ]
+    }
+  ],
+  "autoHealParty": false,
+  "skill": 5,
+  "party": {
+    "type": "composed_pool",
+    "isStatic": true,
+    "useFixedRandom": false,
+    "minPokemon": 1,
+    "maxPokemon": 3,
+    "pool": "cobblemon:diver",
+    "composition": "cobblemon:standard"
+  }
+}

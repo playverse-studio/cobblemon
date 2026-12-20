@@ -9,16 +9,18 @@
 package com.cobblemon.mod.common.battles
 
 import com.cobblemon.mod.common.Cobblemon
+import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle
 import com.cobblemon.mod.common.api.battles.model.actor.BattleActor
+import com.cobblemon.mod.common.api.battles.model.actor.EntityBackedBattleActor
 import com.cobblemon.mod.common.api.storage.party.NPCPartyStore
 import com.cobblemon.mod.common.api.storage.party.PartyStore
 import com.cobblemon.mod.common.api.storage.party.PlayerPartyStore
 import com.cobblemon.mod.common.battles.actor.MultiPokemonBattleActor
 import com.cobblemon.mod.common.battles.actor.PlayerBattleActor
 import com.cobblemon.mod.common.battles.actor.PokemonBattleActor
+import com.cobblemon.mod.common.battles.ai.StrongBattleAI
 import com.cobblemon.mod.common.battles.pokemon.BattlePokemon
-import com.cobblemon.mod.common.config.CobblemonConfig
 import com.cobblemon.mod.common.entity.npc.NPCBattleActor
 import com.cobblemon.mod.common.entity.npc.NPCEntity
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
@@ -30,9 +32,12 @@ import com.cobblemon.mod.common.util.party
 import java.util.UUID
 import com.cobblemon.mod.common.util.update
 import com.cobblemon.mod.common.util.*
+import com.cobblemon.mod.common.util.party
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.sounds.SoundEvent
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.phys.Vec3
 import kotlin.collections.HashMap
@@ -52,6 +57,146 @@ import kotlin.collections.set
 import kotlin.collections.sortedBy
 
 object BattleBuilder {
+    interface BattleParticipant {
+        val leadingPokemon: UUID?
+
+        fun createBattleActor(options: BattleBuildOptions): BattleActor
+    }
+
+    class PlayerChallenger(
+        val player: ServerPlayer,
+        override val leadingPokemon: UUID? = null,
+        val party: PartyStore = player.party(),
+    ) : BattleParticipant {
+        override fun createBattleActor(options: BattleBuildOptions): BattleActor {
+            val team = party.toBattleTeam(clone = options.cloneParties || options.format.adjustLevel > 0, healPokemon = options.healFirst, leadingPokemon)
+            if (options.format.adjustLevel > 0) {
+                val tempStoreP1 = PlayerPartyStore(player.uuid)
+                team.forEachIndexed { index, it ->
+                    it.effectedPokemon.level = options.format.adjustLevel
+                    it.effectedPokemon.heal()
+                    tempStoreP1.set(index, it.effectedPokemon)
+                }
+            }
+            return PlayerBattleActor(player.uuid, team)
+        }
+    }
+
+    class NPCChallenger(
+        val npcEntity: NPCEntity,
+        override val leadingPokemon: UUID? = null,
+        val party: PartyStore,
+    ) : BattleParticipant {
+        override fun createBattleActor(options: BattleBuildOptions): BattleActor {
+            val team = party.toBattleTeam(clone = options.cloneParties || options.format.adjustLevel > 0, healPokemon = options.healFirst, leadingPokemon)
+            if (options.format.adjustLevel > 0) {
+                val tempStoreP1 = NPCPartyStore(npcEntity)
+                team.forEachIndexed { index, it ->
+                    it.effectedPokemon.level = options.format.adjustLevel
+                    it.effectedPokemon.heal()
+                    tempStoreP1.set(index, it.effectedPokemon)
+                }
+            }
+            return NPCBattleActor(npcEntity, team, skill = npcEntity.skill ?: npcEntity.npc.skill)
+        }
+    }
+
+    class WildChallenger(
+        val pokemonEntity: PokemonEntity,
+        val skill: Int = 2,
+        val fleeDistance: Float = Cobblemon.config.defaultFleeDistance
+    ): BattleParticipant {
+        override val leadingPokemon: UUID? = null
+        override fun createBattleActor(options: BattleBuildOptions): BattleActor {
+            return PokemonBattleActor(
+                uuid = pokemonEntity.uuid,
+                pokemon = BattlePokemon(pokemonEntity.pokemon),
+                fleeDistance = fleeDistance,
+                artificialDecider = StrongBattleAI(skill)
+            )
+        }
+    }
+
+    class BattleBuildOptions(
+        val format: BattleFormat = BattleFormat.GEN_9_SINGLES,
+        val healFirst: Boolean = false,
+        val cloneParties: Boolean = false,
+    )
+
+    fun build(
+        // format tho
+        options: BattleBuildOptions = BattleBuildOptions(),
+        side1: List<BattleParticipant>,
+        side2: List<BattleParticipant>,
+        /** The theme that describes side 1. It's played to side 2.*/
+        side1Theme: ResourceLocation = cobblemonResource("battle.pvw.default"),
+        /** The theme that describes side 2. It's played to side 1.*/
+        side2Theme: ResourceLocation = cobblemonResource("battle.pvw.default"),
+    ): BattleStartResult {
+        fun mapParticipant(participant: BattleParticipant): BattleActor {
+            val actor = participant.createBattleActor(options)
+            return actor
+        }
+
+        val side1Actors = side1.map(::mapParticipant)
+        val side2Actors = side2.map(::mapParticipant)
+
+        val errors = ErroredBattleStart()
+
+        for (side in listOf(side1Actors, side2Actors)) {
+            if (side.size != options.format.battleType.actorsPerSide) {
+                side.forEach { actor ->
+                    errors.participantErrors[actor] += BattleStartError.incorrectActorCount(
+                        requiredCount = options.format.battleType.actorsPerSide,
+                        hadCount = side.size
+                    )
+                }
+            }
+        }
+
+        for (actor in side1Actors + side2Actors) {
+            val entity = if (actor is EntityBackedBattleActor<*>) {
+                actor.entity
+            } else {
+                null
+            }
+
+            if (actor.pokemonList.size < options.format.battleType.slotsPerActor) {
+                errors.participantErrors[actor] += BattleStartError.insufficientPokemon(
+                    actorEntity = entity,
+                    requiredCount = options.format.battleType.slotsPerActor,
+                    hadCount = actor.pokemonList.size
+                )
+            }
+
+            if (actor.pokemonList.any { it.entity?.isBusy == true }) {
+                errors.participantErrors[actor] += BattleStartError.targetIsBusy(entity?.displayName ?: entity?.name ?: actor.getName())
+            }
+
+            if (entity is ServerPlayer && BattleRegistry.getBattleByParticipatingPlayer(entity) != null) {
+                errors.participantErrors[actor] += BattleStartError.alreadyInBattle(entity)
+            }
+        }
+
+        side1Actors.forEach { if (it is PlayerBattleActor) it.battleTheme = side2Theme }
+        side2Actors.forEach { if (it is PlayerBattleActor) it.battleTheme = side1Theme }
+
+        return if (errors.isEmpty) {
+            BattleRegistry.startBattle(
+                battleFormat = options.format,
+                side1 = BattleSide(*side1Actors.toTypedArray()),
+                side2 = BattleSide(*side2Actors.toTypedArray()),
+            ).ifSuccessful { battle ->
+                (side1Actors + side2Actors)
+                    .filterIsInstance<EntityBackedBattleActor<*>>()
+                    .mapNotNull { it.entity as? NPCEntity }
+                    .forEach { npcEntity -> npcEntity.entityData.update(NPCEntity.BATTLE_IDS) { it + battle.battleId } }
+            }
+        } else {
+            errors
+        }
+    }
+
     @JvmOverloads
     fun pvp1v1(
         player1: ServerPlayer,
@@ -68,8 +213,6 @@ object BattleBuilder {
         val team1 = partyAccessor(player1).toBattleTeam(clone = cloneParties || adjustLevel > 0,  healPokemon = healFirst, leadingPokemonPlayer1)
         val team2 = partyAccessor(player2).toBattleTeam(clone = cloneParties || adjustLevel > 0,  healPokemon = healFirst, leadingPokemonPlayer2)
 
-        val battlePartyStores = mutableListOf<PlayerPartyStore>()
-
         if (adjustLevel > 0) {
             val tempStoreP1 = PlayerPartyStore(player1.uuid)
             team1.forEachIndexed { index, it ->
@@ -77,7 +220,6 @@ object BattleBuilder {
                 it.effectedPokemon.heal()
                 tempStoreP1.set(index, it.effectedPokemon)
             }
-            battlePartyStores.add(tempStoreP1)
 
             val tempStoreP2 = PlayerPartyStore(player2.uuid)
             team2.forEachIndexed { index, it ->
@@ -85,7 +227,6 @@ object BattleBuilder {
                 it.effectedPokemon.heal()
                 tempStoreP2.set(index, it.effectedPokemon)
             }
-            battlePartyStores.add(tempStoreP2)
         }
 
         val player1Actor = PlayerBattleActor(player1.uuid, team1)
@@ -118,9 +259,7 @@ object BattleBuilder {
                 battleFormat = battleFormat,
                 side1 = BattleSide(player1Actor),
                 side2 = BattleSide(player2Actor)
-            ).ifSuccessful {
-                it.battlePartyStores.addAll(battlePartyStores)
-            }
+            )
         } else {
             errors
         }
@@ -217,9 +356,7 @@ object BattleBuilder {
                 battleFormat = battleFormat,
                 side1 = BattleSide(playerActors[0], playerActors[1]),
                 side2 = BattleSide(playerActors[2], playerActors[3])
-            ).ifSuccessful {
-                it.battlePartyStores.addAll(battlePartyStores)
-            }
+            )
         } else {
             errors
         }
@@ -523,7 +660,7 @@ interface BattleStartError {
         fun noParty(npcEntity: NPCEntity) = NoPartyError(npcEntity)
         fun targetIsBusy(targetName: Component) = BusyError(targetName)
         fun insufficientPokemon(
-            actorEntity: Entity,
+            actorEntity: Entity?,
             requiredCount: Int,
             hadCount: Int
         ) = InsufficientPokemonError(actorEntity, requiredCount, hadCount)
@@ -546,7 +683,7 @@ class CanceledError(
 }
 
 class InsufficientPokemonError(
-    val actorEntity: Entity,
+    val actorEntity: Entity?,
     val requiredCount: Int,
     val hadCount: Int
 ) : BattleStartError {
@@ -561,7 +698,7 @@ class InsufficientPokemonError(
         } else {
             battleLang(
                 "error.insufficient_pokemon",
-                actorEntity.effectiveName(),
+                entity.effectiveName(),
                 hadCount,
                 requiredCount
             )

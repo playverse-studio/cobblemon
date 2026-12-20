@@ -1,0 +1,32 @@
+{
+  "name": "cobblemon.behaviour.standard_battle_interaction.name",
+  "description": "cobblemon.behaviour.standard_battle_interaction.desc",
+  "entityType": "cobblemon:npc",
+  "undo": [
+    "q.entity.unset_interaction();"
+  ],
+  "configurations": [
+    {
+      "type": "script",
+      "variables": [
+        {
+          "variableName": "r_interaction",
+          "displayName": "Battle Using Send-Out Keybind",
+          "description": "Whether a player can challenge the NPC using the send-out keybind.",
+          "type": "BOOLEAN",
+          "defaultValue": true
+        },
+        {
+          "variableName": "double_battle",
+          "displayName": "Double Battles",
+          "description": "Whether battles with this NPC will be double battles.",
+          "type": "BOOLEAN",
+          "defaultValue": false
+        }
+      ],
+      "script": [
+        "q.entity.set_battle_interaction(q.entity.config.double_battle ? 'DOUBLE' : 'SINGLE', q.entity.config.r_interaction);"
+      ]
+    }
+  ]
+}

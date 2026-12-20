@@ -25,11 +25,14 @@ import com.cobblemon.mod.common.api.moves.animations.ActionEffectContext
 import com.cobblemon.mod.common.api.moves.animations.ActionEffects
 import com.cobblemon.mod.common.api.moves.animations.NPCProvider
 import com.cobblemon.mod.common.api.npc.NPCClasses
+import com.cobblemon.mod.common.api.npc.configuration.interaction.BattleNPCInteractionConfig
 import com.cobblemon.mod.common.api.npc.configuration.interaction.DialogueNPCInteractionConfiguration
 import com.cobblemon.mod.common.api.npc.configuration.interaction.ScriptNPCInteractionConfiguration
 import com.cobblemon.mod.common.api.scripting.CobblemonScripts
 import com.cobblemon.mod.common.api.storage.party.NPCPartyStore
 import com.cobblemon.mod.common.battles.BattleRegistry
+import com.cobblemon.mod.common.battles.BattleType
+import com.cobblemon.mod.common.battles.BattleTypes
 import com.cobblemon.mod.common.entity.npc.NPCEntity
 import com.cobblemon.mod.common.net.messages.client.effect.RunPosableMoLangPacket
 import com.cobblemon.mod.common.util.asArrayValue
@@ -39,6 +42,7 @@ import com.cobblemon.mod.common.util.asResource
 import com.cobblemon.mod.common.util.cloneFrom
 import com.cobblemon.mod.common.util.getBooleanOrNull
 import com.cobblemon.mod.common.util.getDoubleOrNull
+import com.cobblemon.mod.common.util.getIntOrNull
 import com.cobblemon.mod.common.util.getStringOrNull
 import com.cobblemon.mod.common.util.withNPCValue
 import net.minecraft.commands.arguments.EntityAnchorArgument
@@ -110,6 +114,26 @@ object NPCMoLangFunctions : AbstractMoLangFunctionHolder<NPCEntity>() {
             npc.interaction = null
             DoubleValue.ONE
         }
+
+        functions["set_battle_interaction"] = { params ->
+            val battleType = params.getStringOrNull(0)?.let { battleTypeName -> BattleTypes.ALL.find { it.name.equals(battleTypeName, ignoreCase = true) } }
+                ?: BattleTypes.SINGLES
+            val rInteraction = params.getBooleanOrNull(1) ?: true
+            val adjustLevel = params.getIntOrNull(2) ?: -1
+            val healPlayer = params.getBooleanOrNull(3) ?: false
+            val healNPC = params.getBooleanOrNull(4) ?: false
+
+            val battleNPCInteractionConfig = BattleNPCInteractionConfig()
+            battleNPCInteractionConfig.adjustLevel = adjustLevel
+            battleNPCInteractionConfig.healPlayer = healPlayer
+            battleNPCInteractionConfig.healNPC = healNPC
+            battleNPCInteractionConfig.battleType = battleType
+            battleNPCInteractionConfig.rInteraction = rInteraction
+
+            npc.interaction = battleNPCInteractionConfig
+            DoubleValue.ONE
+        }
+
         functions["set_dialogue_interaction"] = { params ->
             val dialogue = params.getString(0).asIdentifierDefaultingNamespace()
             npc.interaction =

@@ -66,6 +66,7 @@ class NPCClass {
         buffer.writeFloat(hitbox.width)
         buffer.writeFloat(hitbox.height)
         buffer.writeBoolean(hitbox.fixed)
+        buffer.writeFloat(modelScale)
         buffer.writeNullable(interaction) { _, value ->
             buffer.writeString(value.type)
             value.encode(buffer)
@@ -106,6 +107,7 @@ class NPCClass {
         val width = buffer.readFloat()
         val fixed = buffer.readBoolean()
         hitbox = if (fixed) EntityDimensions.fixed(length, width) else EntityDimensions.scalable(length, width)
+        modelScale = buffer.readFloat()
         interaction = buffer.readNullable {
             val type = buffer.readString()
             val configType = NPCInteractConfiguration.types[type] ?: return@readNullable null

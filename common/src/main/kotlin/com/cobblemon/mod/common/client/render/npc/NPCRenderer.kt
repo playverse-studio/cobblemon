@@ -30,7 +30,7 @@ class NPCRenderer(context: Context) : LivingEntityRenderer<NPCEntity, PosableEnt
     private val heldItemRenderer = HeldItemRenderer()
 
     override fun scale(livingEntity: NPCEntity, poseStack: PoseStack, partialTickTime: Float) {
-        poseStack.scale(livingEntity.renderScale, livingEntity.renderScale, livingEntity.renderScale)
+        poseStack.scale(livingEntity.renderScale * livingEntity.npc.modelScale, livingEntity.renderScale * livingEntity.npc.modelScale, livingEntity.renderScale * livingEntity.npc.modelScale)
     }
 
     override fun render(
@@ -55,7 +55,6 @@ class NPCRenderer(context: Context) : LivingEntityRenderer<NPCEntity, PosableEnt
         model.setLayerContext(buffer, clientDelegate, VaryingModelRepository.getLayers(entity.resourceIdentifier, clientDelegate))
 
         poseMatrix.pushPose()
-        poseMatrix.scale(entity.npc.modelScale, entity.npc.modelScale, entity.npc.modelScale)
         super.render(entity, entityYaw, partialTicks, poseMatrix, buffer, packedLight)
         poseMatrix.popPose()
         model.red = 1F

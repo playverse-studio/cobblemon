@@ -90,8 +90,6 @@ open class PokemonBattle(
 
     val onEndHandlers: MutableList<(PokemonBattle) -> Unit> = mutableListOf()
 
-    val battlePartyStores = mutableListOf<PlayerPartyStore>()
-
     init {
         side1.battle = this
         side2.battle = this

@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.api.npc.configuration
 
+import com.cobblemon.mod.common.api.npc.configuration.interaction.BattleNPCInteractionConfig
 import com.cobblemon.mod.common.api.npc.configuration.interaction.CustomScriptNPCInteractionConfiguration
 import com.cobblemon.mod.common.api.npc.configuration.interaction.DialogueNPCInteractionConfiguration
 import com.cobblemon.mod.common.api.npc.configuration.interaction.NoneNPCInteractionConfiguration
@@ -18,6 +19,7 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.server.level.ServerPlayer
+import java.util.UUID
 
 /**
  * A type of interaction handler for when a player right-clicks the NPC.
@@ -43,17 +45,17 @@ interface NPCInteractConfiguration {
             register(type = "custom_script", displayName = "Custom Script".text(), clazz = CustomScriptNPCInteractionConfiguration::class.java)
             register(type = "dialogue", displayName = "Dialogue".text(), clazz = DialogueNPCInteractionConfiguration::class.java)
             register(type = "none", displayName = "None".text(), clazz = NoneNPCInteractionConfiguration::class.java)
+            register(type = "battle", displayName = "Battle".text(), clazz = BattleNPCInteractionConfig::class.java)
         }
     }
 
     val type: String
-    fun interact(npc: NPCEntity, player: ServerPlayer): Boolean
+    val rInteraction: Boolean
+    fun interact(npc: NPCEntity, player: ServerPlayer, selectedPokemonId: UUID? = null): Boolean
     /** Don't add anything to this if you aren't registering the thing on the client as well. */
     fun encode(buffer: RegistryFriendlyByteBuf)
     /** Don't add anything to this if you aren't registering the thing on the client as well. */
     fun decode(buffer: RegistryFriendlyByteBuf)
     fun writeToNBT(compoundTag: CompoundTag)
     fun readFromNBT(compoundTag: CompoundTag)
-    /** Returns true if the given configuration is considered different to this one. If false, the new one will not replace the old one when editing. */
-    fun isDifferentTo(other: NPCInteractConfiguration): Boolean
 }

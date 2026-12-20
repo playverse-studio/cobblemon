@@ -17,6 +17,8 @@ import net.minecraft.network.chat.MutableComponent
 // note: showdown calls it gameType, but in MC GameType would collide with plugins and shit a lot.
 
 object BattleTypes {
+
+    val ALL = mutableListOf<BattleType>()
     val SINGLES = makeBattleType("singles", actorsPerSide = 1, slotsPerActor = 1)
     val DOUBLES = makeBattleType("doubles", actorsPerSide = 1, slotsPerActor = 2)
     val TRIPLES = makeBattleType("triples", actorsPerSide = 1, slotsPerActor = 3)
@@ -34,7 +36,7 @@ object BattleTypes {
         override val displayName = displayName
         override val actorsPerSide = actorsPerSide
         override val slotsPerActor = slotsPerActor
-    }
+    }.also(ALL::add)
 }
 
 interface BattleType {
@@ -60,6 +62,7 @@ interface BattleType {
             )
         }
     }
+
     fun saveToBuffer(buffer: RegistryFriendlyByteBuf): RegistryFriendlyByteBuf {
         buffer.writeString(name)
         ComponentSerialization.STREAM_CODEC.encode(buffer, displayName)

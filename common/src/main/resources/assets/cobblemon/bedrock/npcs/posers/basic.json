@@ -1,0 +1,64 @@
+{
+  "portraitScale": 2.3,
+  "portraitTranslation": [0.0, 1.1, 0.0],
+  "profileScale": 1.0,
+  "profileTranslation": [0.0, -0.5, 0.0],
+  "properties": {
+    "item_display_context": "THIRD_PERSON_RIGHT_HAND",
+    "item_right_display_context": "THIRD_PERSON_RIGHT_HAND",
+    "item_left_display_context": "THIRD_PERSON_LEFT_HAND"
+  },
+  "animations": {
+    "win": "q.bedrock_primary('npc_basic', 'win', q.curve('symmetrical_wide'))",
+    "lose": "q.bedrock_primary('npc_basic', 'lose', q.curve('symmetrical_wide'))",
+    "send_out": "q.bedrock_primary('npc_basic', 'send_out', q.curve('symmetrical'), q.exclude_labels('look'))",
+    "recall": "q.bedrock_primary('npc_basic', 'return', q.curve('symmetrical_wide'), q.exclude_labels('look'))",
+    "punch_left": "q.primary_animation(q.punch('head', 'body', 'arm_left', 'arm_right', false), q.curve('symmetrical_wide'), q.exclude_labels('look'))",
+    "punch_right": "q.primary_animation(q.punch('head', 'body', 'arm_right', 'arm_left', true), q.curve('symmetrical_wide'), q.exclude_labels('look'))",
+    "command": "q.primary_animation('npc_basic', 'command', q.curve('symmetrical_wide'))"
+  },
+  "poses": {
+    "idle": {
+      "poseTypes": ["STAND", "PORTRAIT", "PROFILE"],
+      "condition": "q.in_battle == false",
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('npc_basic', 'ground_idle')"
+      ],
+      "quirks": ["q.bedrock_quirk('npc_basic', 'blink')"]
+    },
+    "battle-standing": {
+      "poseTypes": ["STAND", "PORTRAIT", "PROFILE"],
+      "condition": "q.in_battle() == true",
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('npc_basic', 'battle_idle')"
+      ],
+      "quirks": ["q.bedrock_quirk('npc_basic', 'blink')"]
+    },
+    "walk": {
+      "poseTypes": ["WALK"],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('npc_basic', 'ground_walk')"
+      ],
+      "quirks": ["q.bedrock_quirk('npc_basic', 'blink')"]
+    },
+    "float": {
+      "poseTypes": ["FLOAT"],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('npc_basic', 'surfacewater_idle')"
+      ],
+      "quirks": ["q.bedrock_quirk('npc_basic', 'blink')"]
+    },
+    "swim": {
+      "poseTypes": ["SWIM"],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('npc_basic', 'surfacewater_swim')"
+      ],
+      "quirks": ["q.bedrock_quirk('npc_basic', 'blink')"]
+    }
+  }
+}

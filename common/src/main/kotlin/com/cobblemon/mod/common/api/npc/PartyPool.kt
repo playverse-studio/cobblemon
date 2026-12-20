@@ -17,6 +17,7 @@ import com.cobblemon.mod.common.util.asExpressionLike
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.toProperties
 import com.cobblemon.mod.common.util.weightedSelection
+import com.google.gson.annotations.SerializedName
 import kotlin.random.Random
 
 /**
@@ -36,6 +37,7 @@ class PartyPool {
         val labels: List<String> = emptyList()
         val npcAspects: List<String> = emptyList()
         val required: List<String> = emptyList()
+        @SerializedName("incompatible")
         val excluded: List<String> = emptyList()
         val maxSelectableTimes: ExpressionLike = "6".asExpressionLike()
         val levelVariation: ScriptableIntRange = ScriptableIntRange(0, 0)

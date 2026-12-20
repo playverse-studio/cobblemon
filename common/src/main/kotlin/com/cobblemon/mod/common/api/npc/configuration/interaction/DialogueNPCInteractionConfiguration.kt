@@ -19,6 +19,7 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
+import java.util.UUID
 
 /**
  * An [NPCInteractConfiguration] which starts a dialogue when the player interacts with the NPC.
@@ -29,8 +30,9 @@ import net.minecraft.server.level.ServerPlayer
 class DialogueNPCInteractionConfiguration : NPCInteractConfiguration {
     override val type: String = "dialogue"
     var dialogue = ResourceLocation.fromNamespaceAndPath("cobblemon", "dialogues/test.json")
+    override var rInteraction = false
 
-    override fun interact(npc: NPCEntity, player: ServerPlayer): Boolean {
+    override fun interact(npc: NPCEntity, player: ServerPlayer, selectedPokemonId: UUID?): Boolean {
         val dialogue = Dialogues.dialogues[this.dialogue] ?: return false
         val currentDialogues = npc.brain.getMemory(CobblemonMemories.DIALOGUES).orElse(mutableListOf())
         val activeDialogue = DialogueManager.startDialogue(player, npc, dialogue)
@@ -52,21 +54,21 @@ class DialogueNPCInteractionConfiguration : NPCInteractConfiguration {
 
     override fun encode(buffer: RegistryFriendlyByteBuf) {
         buffer.writeResourceLocation(dialogue)
+        buffer.writeBoolean(rInteraction)
     }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
         dialogue = buffer.readResourceLocation()
+        rInteraction = buffer.readBoolean()
     }
 
     override fun writeToNBT(compoundTag: CompoundTag) {
         compoundTag.putString(DataKeys.NPC_INTERACT_DIALOGUE, dialogue.toString())
+        compoundTag.putBoolean(DataKeys.NPC_INTERACT_R_INTERACTION, rInteraction)
     }
 
     override fun readFromNBT(compoundTag: CompoundTag) {
         dialogue = ResourceLocation.parse(compoundTag.getString(DataKeys.NPC_INTERACT_DIALOGUE))
-    }
-
-    override fun isDifferentTo(other: NPCInteractConfiguration): Boolean {
-        return other !is DialogueNPCInteractionConfiguration || other.dialogue != dialogue
+        rInteraction = compoundTag.getBoolean(DataKeys.NPC_INTERACT_R_INTERACTION)
     }
 }

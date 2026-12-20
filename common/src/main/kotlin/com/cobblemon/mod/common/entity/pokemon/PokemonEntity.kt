@@ -940,7 +940,7 @@ open class PokemonEntity(
             nbt.putFloat(DataKeys.POKEMON_FREEZE_FRAME, entityData.get(FREEZE_FRAME))
         }
         if (!enablePoseTypeRecalculation) {
-            nbt.putBoolean(DataKeys.POKEMON_RECALCULATE_POSE, enablePoseTypeRecalculation)
+            nbt.putBoolean(DataKeys.RECALCULATE_POSE, enablePoseTypeRecalculation)
         }
         val dataResult = this.brain.serializeStart(NbtOps.INSTANCE)
         dataResult.resultOrPartial(::error).ifPresent { brain ->
@@ -1035,8 +1035,8 @@ open class PokemonEntity(
         if (nbt.contains(DataKeys.POKEMON_COUNTS_TOWARDS_SPAWN_CAP)) {
             countsTowardsSpawnCap = nbt.getBoolean(DataKeys.POKEMON_COUNTS_TOWARDS_SPAWN_CAP)
         }
-        if (nbt.contains(DataKeys.POKEMON_RECALCULATE_POSE)) {
-            enablePoseTypeRecalculation = nbt.getBoolean(DataKeys.POKEMON_RECALCULATE_POSE)
+        if (nbt.contains(DataKeys.RECALCULATE_POSE)) {
+            enablePoseTypeRecalculation = nbt.getBoolean(DataKeys.RECALCULATE_POSE)
         }
 
         if (nbt.contains(DataKeys.POKEMON_PLATFORM_TYPE)) {

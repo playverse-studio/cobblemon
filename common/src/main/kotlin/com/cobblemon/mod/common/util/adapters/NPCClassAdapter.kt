@@ -54,6 +54,7 @@ object NPCClassAdapter : JsonDeserializer<NPCClass> {
         obj.singularToPluralList("name")
         obj.get("names")?.let { npcClass.names = it.normalizeToArray().map { it.asString.asTranslated() }.toMutableList() }
         obj.get("resourceIdentifier")?.let { npcClass.resourceIdentifier = it.asString.asIdentifierDefaultingNamespace() }
+        obj.get("modelScale")?.let { npcClass.modelScale = it.asFloat }
         obj.get("aspects")?.let { npcClass.aspects = it.normalizeToArray().map { it.asString }.toMutableSet() }
         obj.get("variation")?.let { it.asJsonObject.entrySet().forEach { (key, value) -> npcClass.variations[key] = ctx.deserialize(value, NPCVariationProvider::class.java) } }
         obj.get("hitbox")?.let { npcClass.hitbox = ctx.deserialize(it, EntityDimensions::class.java) }

@@ -80,7 +80,6 @@ object DataKeys {
     const val POKEMON_UNBATTLEABLE = "Unbattleable"
     const val POKEMON_COUNTS_TOWARDS_SPAWN_CAP = "CountsTowardsSpawnCap"
     const val POKEMON_FREEZE_FRAME = "FreezeFrame"
-    const val POKEMON_RECALCULATE_POSE = "RecalculatePose"
     const val POKEMON_PLATFORM_TYPE = "PlatformType"
 
     const val POKEMON_BREEDING_COOLDOWN = "BreedingCooldown"
@@ -94,6 +93,8 @@ object DataKeys {
     const val POKEMON_PROPERTIES_MOVES = "Moves"
     const val POKEMON_PROPERTIES_HELDITEM = "HeldItem"
     const val POKEMON_PROPERTIES_MOVESET_BUILDERS = "MovesetBuilders"
+
+    const val RECALCULATE_POSE = "RecalculatePose"
 
     // Entity effects
     const val ENTITY_EFFECTS = "EntityEffects"
@@ -247,7 +248,12 @@ object DataKeys {
     const val NPC_INTERACT_TYPE = "Type"
     const val NPC_INTERACT_SCRIPT = "Script"
     const val NPC_INTERACT_CUSTOM_SCRIPT = "CustomScript"
+    const val NPC_INTERACT_R_INTERACTION = "RInteraction"
     const val NPC_INTERACT_DIALOGUE = "Dialogue"
+    const val NPC_INTERACT_BATTLE_TYPE = "BattleType"
+    const val NPC_INTERACT_HEAL_PLAYER = "HealPlayer"
+    const val NPC_INTERACT_HEAL_NPC = "HealNPC"
+    const val NPC_INTERACT_ADJUST_LEVEL = "AdjustLevel"
     const val NPC_PLAYER_TEXTURE = "NPCPlayerTexture"
     const val NPC_PLAYER_TEXTURE_MODEL = "Model"
     const val NPC_PLAYER_TEXTURE_TEXTURE = "Texture"

@@ -22,7 +22,7 @@ import kotlin.random.Random
 class PartyComposition {
     var id = cobblemonResource("dummy_composition")
 //    val displayName = "cobblemon.party_composition.$id" // dunno if i will use this yet
-    val scrambleOrder: Boolean = false
+    val randomOrder: Boolean = false
     val slot1 = listOf<String>()
     val slot2 = listOf<String>()
     val slot3 = listOf<String>()
@@ -41,7 +41,7 @@ class PartyComposition {
             }
         }
 
-        val finalEntries = if (scrambleOrder) {
+        val finalEntries = if (randomOrder) {
             chosenEntries.shuffled(random)
         } else {
             chosenEntries

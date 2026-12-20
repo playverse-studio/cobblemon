@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.entity.npc.NPCEntity
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.server.level.ServerPlayer
+import java.util.UUID
 
 /**
  * An [NPCInteractConfiguration] which does nothing when the player interacts with the NPC.
@@ -25,10 +26,11 @@ import net.minecraft.server.level.ServerPlayer
  */
 class NoneNPCInteractionConfiguration : NPCInteractConfiguration {
     override val type = "none"
+    override val rInteraction
+        get() = false
     override fun encode(buffer: RegistryFriendlyByteBuf) {}
     override fun decode(buffer: RegistryFriendlyByteBuf) {}
     override fun writeToNBT(compoundTag: CompoundTag) {}
     override fun readFromNBT(compoundTag: CompoundTag) {}
-    override fun interact(npc: NPCEntity, player: ServerPlayer) = false
-    override fun isDifferentTo(other: NPCInteractConfiguration) = other !is NoneNPCInteractionConfiguration
+    override fun interact(npc: NPCEntity, player: ServerPlayer, selectedPokemonId: UUID?) = false
 }

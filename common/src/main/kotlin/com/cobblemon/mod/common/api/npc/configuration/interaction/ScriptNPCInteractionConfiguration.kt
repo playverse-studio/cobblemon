@@ -22,6 +22,7 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
+import java.util.UUID
 
 /**
  * An [NPCInteractConfiguration] which runs a referenced MoLang script from [CobblemonScripts].
@@ -36,16 +37,19 @@ class ScriptNPCInteractionConfiguration : NPCInteractConfiguration {
 
     override val type: String = "script"
     var script: ResourceLocation = ResourceLocation.fromNamespaceAndPath("cobblemon", "scripts/test.molang")
+    override var rInteraction = false
 
     override fun encode(buffer: RegistryFriendlyByteBuf) {
         buffer.writeIdentifier(script)
+        buffer.writeBoolean(rInteraction)
     }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
         script = buffer.readIdentifier()
+        rInteraction = buffer.readBoolean()
     }
 
-    override fun interact(npc: NPCEntity, player: ServerPlayer): Boolean {
+    override fun interact(npc: NPCEntity, player: ServerPlayer, selectedPokemonId: UUID?): Boolean {
         val script = CobblemonScripts.scripts[script] ?: return false
         runtime.withQueryValue("npc", npc.struct)
         runtime.withQueryValue("player", player.asMoLangValue())
@@ -60,11 +64,11 @@ class ScriptNPCInteractionConfiguration : NPCInteractConfiguration {
 
     override fun writeToNBT(compoundTag: CompoundTag) {
         compoundTag.putString(DataKeys.NPC_INTERACT_SCRIPT, script.toString())
+        compoundTag.putBoolean(DataKeys.NPC_INTERACT_R_INTERACTION, rInteraction)
     }
 
     override fun readFromNBT(compoundTag: CompoundTag) {
         script = ResourceLocation.parse(compoundTag.getString(DataKeys.NPC_INTERACT_SCRIPT))
+        rInteraction = compoundTag.getBoolean(DataKeys.NPC_INTERACT_R_INTERACTION)
     }
-
-    override fun isDifferentTo(other: NPCInteractConfiguration) = other !is ScriptNPCInteractionConfiguration || other.script != script
 }
