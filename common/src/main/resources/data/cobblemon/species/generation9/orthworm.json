@@ -47,6 +47,12 @@
     "fixed": false,
     "width": 1.3
   },
+  "hitboxes": [
+    { "width": 0.7, "height": 0.6, "offset": [0, 0, 1.65] },
+    { "width": 0.7, "height": 0.6, "offset": [0, 0, 1.0] },
+    { "width": 0.7, "height": 0.6, "offset": [0, 0, -1.0] },
+    { "width": 0.7, "height": 0.6, "offset": [0, 0, -1.65] }
+  ],
   "riding": {
     "behaviours": {
       "LAND": {
