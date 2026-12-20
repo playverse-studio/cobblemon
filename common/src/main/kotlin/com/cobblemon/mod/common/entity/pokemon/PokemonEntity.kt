@@ -74,6 +74,9 @@ import com.cobblemon.mod.common.client.entity.PokemonClientDelegate
 import com.cobblemon.mod.common.entity.*
 import com.cobblemon.mod.common.entity.PoseType.Companion.NO_GRAV_POSES
 import com.cobblemon.mod.common.entity.ai.OmniPathNavigation
+import com.cobblemon.mod.common.api.entity.PokemonHitbox
+import com.cobblemon.mod.common.duck.HitboxPartLevelDuck
+import com.cobblemon.mod.common.mixin.accessor.AccessorEntity
 import com.cobblemon.mod.common.entity.generic.GenericBedrockEntity
 import com.cobblemon.mod.common.entity.npc.NPCEntity
 import com.cobblemon.mod.common.entity.pokeball.EmptyPokeBallEntity
@@ -217,6 +220,8 @@ open class PokemonEntity(
         @JvmStatic var RIDE_STAMINA = SynchedEntityData.defineId(PokemonEntity::class.java, EntityDataSerializers.FLOAT)
         @JvmStatic var SCALE_MODIFIER = SynchedEntityData.defineId(PokemonEntity::class.java, EntityDataSerializers.FLOAT)
         @JvmStatic var IS_ALPHA = SynchedEntityData.defineId(PokemonEntity::class.java, EntityDataSerializers.BOOLEAN)
+        @JvmStatic val HITBOX_PART_BASE_ID = SynchedEntityData.defineId(PokemonEntity::class.java, EntityDataSerializers.INT)
+        @JvmStatic val HITBOX_PART_COUNT = SynchedEntityData.defineId(PokemonEntity::class.java, EntityDataSerializers.INT)
 
         const val BATTLE_LOCK = "battle"
         const val EVOLUTION_LOCK = "evolving"
@@ -467,6 +472,8 @@ open class PokemonEntity(
         builder.define(RIDE_STAMINA, 1F)
         builder.define(SCALE_MODIFIER, 1F)
         builder.define(IS_ALPHA, false)
+        builder.define(HITBOX_PART_BASE_ID, -1)
+        builder.define(HITBOX_PART_COUNT, 0)
     }
 
     override fun onSyncedDataUpdated(data: EntityDataAccessor<*>) {
@@ -649,6 +656,7 @@ open class PokemonEntity(
         /* I'm sure it's not even us but something altering the logic of the loops in LivingEntity */
 
         super.tick()
+        tickHitboxParts()
 
         isPokemonFlying = flyDist - flyDistO > 0.005F
         isPokemonWalking = walkDist - walkDistO > 0.005F
@@ -1326,6 +1334,48 @@ open class PokemonEntity(
         if (pokemon.effectiveScale < Cobblemon.config.minimumRidingScale) return@canRide false
         if (beamMode == 3) return@canRide false
         return@canRide behaviour.isActive(settings, state, this)
+    }
+
+    var hitboxParts: List<PokemonHitboxPart> = emptyList()
+        private set
+    private var hitboxPartsSource: List<PokemonHitbox> = emptyList()
+
+    private fun tickHitboxParts() {
+        val hitboxes = exposedForm.hitboxes
+        if (hitboxParts.isEmpty() && hitboxes.isEmpty()) return
+        val registry = (level() as HitboxPartLevelDuck).`cobblemon$getHitboxParts`()
+        if (hitboxes != hitboxPartsSource) {
+            hitboxParts.forEach { registry.remove(it.id, it as Any) }
+            hitboxPartsSource = hitboxes
+            hitboxParts = hitboxes.map { PokemonHitboxPart(this) }
+            if (!level().isClientSide) {
+                entityData.set(HITBOX_PART_BASE_ID, if (hitboxes.isEmpty()) -1 else AccessorEntity.getEntityCounter().getAndAdd(hitboxes.size) + 1)
+                entityData.set(HITBOX_PART_COUNT, hitboxes.size)
+            }
+        }
+        if (hitboxParts.isEmpty()) return
+        val baseId = entityData.get(HITBOX_PART_BASE_ID)
+        if (baseId == -1 || entityData.get(HITBOX_PART_COUNT) != hitboxParts.size) return
+
+        val scale = (effects.mockEffect?.scale ?: (form.baseScale * pokemon.effectiveScale)) * this.scale
+        val yaw = -yBodyRot * Mth.DEG_TO_RAD
+        hitboxParts.forEachIndexed { index, part ->
+            val id = baseId + index
+            if (part.id != id) {
+                registry.remove(part.id, part as Any)
+                part.id = id
+            }
+            registry.put(id, part)
+            part.setSize(hitboxes[index].dimensions.scale(scale))
+            val target = position().add(hitboxes[index].offset.scale(scale.toDouble()).yRot(yaw))
+            part.xo = part.x
+            part.yo = part.y
+            part.zo = part.z
+            part.xOld = part.x
+            part.yOld = part.y
+            part.zOld = part.z
+            part.setPos(target)
+        }
     }
 
     override fun getDimensions(pose: Pose): EntityDimensions {

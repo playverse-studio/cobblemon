@@ -21,6 +21,8 @@ import com.cobblemon.mod.common.api.data.ShowdownIdentifiable
 import com.cobblemon.mod.common.api.drop.DropEntry
 import com.cobblemon.mod.common.api.drop.ItemDropMethod
 import com.cobblemon.mod.common.api.entity.EntityDimensionsAdapter
+import com.cobblemon.mod.common.api.entity.PokemonHitbox
+import com.cobblemon.mod.common.api.entity.PokemonHitboxAdapter
 import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.moves.MoveTemplate
 import com.cobblemon.mod.common.api.moves.MovesetBuilder
@@ -102,6 +104,7 @@ object PokemonSpecies : JsonDataRegistry<Species> {
         .registerTypeAdapter(MoveTemplate::class.java, MoveTemplateAdapter)
         .registerTypeAdapter(ExperienceGroup::class.java, ExperienceGroupAdapter)
         .registerTypeAdapter(EntityDimensions::class.java, EntityDimensionsAdapter)
+        .registerTypeAdapter(PokemonHitbox::class.java, PokemonHitboxAdapter)
         .registerTypeAdapter(Learnset::class.java, LearnsetAdapter)
         .registerTypeAdapter(Evolution::class.java, CobblemonEvolutionAdapter)
         .registerTypeAdapter(AABB::class.java, BoxAdapter)

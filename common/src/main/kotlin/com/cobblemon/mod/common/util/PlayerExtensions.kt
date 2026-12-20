@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.util
 
+import com.cobblemon.mod.common.entity.pokemon.hitboxOwner
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.PlayerSpawnerAccessor
@@ -203,16 +204,18 @@ fun <T : Entity> LivingEntity.traceEntityCollision(
     val entities = level().getEntities(
         null,
         AABB(startPos.subtract(maxDistanceVector), startPos.add(maxDistanceVector)),
-        { entityClass.isAssignableFrom(it::class.java) }
+        { entityClass.isAssignableFrom(it.hitboxOwner()::class.java) }
     )
 
     while (step <= maxDistance) {
         val location = startPos.add(direction.scale(step.toDouble()))
         step += stepDistance
 
-        val collided = entities.filter {
-            ignoreEntity != it && location in it.boundingBox && entityClass.isAssignableFrom(it::class.java) && !it.isSpectator
-        }
+        val collided = entities
+            .filter { location in it.boundingBox && !it.isSpectator }
+            .map { it.hitboxOwner() }
+            .filter { ignoreEntity != it && entityClass.isAssignableFrom(it::class.java) }
+            .distinct()
 
         if (collided.isNotEmpty()) {
             if (collideBlock != null && level().clip(ClipContext(startPos, location, ClipContext.Block.COLLIDER, collideBlock, this)).type == HitResult.Type.BLOCK) {

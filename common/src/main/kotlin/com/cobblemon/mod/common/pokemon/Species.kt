@@ -43,6 +43,7 @@ import com.cobblemon.mod.common.pokemon.abilities.HiddenAbility
 import com.cobblemon.mod.common.pokemon.ai.PokemonBehaviour
 import com.cobblemon.mod.common.pokemon.lighthing.LightingData
 import com.cobblemon.mod.common.util.*
+import com.cobblemon.mod.common.api.entity.PokemonHitbox
 import com.mojang.serialization.Codec
 import com.mojang.serialization.DataResult
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -74,6 +75,7 @@ class Species : ShowdownIdentifiable {
         private set
     var experienceGroup = ExperienceGroups.first()
     var hitbox = EntityDimensions.fixed(1F, 1F)
+    var hitboxes: List<PokemonHitbox> = emptyList()
     var primaryType = ElementalTypes.GRASS
         internal set
     var secondaryType: ElementalType? = null
@@ -238,6 +240,7 @@ class Species : ShowdownIdentifiable {
         buffer.writeFloat(this.hitbox.width)
         buffer.writeFloat(this.hitbox.height)
         buffer.writeBoolean(this.hitbox.fixed)
+        buffer.writeCollection(this.hitboxes) { pb, hitbox -> hitbox.encode(pb) }
         // Hitbox end
         this.moves.encode(buffer)
         buffer.writeCollection(this.pokedex) { pb, line -> pb.writeString(line) }
@@ -276,6 +279,7 @@ class Species : ShowdownIdentifiable {
         this.maleRatio = buffer.readFloat()
         this.baseScale = buffer.readFloat()
         this.hitbox = buffer.readEntityDimensions()
+        this.hitboxes = buffer.readList { pb -> PokemonHitbox.decode(pb) }
         this.moves.decode(buffer)
         this.pokedex.clear()
         this.pokedex += buffer.readList { pb -> pb.readString() }

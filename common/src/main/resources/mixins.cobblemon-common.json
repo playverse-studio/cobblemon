@@ -62,6 +62,7 @@
     "EntityVillagerMixin",
     "ItemStackComponentizationFixMixin",
     "LecternBlockMixin",
+    "LevelMixin",
     "LightningBoltMixin",
     "LivingEntityMixin",
     "MinecraftDedicatedServerMixin",

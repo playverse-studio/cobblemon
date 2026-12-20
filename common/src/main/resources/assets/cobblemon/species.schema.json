@@ -77,6 +77,25 @@
                 "type": "boolean"
             }
         },
+        "hitboxes": {
+            "description": "Extra hitboxes on top of the main hitbox. They can be hit and interacted with but don't collide with the world.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "width": { "type": "number" },
+                    "height": { "type": "number" },
+                    "offset": {
+                        "description": "[left, up, forward] from the Pokémon's feet, in blocks at scale 1. Turns and scales with the Pokémon.",
+                        "type": "array",
+                        "items": { "type": "number" },
+                        "minItems": 3,
+                        "maxItems": 3
+                    }
+                },
+                "required": ["width", "height"]
+            }
+        },
         "evolutions": {
             "description": "The Pokémon's evolutions",
             "type": "array",

@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.command.argument
 
+import com.cobblemon.mod.common.entity.pokemon.hitboxOwner
 import com.cobblemon.mod.common.api.text.red
 import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableModel
@@ -46,6 +47,7 @@ class ModelPartArgumentType(): ArgumentType<String> {
                 val targetEntity = (Minecraft.getInstance().hitResult as? EntityHitResult)
                     ?.takeIf { it.type == Type.ENTITY }
                     ?.entity
+                    ?.hitboxOwner()
                 //Could probably work for NPCs too with some changes
                 if (targetEntity is PokemonEntity) {
                     val state = FloatingState()

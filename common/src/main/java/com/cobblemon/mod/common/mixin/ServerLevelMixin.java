@@ -8,9 +8,11 @@
 
 package com.cobblemon.mod.common.mixin;
 
+import com.cobblemon.mod.common.duck.HitboxPartLevelDuck;
 import com.cobblemon.mod.common.duck.MinecraftServerDuck;
 import com.cobblemon.mod.common.duck.ServerLevelDuck;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import com.cobblemon.mod.common.entity.pokemon.PokemonHitboxPart;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
@@ -19,6 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
@@ -87,5 +90,12 @@ public abstract class ServerLevelMixin extends Level implements ServerLevelDuck 
                 ci.setReturnValue(Optional.of((list.get(serverLevel.random.nextInt(list.size()))).blockPosition()));
             }
         }
+    }
+
+    @Inject(method = "getEntityOrPart", at = @At("RETURN"), cancellable = true)
+    private void cobblemon$getHitboxPart(int id, CallbackInfoReturnable<Entity> cir) {
+        if (cir.getReturnValue() != null) return;
+        PokemonHitboxPart part = ((HitboxPartLevelDuck) (Object) this).cobblemon$getHitboxParts().get(id);
+        if (part != null && !part.getParent().isRemoved()) cir.setReturnValue(part);
     }
 }

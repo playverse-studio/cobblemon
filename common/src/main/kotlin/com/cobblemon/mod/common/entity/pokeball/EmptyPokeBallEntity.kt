@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.entity.pokeball
 
+import com.cobblemon.mod.common.entity.pokemon.hitboxOwner
 import com.bedrockk.molang.runtime.struct.QueryStruct
 import com.bedrockk.molang.runtime.value.DoubleValue
 import com.bedrockk.molang.runtime.value.StringValue
@@ -199,8 +200,9 @@ class EmptyPokeBallEntity : ThrowableItemProjectile, PosableEntity, WaterDragMod
 
     override fun onHitEntity(hitResult: EntityHitResult) {
         if (captureState == CaptureState.NOT) {
-            if (hitResult.entity is PokemonEntity && level().isServerSide()) {
-                val pokemonEntity = hitResult.entity as PokemonEntity
+            val hitEntity = hitResult.entity.hitboxOwner()
+            if (hitEntity is PokemonEntity && level().isServerSide()) {
+                val pokemonEntity = hitEntity
 
                 val battle = (pokemonEntity.delegate as PokemonServerDelegate).getBattle()
                 val owner = owner

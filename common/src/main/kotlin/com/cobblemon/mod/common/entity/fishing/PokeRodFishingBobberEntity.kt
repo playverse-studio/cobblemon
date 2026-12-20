@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.entity.fishing
 
+import com.cobblemon.mod.common.entity.pokemon.hitboxOwner
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonEntities
 import com.cobblemon.mod.common.CobblemonSounds
@@ -492,7 +493,7 @@ class PokeRodFishingBobberEntity(type: EntityType<out PokeRodFishingBobberEntity
 
     override fun onHitEntity(entityHitResult: EntityHitResult) {
         if (!level().isClientSide) {
-            this.updateHookedEntityId(entityHitResult.entity)
+            this.updateHookedEntityId(entityHitResult.entity.hitboxOwner())
         }
     }
 

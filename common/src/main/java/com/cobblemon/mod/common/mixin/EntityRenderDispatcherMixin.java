@@ -11,6 +11,8 @@ package com.cobblemon.mod.common.mixin;
 import com.cobblemon.mod.common.client.CobblemonClient;
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableState;
 import com.cobblemon.mod.common.entity.PosableEntity;
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import com.cobblemon.mod.common.entity.pokemon.PokemonHitboxPart;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -57,6 +59,11 @@ public class EntityRenderDispatcherMixin {
         float alpha,
         CallbackInfo ci
     ) {
+        if (entity instanceof PokemonEntity pokemonEntity) {
+            for (PokemonHitboxPart part : pokemonEntity.getHitboxParts()) {
+                LevelRenderer.renderLineBox(poseStack, buffer, part.getBoundingBox().move(-entity.getX(), -entity.getY(), -entity.getZ()), 0.25F, 1F, 0F, 1F);
+            }
+        }
         if (entity instanceof PosableEntity posableEntity) {
             if (posableEntity.getDelegate() instanceof PosableState state) {
                 state.getLocatorStates().forEach((locator, matrix) -> {

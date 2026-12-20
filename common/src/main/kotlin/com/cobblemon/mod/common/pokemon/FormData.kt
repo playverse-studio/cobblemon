@@ -39,6 +39,7 @@ import com.cobblemon.mod.common.pokemon.abilities.HiddenAbility
 import com.cobblemon.mod.common.pokemon.ai.FormPokemonBehaviour
 import com.cobblemon.mod.common.pokemon.lighthing.LightingData
 import com.cobblemon.mod.common.util.*
+import com.cobblemon.mod.common.api.entity.PokemonHitbox
 import com.google.gson.annotations.SerializedName
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.world.entity.EntityDimensions
@@ -55,6 +56,8 @@ class FormData(
     private var _baseScale: Float? = null,
     @SerializedName("hitbox")
     private var _hitbox: EntityDimensions? = null,
+    @SerializedName("hitboxes")
+    private var _hitboxes: List<PokemonHitbox>? = null,
     @SerializedName("catchRate")
     private var _catchRate: Int? = null,
     @SerializedName("experienceGroup")
@@ -135,6 +138,8 @@ class FormData(
         get() = _baseScale ?: species.baseScale
     val hitbox: EntityDimensions
         get() = _hitbox ?: species.hitbox
+    val hitboxes: List<PokemonHitbox>
+        get() = _hitboxes ?: species.hitboxes
     val catchRate: Int
         get() = _catchRate ?: species.catchRate
     val experienceGroup: ExperienceGroup
@@ -312,6 +317,7 @@ class FormData(
             pb.writeFloat(hitbox.height)
             pb.writeBoolean(hitbox.fixed)
         }
+        buffer.writeNullable(this._hitboxes) { pb, hitboxes -> pb.writeCollection(hitboxes) { pb2, hitbox -> hitbox.encode(pb2) } }
         buffer.writeNullable(this._moves) { _, moves -> moves.encode(buffer)}
         buffer.writeNullable(this._pokedex) { pb1, pokedex -> pb1.writeCollection(pokedex)  { pb2, line -> pb2.writeString(line) } }
         buffer.writeNullable(this.lightingData) { pb, data ->
@@ -345,6 +351,7 @@ class FormData(
         this._maleRatio = buffer.readNullable { pb -> pb.readFloat() }
         this._baseScale = buffer.readNullable { pb -> pb.readFloat() }
         this._hitbox = buffer.readNullable { pb -> pb.readEntityDimensions() }
+        this._hitboxes = buffer.readNullable { pb -> pb.readList { PokemonHitbox.decode(it) } }
         this._moves = buffer.readNullable { _ -> Learnset().apply { decode(buffer) }}
         this._pokedex = buffer.readNullable { pb -> pb.readList { it.readString() } }?.toMutableList()
         this._lightingData = buffer.readNullable { pb -> LightingData(pb.readInt(), pb.readEnumConstant(LightingData.LiquidGlowMode::class.java)) }
