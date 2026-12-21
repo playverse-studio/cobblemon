@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.util
 
 import com.cobblemon.mod.common.entity.pokemon.hitboxOwner
+import com.cobblemon.mod.common.entity.pokemon.PokemonHitboxParts
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.PlayerSpawnerAccessor
@@ -206,6 +207,9 @@ fun <T : Entity> LivingEntity.traceEntityCollision(
         AABB(startPos.subtract(maxDistanceVector), startPos.add(maxDistanceVector)),
         { entityClass.isAssignableFrom(it.hitboxOwner()::class.java) }
     )
+    PokemonHitboxParts.addTo(level(), entities, this, AABB(startPos.subtract(maxDistanceVector), startPos.add(maxDistanceVector))) {
+        entityClass.isAssignableFrom(it.hitboxOwner()::class.java)
+    }
 
     while (step <= maxDistance) {
         val location = startPos.add(direction.scale(step.toDouble()))

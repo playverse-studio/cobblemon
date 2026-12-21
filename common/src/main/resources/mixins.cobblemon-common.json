@@ -76,6 +76,7 @@
     "PlayerMixin",
     "PointedDripstoneBlockMixin",
     "PowderSnowBlockMixin",
+    "ProjectileUtilMixin",
     "ServerEntityMixin",
     "ServerLevelMixin",
     "ServerPlayerMixin",

@@ -21,6 +21,10 @@ import net.minecraft.world.entity.EntityDimensions
 import net.minecraft.world.entity.Pose
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
+import net.minecraft.world.phys.AABB
+import com.cobblemon.mod.common.duck.HitboxPartLevelDuck
+import java.util.function.Predicate
 
 class PokemonHitboxPart(val parent: PokemonEntity) : Entity(parent.type, parent.level()) {
     private var size: EntityDimensions = EntityDimensions.scalable(0F, 0F)
@@ -50,3 +54,21 @@ class PokemonHitboxPart(val parent: PokemonEntity) : Entity(parent.type, parent.
 }
 
 fun Entity.hitboxOwner(): Entity = (this as? PokemonHitboxPart)?.parent ?: this
+
+object PokemonHitboxParts {
+    @JvmStatic
+    fun addTo(level: Level, entities: MutableList<Entity>, source: Entity?, area: AABB, predicate: Predicate<in Entity>) {
+        val parts = (level as HitboxPartLevelDuck).`cobblemon$getHitboxParts`()
+        if (parts.isEmpty()) return
+        val sourceVehicle = source?.rootVehicle
+        val iterator = parts.values.iterator()
+        while (iterator.hasNext()) {
+            val part = iterator.next()
+            if (part.parent.isRemoved || part.parent.level() !== level) {
+                iterator.remove()
+            } else if (part.parent.rootVehicle !== sourceVehicle && part.boundingBox.intersects(area) && predicate.test(part)) {
+                entities.add(part)
+            }
+        }
+    }
+}
