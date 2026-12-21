@@ -155,19 +155,6 @@ class TypeGemCoreBlock(properties: Properties) : Block(properties) {
         return clusters
     }
 
-    override fun onRemove(
-        state: BlockState,
-        level: Level,
-        pos: BlockPos,
-        newState: BlockState,
-        movedByPiston: Boolean
-    ) {
-        getConnectedClusters(level, pos).forEach { // Stop growth of connected gems when core is removed
-            level.setBlockAndUpdate(it.second, it.first.setValue(GROWTH_TYPE, GrowthType.DECORATION))
-        }
-        super.onRemove(state, level, pos, newState, movedByPiston)
-    }
-
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
         // should we tick at all?
         if (random.nextFloat() >= Cobblemon.config.typeGemTickChance) {

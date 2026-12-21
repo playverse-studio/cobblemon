@@ -64,14 +64,6 @@
 - Zorua
 - Zoroark
 
-### Particles
-
-### Cries added/updated for the following Pokémon
-
-### Model updates for the following Pokémon
-
-### Animation updates for the following Pokémon
-
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
 - Updated the recipe category for the Create compatibility EXP Candy recipe
@@ -86,30 +78,26 @@
 - Fixed Ponigiri food values for AppleSkin integration
 - Fixed errors emitted by typos in Parched Peat bog structure files
 - Fixed Unown punctuation forms (? and !) resolving to duplicate Showdown IDs and colliding in form displays.
-- Removed unimplemented Sweet Heart recipe 
+- Removed unimplemented Sweet Heart recipe
 - Fixed a 1.5-second visual delay in damage and fainting animations when combining Pledge moves in double battles.
 - Fixed flying mounts taking off after a single jump press on NeoForge instead of a double press
 - Avoid updating helditem representations if nothing has actually changed
 - Fixed the PvE battle requirement incorrectly displaying the "insufficient_pokemon" error instead of "no_pokemon" after all pokemons have feinted
 
 ### Developer
-- Fixed JsonArray to MoValue conversion not working properly. 
-
-### Developer
+- Fixed JsonArray to MoValue conversion not working properly.
 
 ### Molang & Datapacks
-- Added a `loot_table` drop entry type. 
+- Added a `loot_table` drop entry type.
   - Accepts an `id` field, pointing to a vanilla loot table.
   - All base mod Pokémon have been moved to this new system.
+  - The old drops system will continue working as it did before, but will no longer be supported.
 - Added the `cobblemon:requirement` loot item condition.
   - Accepts a `requirement` field, containing a Requirement, using the existing Cobblemon requirement system.
-
-### Localization
-- `q.is_standing_on_blocks` now properly checks for non-full blocks like slabs, Mud or Soul Sand
 - `q.is_standing_on_blocks` now properly checks for non-full blocks like slabs, Mud or Soul Sand.
 - Added Molang functions to play footstep sounds based on the corresponding surface. These are intended to be used by Pokémon animations.
 - Pokémon can now have their Minecraft footstep sounds silenced in their poser. This doesn't affect emitting game events.
-- Fixed the Molang coalescing operator not working the way you'd expect a coalesce operator to. 
+- Fixed the Molang coalescing operator not working the way you'd expect a coalesce operator to.
 - Added `v.spawnable_position` to the weight spawn rule component's "weight" expression
 - Pokémon can now have their Minecraft footstep sounds silenced in their species file. This doesn't affect emitting game events.
 
@@ -122,15 +110,15 @@
 - Dual Wingbeat
 - Electro Ball
 - Facade
-- Fake Out 
-- Feather Dance 
-- Focus Energy 
-- Follow Me 
-- Foresight 
-- Fury Attack 
-- Fury Swipes 
-- Heat Wave 
-- Hone Claws 
+- Fake Out
+- Feather Dance
+- Focus Energy
+- Follow Me
+- Foresight
+- Fury Attack
+- Fury Swipes
+- Heat Wave
+- Hone Claws
 - Mean Look
 - Metronome
 - Overheat
