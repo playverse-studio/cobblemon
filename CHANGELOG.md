@@ -73,6 +73,7 @@
 - Pokémon that received footstep sounds this update no longer make the usual Minecraft footstep sounds. (Note, game event detection like with Sculk Sensors still functions as normal.)
   - Footstep sounds have also been removed for Gastly, Magnemite, Magneton, Magnezone, Crobat, Hydreigon, Volcarona, Dhelmise and Dragapult.
 - Skiddo no longer unintentionally plays its cry sound during its status animation.
+- Master Rod is now fire-resistant
 
 ### Fixes
 - Fixed Ponigiri food values for AppleSkin integration
