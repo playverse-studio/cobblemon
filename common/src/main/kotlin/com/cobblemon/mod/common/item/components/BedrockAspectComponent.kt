@@ -52,17 +52,23 @@ class BedrockAspectComponent(val aspect: String) {
 
             return when (stack.has(CobblemonItemComponents.ASPECT)) {
                 true -> {
-                    val aspect = stack[CobblemonItemComponents.ASPECT]!!.aspect.replace("\\W".toRegex(), "-")
+                    val aspect = stack[CobblemonItemComponents.ASPECT]!!.aspect.replace("\\W".toRegex(), "-").lowercase()
                     "${type}_${item}-${aspect}"
                 }
                 false -> "${type}_$item"
             }
         }
 
+        /**
+         * Sets aspect on stack
+         */
         fun setAspect(stack: ItemStack, aspect: String) = stack.also {
             it.set(CobblemonItemComponents.ASPECT, BedrockAspectComponent(aspect))
         }
 
+        /**
+         * Creates stack from item instance with provided aspect
+         */
         fun createStack(item: Item, aspect: String): ItemStack = item.defaultInstance.also {
             setAspect(it, aspect)
         }

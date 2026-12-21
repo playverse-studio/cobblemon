@@ -1584,7 +1584,7 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
     private fun noSettingsItem(name: String): CobblemonItem = this.create(name, CobblemonItem(Item.Properties()))
 
     private fun itemWithRarity(name: String, rarity: Rarity): CobblemonItem = this.create(name, CobblemonItem(Item.Properties().rarity(rarity)))
-    
+
     fun berries() = this.berries.toMap()
 
     private fun mulchItem(name: String, mulchVariant: MulchVariant): MulchItem = this.create(name, MulchItem(mulchVariant))
@@ -1653,13 +1653,14 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
         nutrition: Int,
         saturationModifier: Float,
         alwaysEdible: Boolean = false,
-        convertsToOnUse: ItemStack? = null
+        convertsToOnUse: ItemStack? = null,
+        cosmetic: Boolean = false
     ): RegionalFoodItem {
         val foodPropertiesBuilder = FoodProperties.Builder()
             .nutrition(nutrition)
             .saturationModifier(saturationModifier)
 
-        if (alwaysEdible == true) {
+        if (alwaysEdible) {
             foodPropertiesBuilder.alwaysEdible()
         }
 
@@ -1667,16 +1668,16 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
             foodPropertiesBuilder.usingConvertsTo(convertsToOnUse.item)
         }
 
-        val properties = Item.Properties()
+        val properties = Properties()
             .stacksTo(stacksTo)
             .food(foodPropertiesBuilder.build())
 
-        return create(name, RegionalFoodItem(properties))
+        return create(name, RegionalFoodItem(properties, cosmetic))
     }
 
     private fun heldItem(name: String, remappedName: String? = null): CobblemonItem = create(
         name,
-        CobblemonItem(Item.Properties()).also {
+        CobblemonItem(Properties()).also {
             if (remappedName != null) {
                 CobblemonHeldItemManager.registerRemap(it, remappedName)
             }

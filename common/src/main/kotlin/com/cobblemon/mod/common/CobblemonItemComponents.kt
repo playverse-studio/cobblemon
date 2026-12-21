@@ -105,6 +105,12 @@ object CobblemonItemComponents : PlatformRegistry<Registry<DataComponentType<*>>
         .networkSynchronized(BedrockAspectComponent.PACKET_CODEC)
         .build())
 
+    @JvmField
+    val COSMETIC: DataComponentType<IsCosmeticComponent> = create("is_cosmetic", DataComponentType.builder<IsCosmeticComponent>()
+        .persistent(IsCosmeticComponent.CODEC)
+        .networkSynchronized(IsCosmeticComponent.PACKET_CODEC)
+        .build())
+
     fun register() {
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ResourceLocation.parse("cobblemon:pokemon_item"), POKEMON_ITEM)
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ResourceLocation.parse("cobblemon:bait"), BAIT)

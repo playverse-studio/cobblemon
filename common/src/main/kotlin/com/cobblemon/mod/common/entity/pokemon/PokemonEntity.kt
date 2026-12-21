@@ -1323,16 +1323,8 @@ open class PokemonEntity(
         return@canRide behaviour.isActive(settings, state, this)
     }
 
-    fun canGiveCosmetic(itemStack: ItemStack): Boolean {
-        val cosmeticItemDefinition = CobblemonCosmeticItems.findValidCosmeticForPokemonAndItem(
-            RegistryAccessResolver.getAccess(),
-            pokemon,
-            itemStack
-        )
-
-        return (!pokemon.cosmeticItem().isEmpty && itemStack.isEmpty)
-            || (itemStack.has(CobblemonItemComponents.ASPECT) || cosmeticItemDefinition != null)
-    }
+    fun canGiveCosmetic(itemStack: ItemStack): Boolean = (!pokemon.cosmeticItem().isEmpty && itemStack.isEmpty)
+            || (itemStack.has(CobblemonItemComponents.COSMETIC) && itemStack.has(CobblemonItemComponents.ASPECT))
 
     override fun getDimensions(pose: Pose): EntityDimensions {
         val scale = effects.mockEffect?.scale ?: (form.baseScale * pokemon.effectiveScale)

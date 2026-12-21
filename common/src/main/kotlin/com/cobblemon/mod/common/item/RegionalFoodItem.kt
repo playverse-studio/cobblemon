@@ -23,7 +23,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.UseAnim
 import net.minecraft.world.level.Level
 
-class RegionalFoodItem(properties: Properties) : Item(properties), PokemonSelectingItem {
+class RegionalFoodItem(properties: Properties, cosmetic: Boolean = false) : CobblemonItem(properties, cosmetic), PokemonSelectingItem {
     override val bagItem = null
 
     override fun use(world: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {

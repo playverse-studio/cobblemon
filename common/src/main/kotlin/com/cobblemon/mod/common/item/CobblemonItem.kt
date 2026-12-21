@@ -8,11 +8,19 @@
 
 package com.cobblemon.mod.common.item
 
+import com.cobblemon.mod.common.item.components.IsCosmeticComponent
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 
 /**
  * Base for custom items in Cobblemon.
  *
  * Containing common shared code.
  */
-open class CobblemonItem(settings : Properties) : Item(settings)
+open class CobblemonItem @JvmOverloads constructor(settings: Properties, private val cosmetic: Boolean = false) :
+    Item(settings) {
+    override fun getDefaultInstance(): ItemStack? {
+        if (this.cosmetic) return IsCosmeticComponent.setCosmetic(super.getDefaultInstance(), true)
+        return super.getDefaultInstance()
+    }
+}
