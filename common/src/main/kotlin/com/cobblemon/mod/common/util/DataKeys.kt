@@ -86,6 +86,7 @@ object DataKeys {
     const val POKEMON_ORIGINAL_TRAINER_NAME = "PokemonOriginalTrainerName"
     const val POKEMON_ORIGINAL_TRAINER_TYPE = "PokemonOriginalTrainerType"
     const val POKEMON_ORIGINAL_TRAINER_FRIENDSHIP = "PokemonOriginalTrainerFriendship"
+    const val POKEMON_MET_DATA = "PokemonMetData"
 
     const val POKEMON_PROPERTIES_MOVES = "Moves"
     const val POKEMON_PROPERTIES_HELDITEM = "HeldItem"
@@ -253,6 +254,7 @@ object DataKeys {
     const val NPC_IS_INVULNERABLE = "IsInvulnerable"
     const val NPC_IS_LEASHABLE = "IsLeashable"
     const val NPC_ALLOW_PROJECTILE_HITS = "AllowProjectileHits"
+    const val NPC_HIDE_CONDITION = "HideCondition"
     @Deprecated("Divided into RENDER_SCALE and BOX_SCALE")
     const val NPC_BASE_SCALE = "BaseScale"
     const val NPC_BOX_SCALE = "BoxScale"

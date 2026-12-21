@@ -64,6 +64,9 @@
       ]
     },
     "moving": {
+      "walk": {
+        "walkSpeed": 0.21
+      },
       "swim": {
         "avoidsWater": true
       }
@@ -601,6 +604,9 @@
           ]
         },
         "moving": {
+          "walk": {
+            "walkSpeed": 0.21
+          },
           "swim": {
             "avoidsWater": true
           }
@@ -614,6 +620,7 @@
           "willFlee": false
         },
         "resting": {
+          "canSleep": true,
           "times": [
             "167-11833,13702-22299"
           ],
