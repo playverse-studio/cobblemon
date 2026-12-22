@@ -10,7 +10,7 @@
   - Added footstep sounds to Charizard, Venusaur, Blastoise, Parasect, Arcanine, Dewgong, Rhydon, Rhyhorn, Parasect, Mr. Mime, Lapras, Aerodactyl, Dragonite, Ariados, Girafarig, Heracross, Ursaring, Mantine, Skarmory, Slaking, Camerupt, Flygon, Altaria, Tropius, Salamence, Metagross, Staraptor, Bastiodon, Honchkrow, Garchomp, Lickilicky, Mamoswine, Zebstrika, Darmanitan, Crustle, Archeops, Golurk, Bouffalant, Braviary, Hisuian Braviary, Skiddo, Gogoat, Tyrantrum, Goodra, Hisuian Goodra, Noivern, Vikavolt, Mudsdale, Corviknight, Duraludon, Wyrdeer, Ursaluna, Sneasler, Kilowattrel, Espathra, Cyclizar, Farigiraf and Archaludon.
 - Unremarkable and Masterpiece Teacups now have new sounds
 - Added the `hideCondition` property to NPC classes and presets, a MoLang expression evaluated per player (with `q.player` available) that hides the NPC from players when true
-  - Players with the `seehiddennpcs` permission still see the NPC
+- The "NPC's Trainer Card" item now displays hidden NPCs when held
 - Added a Hide Condition NPC behaviour to configure the hide condition from the NPC editor
 
 ### Pokémon Added
@@ -73,6 +73,7 @@
 - Pokémon that received footstep sounds this update no longer make the usual Minecraft footstep sounds. (Note, game event detection like with Sculk Sensors still functions as normal.)
   - Footstep sounds have also been removed for Gastly, Magnemite, Magneton, Magnezone, Crobat, Hydreigon, Volcarona, Dhelmise and Dragapult.
 - Skiddo no longer unintentionally plays its cry sound during its status animation.
+- Removed the `seehiddennpcs` permission node in favor of the Trainer Card
 
 ### Fixes
 - Fixed Ponigiri food values for AppleSkin integration
