@@ -61,7 +61,7 @@ public class EntityRenderDispatcherMixin {
     ) {
         if (entity instanceof PokemonEntity pokemonEntity) {
             for (PokemonHitboxPart part : pokemonEntity.getHitboxParts()) {
-                LevelRenderer.renderLineBox(poseStack, buffer, part.getBoundingBox().move(-entity.getX(), -entity.getY(), -entity.getZ()), 0.25F, 1F, 0F, 1F);
+                LevelRenderer.renderLineBox(poseStack, buffer, part.getBoundingBox().move(-entity.getX(), -entity.getY(), -entity.getZ()), 1F, 0.5F, 0F, 1F);
             }
         }
         if (entity instanceof PosableEntity posableEntity) {
