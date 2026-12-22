@@ -16,6 +16,8 @@ import com.cobblemon.mod.common.api.data.DataRegistry
 import com.cobblemon.mod.common.api.events.Cancelable
 import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.setup
+import com.cobblemon.mod.common.api.pokeball.PokeBalls
+import com.cobblemon.mod.common.api.pokeball.catching.effects.LingeringEffect
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.api.scripting.CobblemonScripts
 import com.cobblemon.mod.common.net.messages.client.data.CallbackRegistrySyncPacket
@@ -49,11 +51,13 @@ object CobblemonCallbacks : DataRegistry {
 
     val clientCallbacks = hashMapOf<ResourceLocation, MutableList<ExpressionLike>>()
     val callbacks = hashMapOf<ResourceLocation, MutableList<ExpressionLike>>()
+    val pokeballCallbacks = hashMapOf<ResourceLocation, MutableList<ExpressionLike>>()
 
 
     override fun reload(manager: ResourceManager) {
         clientCallbacks.clear()
         callbacks.clear()
+        pokeballCallbacks.clear()
 
         val unsortedCallbacks = mutableMapOf<ResourceLocation, MutableList<Pair<String, ExpressionLike>>>()
         val folderBeforeNameRegex = ".*\\/([^\\/]+)\\/[^\\/]+\$".toRegex()
@@ -89,7 +93,15 @@ object CobblemonCallbacks : DataRegistry {
             }
         }
 
-        Cobblemon.LOGGER.info("Loaded ${callbacks.size} callbacks and ${clientCallbacks.size} client callbacks")
+        // Cobblemon callbacks reload after pokeballs, so its okay to fetch them here
+        // See CobblemonDataProvider L110
+        PokeBalls.all().forEach { ball ->
+            ball.effects.filterIsInstance<LingeringEffect>().forEach { effect ->
+                pokeballCallbacks.getOrPut(effect.callback) { mutableListOf() }.add(effect.query)
+            }
+        }
+
+        Cobblemon.LOGGER.info("Loaded ${callbacks.size} callbacks; ${clientCallbacks.size} client callbacks; ${pokeballCallbacks.size} pokeball callbacks")
         observable.emit(this)
     }
 
@@ -99,7 +111,7 @@ object CobblemonCallbacks : DataRegistry {
         functions: Map<String, (MoParams) -> Any> = emptyMap(),
         cancelable: Cancelable? = null
     ) {
-        if (eventResourceLocation !in callbacks) return
+        if (eventResourceLocation !in callbacks || eventResourceLocation !in pokeballCallbacks) return
 
         if (cancelable == null) {
             runtime.environment.query.functions.remove("cancel")
@@ -112,10 +124,26 @@ object CobblemonCallbacks : DataRegistry {
 
         functions.forEach { (name, function) -> runtime.environment.query.addFunction(name, function) }
 
+        // callbacks can cancel event execution
+        // but we might want to run them for pokeballs separately and cancel them separately too
+        runCallbacksFor(callbacks, eventResourceLocation, cancelable, context)
+
+        // run pokeball callback only if we have pokemon struct in context
+        if (context.containsKey("pokemon")) {
+            runCallbacksFor(pokeballCallbacks, eventResourceLocation, cancelable, context)
+        }
+    }
+
+    private fun runCallbacksFor(
+        callbacks: Map<ResourceLocation, MutableList<ExpressionLike>>,
+        eventResourceLocation: ResourceLocation,
+        cancelable: Cancelable?,
+        context: Map<String, MoValue>
+    ) {
+        if (!callbacks.containsKey(eventResourceLocation)) return
+
         callbacks[eventResourceLocation]?.forEach {
-            if (cancelable != null && cancelable.isCanceled) {
-                return
-            }
+            if (cancelable != null && cancelable.isCanceled) return
             it.resolve(runtime, context)
         }
     }

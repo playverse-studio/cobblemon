@@ -46,10 +46,7 @@ object CallbackHandler {
         CobblemonEvents.POKEMON_HEALED.subscribe { CobblemonCallbacks.run(cobblemonResource("pokemon_healed"), it.context, it.functions) }
         CobblemonEvents.POKEMON_ASPECTS_CHANGED.subscribe { CobblemonCallbacks.run(cobblemonResource("pokemon_aspects_changed"), it.context) }
         CobblemonEvents.LEVEL_UP_EVENT.subscribe { CobblemonCallbacks.run(cobblemonResource("level_up"), it.context, it.functions) }
-        CobblemonEvents.FRIENDSHIP_UPDATED.subscribe {
-            CobblemonCallbacks.run(cobblemonResource("friendship_updated"), it.context, it.functions)
-            runPokeBallEffects(cobblemonResource("friendship_updated"), it.pokemon)
-        }
+        CobblemonEvents.FRIENDSHIP_UPDATED.subscribe { CobblemonCallbacks.run(cobblemonResource("friendship_updated"), it.context, it.functions) }
         CobblemonEvents.FULLNESS_UPDATED.subscribe { CobblemonCallbacks.run(cobblemonResource("fullness_updated"), it.context, it.functions) }
         CobblemonEvents.HYPER_TRAINED_IV_PRE.subscribe { CobblemonCallbacks.run(cobblemonResource("hyper_trained_iv_pre"), it.context, it.functions) }
         CobblemonEvents.HYPER_TRAINED_IV_POST.subscribe { CobblemonCallbacks.run(cobblemonResource("hyper_trained_iv_post"), it.context) }
