@@ -21,6 +21,7 @@ import com.cobblemon.mod.common.api.pokeball.catching.effects.LingeringEffect
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.api.scripting.CobblemonScripts
 import com.cobblemon.mod.common.net.messages.client.data.CallbackRegistrySyncPacket
+import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.asExpressionLike
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.endsWith
@@ -125,13 +126,10 @@ object CobblemonCallbacks : DataRegistry {
         functions.forEach { (name, function) -> runtime.environment.query.addFunction(name, function) }
 
         // callbacks can cancel event execution
-        // but we might want to run them for pokeballs separately and cancel them separately too
+        // but we might want to run them for pokeballs separately and cancel them separately too - gito
         runCallbacksFor(callbacks, eventResourceLocation, cancelable, context)
-
-        // run pokeball callback only if we have pokemon struct in context
-        if (context.containsKey("pokemon")) {
-            runCallbacksFor(pokeballCallbacks, eventResourceLocation, cancelable, context)
-        }
+        // was thinking to limit execution only if pokemon was present in struct but hey, what if - gito
+        runCallbacksFor(pokeballCallbacks, eventResourceLocation, cancelable, context)
     }
 
     private fun runCallbacksFor(
