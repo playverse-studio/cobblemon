@@ -21,7 +21,7 @@ Each entry in `effects` is an object:
 | --- | --- | --- |
 | `type` | string | Effect type: `instant` happens immediately after the catch, `lingering` happens when responsive callback triggers for particular pokemon. |
 | `query` | string or string array | MoLang to execute. Can be an inline expression or the resource location of a `.molang` script. Simple expression can be declared as list of lines. |
-| `callback` | resource location | Required for `lingering` effects: the callback that triggers the effect. |
+| `callback` | callback identifier | Required for `lingering` effects: the callback that triggers the effect. You can observe the list of callbacks [here](../callbacks/index.md)|
 
 ### Effect queries
 
