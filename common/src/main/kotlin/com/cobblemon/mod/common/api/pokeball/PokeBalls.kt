@@ -68,6 +68,10 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
 
     // <editor-fold desc="Default balls">
     @JvmStatic
+    @get:JvmName("getStrangeBall")
+    val STRANGE_BALL = create("strange_ball")
+
+    @JvmStatic
     @get:JvmName("getPokeBall")
     val POKE_BALL
         get() = getPokeBall("poke_ball")
@@ -306,10 +310,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     @get:JvmName("getAncientOriginBall")
     val ANCIENT_ORIGIN_BALL
         get() = getPokeBall("ancient_origin_ball")
-
-    @JvmStatic
-    @get:JvmName("getStrangeBall")
-    val STRANGE_BALL = create("strange_ball")
     // </editor-fold>
 
     override fun reload(
@@ -318,13 +318,12 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     ) {
         this.entries.removeIf { it.key != cobblemonResource("strange_ball") }
 
-        data.entries.forEach {
-            val (key, ball) = it
+        data.entries.forEach { entry ->
+            val (key, ball) = entry
             ball.name = key
             when(CobblemonItems.pokeBalls.containsKey(key)) {
                 true -> {
-                    val item = CobblemonItems.pokeBalls.get(key)!!
-                    item.pokeBall = ball
+                    val item = CobblemonItems.pokeBalls[key]!!.also { it.pokeBall = ball  }
                     ball.stack = item.defaultInstance
                 }
 

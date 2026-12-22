@@ -46,7 +46,7 @@ data class PokeRod(
         }
     }
 
-    fun getPokeBall(): PokeBall? {
+    fun getPokeBall(): PokeBall {
         return PokeBalls.getPokeBall(pokeBallId)
     }
 }
