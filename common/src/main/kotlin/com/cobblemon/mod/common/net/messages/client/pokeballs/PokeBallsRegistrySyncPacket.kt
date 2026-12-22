@@ -9,8 +9,10 @@
 package com.cobblemon.mod.common.net.messages.client.pokeballs
 
 import com.cobblemon.mod.common.api.pokeball.PokeBalls
+import com.cobblemon.mod.common.api.pokeball.catching.effects.CaptureEffect
 import com.cobblemon.mod.common.net.messages.client.data.DataRegistrySyncPacket
 import com.cobblemon.mod.common.pokeball.PokeBall
+import com.cobblemon.mod.common.util.adapters.CobblemonCaptureEffectAdapter
 import com.cobblemon.mod.common.util.adapters.CobblemonCatchRateModifierAdapter
 import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.cobblemonResource
@@ -39,6 +41,10 @@ class PokeBallsRegistrySyncPacket(balls: Map<ResourceLocation, PokeBall>) : Data
         buffer.writeBoolean(entry.ancient)
         buffer.writeInt(entry.beamColor.rgb)
         CobblemonCatchRateModifierAdapter.encode(entry.catchRateModifier, buffer)
+        buffer.writeInt(entry.effects.size)
+        entry.effects.forEach {
+            CobblemonCaptureEffectAdapter.encode(it, buffer)
+        }
     }
 
     override fun decodeEntry(buffer: RegistryFriendlyByteBuf): PokeBall {
@@ -50,6 +56,10 @@ class PokeBallsRegistrySyncPacket(balls: Map<ResourceLocation, PokeBall>) : Data
         val ancient = buffer.readBoolean()
         val color = Color(buffer.readInt())
         val catchRateModifier = CobblemonCatchRateModifierAdapter.decode(buffer)
+        val effects = mutableListOf<CaptureEffect>()
+        repeat(buffer.readInt()) {
+            effects.add(CobblemonCaptureEffectAdapter.decode(buffer))
+        }
 
         return PokeBall(
             name = name,
@@ -60,7 +70,7 @@ class PokeBallsRegistrySyncPacket(balls: Map<ResourceLocation, PokeBall>) : Data
             ancient = ancient,
             beamColor = color,
             catchRateModifier = catchRateModifier,
-            effects = listOf(),
+            effects = effects,
         )
     }
 

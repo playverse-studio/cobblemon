@@ -11,7 +11,12 @@
     {
       "type": "lingering",
       "callback": "cobblemon:friendship_updated",
-      "query": "cobblemon:luxury_ball"
+      "query": "q.set_new_friendship(q.new_friendship * 2.0);"
+    },
+    {
+      "type": "lingering",
+      "callback": "cobblemon:pokemon_sent_post",
+      "query": "q.pokemon.run_action_effect('cobblemon:boost');"
     }
   ]
 }

@@ -26,6 +26,7 @@ import com.cobblemon.mod.common.api.net.serializers.StringSetDataSerializer
 import com.cobblemon.mod.common.api.net.serializers.Vec3DataSerializer
 import com.cobblemon.mod.common.api.pokeball.PokeBalls
 import com.cobblemon.mod.common.api.pokeball.catching.CaptureContext
+import com.cobblemon.mod.common.api.pokeball.catching.effects.InstantEffect
 import com.cobblemon.mod.common.api.pokemon.status.Statuses
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.api.scheduling.Schedulable
@@ -91,6 +92,7 @@ import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import java.util.concurrent.CompletableFuture
+import kotlin.collections.forEach
 
 class EmptyPokeBallEntity : ThrowableItemProjectile, PosableEntity, WaterDragModifier, Schedulable {
     enum class CaptureState {
@@ -375,12 +377,10 @@ class EmptyPokeBallEntity : ThrowableItemProjectile, PosableEntity, WaterDragMod
                         captureFuture.complete(true)
                         val party = player.party()
 
-                        val effectsRuntime = runtime
-                            .withQueryValue("pokeball", struct)
-                            .withQueryValue("pokemon", pokemon.asMoLangValue())
-
                         pokemon.pokemon.caughtBall = pokeBall
-                        pokeBall.effects.forEach { effect -> effect.apply(player, pokemon.pokemon) }
+                        pokeBall.effects.filterIsInstance<InstantEffect>().forEach {
+                            it.apply(pokemon.pokemon, player)
+                        }
                         pokemon.pokemon.metData = PokemonMetData.create(player, pokemon.pokemon)
                         party.add(pokemon.pokemon)
                         val leashHolder = pokemon.leashHolder

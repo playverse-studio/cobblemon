@@ -3,6 +3,11 @@
 `CallbackHandler` subscribes to provided events and runs the matching data-pack callbacks
 (folders under `data/<namespace>/callbacks/<event>/`).
 
+There are some special cases for subfolders named `client` or `pokeball`.
+
+* callbacks in `client` folder will run client side only
+* callbacks in `pokeball` folder will run only for pokeballs
+
 For example, `cobblemon:pokemon_captured` exposes `pokemon`, so a callback can use `pokemon.level` etc.;
 `cobblemon:friendship_updated` exposes `new_friendship`. This document lists every value exposed this way.
 

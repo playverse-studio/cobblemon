@@ -9,6 +9,8 @@
 package com.cobblemon.mod.common.util.adapters
 
 import com.cobblemon.mod.common.api.pokeball.catching.CatchRateModifier
+import com.cobblemon.mod.common.api.pokeball.catching.effects.CaptureEffect
+import com.cobblemon.mod.common.api.riding.sound.RideSoundSettings
 import com.cobblemon.mod.common.api.spawning.detail.PossibleHeldItem
 import com.cobblemon.mod.common.pokeball.PokeBall
 import com.google.gson.JsonDeserializationContext
@@ -34,19 +36,27 @@ object PokeBallAdapter : JsonDeserializer<PokeBall> {
     override fun deserialize(json: JsonElement, tp: Type, ctx: JsonDeserializationContext): PokeBall {
         json as JsonObject
 
-        val beamColor: Color = when(json.has("beam_color")) {
+        val beamColor: Color = when (json.has("beam_color")) {
             true -> Color.decode(json.get("beam_color").asString)
             false -> Color.RED
         }
 
-        val properties: PokeBall.PokeBallProperties = when(json.has("item_properties")) {
+        val properties: PokeBall.PokeBallProperties = when (json.has("item_properties")) {
             true -> ctx.deserialize(json.get("item_properties"), PokeBall.PokeBallProperties::class.java)
             false -> PokeBall.PokeBallProperties()
         }
 
+        val effects: List<CaptureEffect> = when (json.has("effects")) {
+            true -> json.get("effects").asJsonArray.map {
+                ctx.deserialize(it, CaptureEffect::class.java)
+            }
+
+            false -> emptyList()
+        }
+
         return PokeBall(
             catchRateModifier = ctx.deserialize(json.get("modifier"), CatchRateModifier::class.java),
-            effects = listOf(),
+            effects = effects,
             itemProperties = properties,
             waterDragValue = tryParse(json.get("water_drag"), Codec.FLOAT),
             model2d = tryParse(json.get("model_2d"), ResourceLocation.CODEC),
@@ -60,4 +70,5 @@ object PokeBallAdapter : JsonDeserializer<PokeBall> {
     private fun <T> tryParse(json: JsonElement, codec: Codec<T>): T {
         return runCatching { JsonOps.INSTANCE.withDecoder(codec).apply(json).result().getOrNull()!!.first }.getOrThrow()
     }
+
 }

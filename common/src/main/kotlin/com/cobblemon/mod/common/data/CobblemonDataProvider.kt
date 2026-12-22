@@ -77,6 +77,7 @@ object CobblemonDataProvider : DataProvider {
 
     fun registerDefaults() {
         this.register(CobblemonScripts, reloadable = true)
+        this.register(PokeBalls, reloadable = false)
         this.register(SpeciesFeatures, reloadable = false)
         this.register(GlobalSpeciesFeatures, reloadable = false)
         this.register(SpeciesFeatureAssignments, reloadable = false)
@@ -88,7 +89,6 @@ object CobblemonDataProvider : DataProvider {
         this.register(Marks, reloadable = false)
         this.register(PokemonSpecies, reloadable = false)
         this.register(SpeciesAdditions, reloadable = false)
-        this.register(PokeBalls, reloadable = false)
         this.register(PropertiesCompletionProvider, reloadable = false)
         this.register(CobblemonPartyPools, reloadable = false)
         this.register(CobblemonPartyCompositions, reloadable = false)

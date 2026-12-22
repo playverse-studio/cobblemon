@@ -21,8 +21,8 @@ import com.cobblemon.mod.common.api.pokeball.catching.effects.LingeringEffect
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.api.scripting.CobblemonScripts
 import com.cobblemon.mod.common.net.messages.client.data.CallbackRegistrySyncPacket
-import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.asExpressionLike
+import com.cobblemon.mod.common.util.asMoLangValue
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.endsWith
 import java.util.concurrent.ExecutionException
@@ -52,17 +52,16 @@ object CobblemonCallbacks : DataRegistry {
 
     val clientCallbacks = hashMapOf<ResourceLocation, MutableList<ExpressionLike>>()
     val callbacks = hashMapOf<ResourceLocation, MutableList<ExpressionLike>>()
-    val pokeballCallbacks = hashMapOf<ResourceLocation, MutableList<ExpressionLike>>()
-
+    val pokeballCallbacks = hashMapOf<ResourceLocation, MutableList<LingeringEffect>>()
 
     override fun reload(manager: ResourceManager) {
         clientCallbacks.clear()
         callbacks.clear()
-        pokeballCallbacks.clear()
 
         val unsortedCallbacks = mutableMapOf<ResourceLocation, MutableList<Pair<String, ExpressionLike>>>()
         val folderBeforeNameRegex = ".*\\/([^\\/]+)\\/[^\\/]+\$".toRegex()
-        val predicate: Predicate<ResourceLocation> = Predicate { path -> path.endsWith(CobblemonScripts.MOLANG_EXTENSION) }
+        val predicate: Predicate<ResourceLocation> =
+            Predicate { path -> path.endsWith(CobblemonScripts.MOLANG_EXTENSION) }
 
         manager.listResources("callbacks", predicate)
             .plus(manager.listResources("flows", predicate)) // old name
@@ -83,24 +82,22 @@ object CobblemonCallbacks : DataRegistry {
                         }
                     }
                 }
-        }
+            }
 
         unsortedCallbacks.forEach { (key, value) ->
             value.sortBy { it.first }
-            if (key.path.startsWith("flows/client/") || key.path.startsWith("callbacks/client/")) {
-                clientCallbacks.getOrPut(key) { mutableListOf() }.addAll(value.map { it.second })
-            } else {
-                callbacks.getOrPut(key) { mutableListOf() }.addAll(value.map { it.second })
+            value.forEach { (path, entry) ->
+                if (path.startsWith("flows/client/") || path.startsWith("callbacks/client/")) {
+                    clientCallbacks.getOrPut(key) { mutableListOf() }.add(entry)
+                } else if (path.startsWith("flows/pokeball/") || path.startsWith("callbacks/pokeball/")) {
+                    // NOOP, handled by pokeballs
+                } else {
+                    callbacks.getOrPut(key) { mutableListOf() }.add(entry)
+                }
             }
         }
 
-        // Cobblemon callbacks reload after pokeballs, so its okay to fetch them here
-        // See CobblemonDataProvider L110
-        PokeBalls.all().forEach { ball ->
-            ball.effects.filterIsInstance<LingeringEffect>().forEach { effect ->
-                pokeballCallbacks.getOrPut(effect.callback) { mutableListOf() }.add(effect.query)
-            }
-        }
+        unsortedCallbacks.clear()
 
         Cobblemon.LOGGER.info("Loaded ${callbacks.size} callbacks; ${clientCallbacks.size} client callbacks; ${pokeballCallbacks.size} pokeball callbacks")
         observable.emit(this)
@@ -110,14 +107,18 @@ object CobblemonCallbacks : DataRegistry {
         eventResourceLocation: ResourceLocation,
         context: Map<String, MoValue>,
         functions: Map<String, (MoParams) -> Any> = emptyMap(),
-        cancelable: Cancelable? = null
+        cancellable: Cancelable? = null
     ) {
-        if (eventResourceLocation !in callbacks || eventResourceLocation !in pokeballCallbacks) return
+        val hasCallbacks = eventResourceLocation !in callbacks
+        val hasPokeballCallbacks = pokeballCallbacks.any { c ->
+            c.value.any { it.callback == eventResourceLocation }
+        }
+        if (!hasCallbacks && !hasPokeballCallbacks) return
 
-        if (cancelable == null) {
+        if (cancellable == null) {
             runtime.environment.query.functions.remove("cancel")
         } else {
-            runtime.environment.query.addFunction("cancel") { cancelable }
+            runtime.environment.query.addFunction("cancel") { cancellable }
         }
 
         // Most places in the mod use query structs so it's probably nicer to present the things as query values.
@@ -127,22 +128,46 @@ object CobblemonCallbacks : DataRegistry {
 
         // callbacks can cancel event execution
         // but we might want to run them for pokeballs separately and cancel them separately too - gito
-        runCallbacksFor(callbacks, eventResourceLocation, cancelable, context)
-        // was thinking to limit execution only if pokemon was present in struct but hey, what if - gito
-        runCallbacksFor(pokeballCallbacks, eventResourceLocation, cancelable, context)
+        if (hasCallbacks) {
+            runCallbacks(callbacks, eventResourceLocation, cancellable, context)
+        }
+        if (hasPokeballCallbacks) {
+            runLingeringEffects(pokeballCallbacks, eventResourceLocation, context)
+        }
     }
 
-    private fun runCallbacksFor(
+    private fun runCallbacks(
         callbacks: Map<ResourceLocation, MutableList<ExpressionLike>>,
         eventResourceLocation: ResourceLocation,
-        cancelable: Cancelable?,
+        cancellable: Cancelable?,
+        context: Map<String, MoValue>,
+        isPokeball: Boolean = false
+    ) {
+        callbacks[eventResourceLocation]?.forEach { callback ->
+            if ((cancellable != null && cancellable.isCanceled) && !isPokeball) return
+            callback.resolve(runtime, context)
+        }
+    }
+
+    private fun runLingeringEffects(
+        callbacks: Map<ResourceLocation, MutableList<LingeringEffect>>,
+        eventResourceLocation: ResourceLocation,
         context: Map<String, MoValue>
     ) {
-        if (!callbacks.containsKey(eventResourceLocation)) return
+        val ballQuery = "q.pokemon != 0.0 && q.pokemon.pokeball().name == q.identifier".asExpressionLike()
+        val eligible = callbacks.filter { (_, value) -> value.any { it.callback == eventResourceLocation } }
 
-        callbacks[eventResourceLocation]?.forEach {
-            if (cancelable != null && cancelable.isCanceled) return
-            it.resolve(runtime, context)
+        eligible.forEach { (location, effects) ->
+            val ballContext = context.toMutableMap().also {
+                it["identifier"] = location.asMoLangValue()
+            }
+            val check = ballQuery.resolve(runtime, ballContext)
+            if (check.asDouble() != 1.0) return@forEach
+
+            effects.forEach { effect ->
+                if (effect.callback != eventResourceLocation) return@forEach
+                effect.query.resolve(runtime, context)
+            }
         }
     }
 }

@@ -8,13 +8,12 @@
 
 package com.cobblemon.mod.common.api.pokeball.catching.effects
 
-
 import com.cobblemon.mod.common.pokemon.Pokemon
-import net.minecraft.world.entity.LivingEntity
 
 /**
  * Represents an effect triggered by a Pokeball after a successful capture.
- * These effects are triggered immediately after the capture was successful but before the Pokémon is added to a store.
+ * These effects can be triggered immediately after the capture was successful,
+ * but before the Pokémon is added to a store or when callback triggers.
  *
  * @author Licious, Gito
  * @since May 7th, 2022

@@ -10,11 +10,13 @@ package com.cobblemon.mod.common.api.pokeball
 
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.Cobblemon
+import com.cobblemon.mod.common.CobblemonCallbacks.pokeballCallbacks
 import com.cobblemon.mod.common.CobblemonItems
 import com.cobblemon.mod.common.api.data.ServerJsonDataRegistry
 import com.cobblemon.mod.common.api.molang.ExpressionLike
-import com.cobblemon.mod.common.api.pokeball.catching.effects.CaptureEffect
 import com.cobblemon.mod.common.api.pokeball.catching.CatchRateModifier
+import com.cobblemon.mod.common.api.pokeball.catching.effects.CaptureEffect
+import com.cobblemon.mod.common.api.pokeball.catching.effects.LingeringEffect
 import com.cobblemon.mod.common.api.pokeball.catching.modifiers.ExpressionModifier
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.item.components.PokeBallComponent
@@ -316,15 +318,16 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
         data: Map<ResourceLocation, PokeBall>,
         registry: HolderLookup.Provider
     ) {
-        this.entries.removeIf { it.key != cobblemonResource("strange_ball") }
+        pokeballCallbacks.clear()
 
+        this.entries.removeIf { it.key != cobblemonResource("strange_ball") }
         data.entries.forEach { entry ->
             val (key, ball) = entry
             ball.name = key
             when(CobblemonItems.pokeBalls.containsKey(key)) {
                 true -> {
-                    val item = CobblemonItems.pokeBalls[key]!!.also { it.pokeBall = ball  }
-                    ball.stack = item.defaultInstance
+                    CobblemonItems.pokeBalls[key]!!.pokeBall = ball
+                    ball.stack = CobblemonItems.pokeBalls[key]!!.defaultInstance
                 }
 
                 false -> {
@@ -333,6 +336,12 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
             }
 
             this.entries[key] = ball
+
+            if (ball.effects.any()) {
+                pokeballCallbacks
+                    .getOrPut(ball.name) { mutableListOf() }
+                    .addAll(ball.effects.filterIsInstance<LingeringEffect>())
+            }
         }
 
         Cobblemon.LOGGER.info("Loaded ${data.size} poke balls.")

@@ -61,12 +61,10 @@ class PokeBall @JvmOverloads constructor(
     @SerializedName("beam_color")
     val beamColor: Color = Color.RED,
 ) {
-    @delegate:Transient
-    val struct: QueryStruct by lazy {
-        ObjectValue(this)
-            .addPokeBallFunctions(this)
-            .addFunction("stack") { this.stack().asMoLangValue(RegistryAccessResolver.getAccess()) }
-    }
+    @Transient
+    val struct: QueryStruct = ObjectValue(this)
+        .addPokeBallFunctions(this)
+        .addFunction("stack") { this.stack().asMoLangValue(RegistryAccessResolver.getAccess()) }
 
     // This gets attached during item registry
     @Transient

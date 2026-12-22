@@ -8,7 +8,11 @@
 
 package com.cobblemon.mod.common.util.adapters
 
+import com.bedrockk.molang.Expression
+import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.pokeball.catching.effects.CaptureEffect
+import com.cobblemon.mod.common.api.pokeball.catching.effects.InstantEffect
+import com.cobblemon.mod.common.api.pokeball.catching.effects.LingeringEffect
 import com.cobblemon.mod.common.util.readString
 import com.cobblemon.mod.common.util.writeString
 import com.google.common.collect.HashBiMap
@@ -20,16 +24,25 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonSerializationContext
 import com.google.gson.JsonSerializer
 import net.minecraft.network.FriendlyByteBuf
+import net.minecraft.resources.ResourceLocation
 import java.lang.reflect.Type
 import kotlin.reflect.KClass
 
 object CobblemonCaptureEffectAdapter : JsonDeserializer<CaptureEffect>, JsonSerializer<CaptureEffect> {
-    private const val VARIANT = "variant"
+    private const val TYPE = "type"
 
     private val types = HashBiMap.create<String, KClass<out CaptureEffect>>()
 
+    init {
+        this.registerType(InstantEffect.VARIANT, InstantEffect::class)
+        this.registerType(LingeringEffect.VARIANT, LingeringEffect::class)
+    }
+
     val gson: Gson by lazy {
         GsonBuilder()
+            .registerTypeAdapter(ResourceLocation::class.java, IdentifierAdapter)
+            .registerTypeAdapter(Expression::class.java, ExpressionAdapter)
+            .registerTypeAdapter(ExpressionLike::class.java, ExpressionLikeAdapter)
             .registerTypeAdapter(CaptureEffect::class.java, CobblemonCaptureEffectAdapter)
             .setPrettyPrinting()
             .create()
@@ -46,7 +59,7 @@ object CobblemonCaptureEffectAdapter : JsonDeserializer<CaptureEffect>, JsonSeri
     ): CaptureEffect {
         val variant =
             json.asJsonObject
-                .get(VARIANT)
+                .get(TYPE)
                 .asString
                 .lowercase()
         val type = getModifierType(variant)
@@ -60,7 +73,7 @@ object CobblemonCaptureEffectAdapter : JsonDeserializer<CaptureEffect>, JsonSeri
     ): JsonElement {
         val json = context.serialize(effect, effect::class.java).asJsonObject
         val variant = getVariant(effect)
-        json.addProperty(VARIANT, variant)
+        json.addProperty(TYPE, variant)
         return json
     }
 

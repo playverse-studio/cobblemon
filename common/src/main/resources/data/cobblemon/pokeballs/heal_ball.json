@@ -4,13 +4,12 @@
   "water_drag": 0.8,
   "throw_power": 1.25,
   "modifier": {
-    "variant": "simple",
-    "value": 1.0
+    "variant": "guaranteed"
   },
   "effects": [
     {
       "type": "instant",
-      "query": "q.pokemon.heal()"
+      "query": "q.pokemon.full_heal();"
     }
   ]
 }
