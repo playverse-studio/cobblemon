@@ -30,6 +30,26 @@
 				}
 			}
 		},
+		"animation.substitute.thrown": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"body": {
+					"position": ["q.target_deltax * 16 * math.min(q.anim_time, 1)", "q.target_deltay * 16 * math.min(q.anim_time, 1) + math.sin(math.min(q.anim_time, 1) * 180) * 16", "-q.target_deltaz * 16 * math.min(q.anim_time, 1)"],
+					"rotation": ["math.min(q.anim_time, 1) * -360", 0, 0]
+				}
+			},
+			"particle_effects": {
+				"0.0": {
+					"effect": "cobblemon:bubblebeam_bubbles",
+					"locator": "special"
+				},
+				"1.0": {
+					"effect": "cobblemon:evo_sparkleburst",
+					"locator": "middle"
+				}
+			}
+		},
 		"animation.substitute.recoil": {
 			"animation_length": 0.75,
 			"bones": {

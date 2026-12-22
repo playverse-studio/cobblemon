@@ -16,6 +16,13 @@
         "q.bedrock('substitute', 'ground_idle')"
       ]
     },
+    "thrown": {
+      "poseTypes": ["NONE"],
+      "condition": "q.has_aspect('thrown')",
+      "animations": [
+        "q.bedrock('substitute', 'thrown')"
+      ]
+    },
     "standing": {
       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
       "isBattle": false,

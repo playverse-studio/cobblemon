@@ -17,6 +17,14 @@
       ]
     },
     {
+      "type": "entity_model",
+      "effect": "cobblemon:substitute",
+      "aspects": ["thrown"],
+      "lifetime": 2,
+      "locators": ["special", "target"],
+      "targetLocators": ["target"]
+    },
+    {
       "type": "entity_particles",
       "effect": "cobblemon:watergun_spray",
       "locators": ["special", "target"],
