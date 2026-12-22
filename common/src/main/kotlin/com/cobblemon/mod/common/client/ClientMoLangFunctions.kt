@@ -15,6 +15,7 @@ import com.bedrockk.molang.runtime.value.DoubleValue
 import com.bedrockk.molang.runtime.value.MoValue
 import com.bedrockk.molang.runtime.value.StringValue
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.addFunctions
+import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMoLangValue
 import com.cobblemon.mod.common.api.molang.ObjectValue
 import com.cobblemon.mod.common.api.text.text
 import com.cobblemon.mod.common.client.render.models.blockbench.ExcludedLabels
@@ -31,6 +32,9 @@ import com.cobblemon.mod.common.client.render.models.blockbench.animation.WingFl
 import com.cobblemon.mod.common.client.render.models.blockbench.pose.ModelPartTransformation
 import com.cobblemon.mod.common.client.render.models.blockbench.wavefunction.WaveFunction
 import com.cobblemon.mod.common.client.render.models.blockbench.wavefunction.sineFunction
+import com.cobblemon.mod.common.entity.PosableEntity
+import com.cobblemon.mod.common.entity.generic.GenericBedrockEntity
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.getBooleanOrNull
 import com.cobblemon.mod.common.util.getDoubleOrNull
@@ -39,6 +43,9 @@ import java.util.function.Function
 import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.sounds.SoundEvent
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.phys.Vec3
 
 object ClientMoLangFunctions {
     val clientFunctions = hashMapOf<String, Function<MoParams, Any>>(
@@ -374,6 +381,49 @@ object ClientMoLangFunctions {
     fun MoLangRuntime.setupClient(): MoLangRuntime {
         environment.query.addFunctions(clientFunctions)
         return this
+    }
+
+    fun MoLangRuntime.addEffectEntityFunctions(effectEntity: Entity) {
+        val runtime = this
+        val entity = (effectEntity as? GenericBedrockEntity)?.effectSource ?: effectEntity
+        runtime.environment.query
+            .addFunction("entity_width") { DoubleValue(entity.boundingBox.xsize) }
+            .addFunction("entity_height") { DoubleValue(entity.boundingBox.ysize) }
+            .addFunction("entity_size") { DoubleValue(entity.boundingBox.run { if (xsize > ysize) xsize else ysize }) }
+            .addFunction("entity_radius") { DoubleValue(entity.boundingBox.run { if (xsize > ysize) xsize else ysize } / 2) }
+            .addFunction("entity_scale") {
+                val pokeEntity = entity as? PokemonEntity
+                val pokemon = pokeEntity?.pokemon
+                val baseScale = pokemon?.form?.baseScale ?: pokemon?.species?.baseScale ?: 1.0F
+                val pokemonScale = pokemon?.effectiveScale ?: 1.0F
+                val entityScale = pokeEntity?.scale ?: 1.0F
+                DoubleValue(baseScale * pokemonScale * entityScale)
+            }
+        if (entity is PosableEntity) {
+            runtime.environment.query.addFunction("entity") { entity.struct }
+        } else if (entity is Player) {
+            runtime.environment.query.addFunction("entity") { entity.asMoLangValue() }
+        }
+        runtime.environment.setSimpleVariable("entity_width", DoubleValue(entity.boundingBox.xsize))
+        runtime.environment.setSimpleVariable("entity_height", DoubleValue(entity.boundingBox.ysize))
+        val longerDiameter = entity.boundingBox.run { if (xsize > ysize) xsize else ysize }
+        runtime.environment.setSimpleVariable("entity_size", DoubleValue(longerDiameter))
+        runtime.environment.setSimpleVariable("entity_radius", DoubleValue(longerDiameter / 2))
+        runtime.environment.setSimpleVariable("entity_scale", DoubleValue((entity as? PokemonEntity)?.scale ?: 1.0))
+    }
+
+    fun MoLangRuntime.addEffectTargetFunctions(delta: () -> Vec3) {
+        environment.query
+            .addFunction("target_deltax") { DoubleValue(delta().x) }
+            .addFunction("target_deltay") { DoubleValue(delta().y * -1) }
+            .addFunction("target_deltaz") { DoubleValue(delta().z) }
+            .addFunction("target_distance") { DoubleValue(delta().length()) }
+
+        val initial = delta()
+        environment.setSimpleVariable("target_deltax", DoubleValue(initial.x))
+        environment.setSimpleVariable("target_deltay", DoubleValue(initial.y * -1))
+        environment.setSimpleVariable("target_deltaz", DoubleValue(initial.z))
+        environment.setSimpleVariable("target_distance", DoubleValue(initial.length()))
     }
 
     private fun <K, V, P : Pair<K, V>> List<Pair<K, V>>.toHashMap(): HashMap<K, V> {

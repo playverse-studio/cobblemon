@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.api.moves.animations.ActionEffectContext
 import com.cobblemon.mod.common.api.moves.animations.EntityProvider
 import com.cobblemon.mod.common.api.moves.animations.TargetsProvider
 import com.cobblemon.mod.common.api.moves.animations.UsersProvider
+import com.cobblemon.mod.common.api.net.NetworkPacket
 import com.cobblemon.mod.common.api.scheduling.delayedFuture
 import com.cobblemon.mod.common.entity.PosableEntity
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormEntityParticlePacket
@@ -20,7 +21,9 @@ import com.cobblemon.mod.common.util.asExpressionLike
 import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import net.minecraft.commands.arguments.EntityArgument.getPlayers
 import java.util.concurrent.CompletableFuture
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.entity.Entity
 
 /**
  * Spawns particles on the entity based on the given particle effect and locator.
@@ -29,7 +32,7 @@ import net.minecraft.server.level.ServerLevel
  * @author Hiroku
  * @since January 21st, 2024
  */
-class EntityParticlesActionEffectKeyframe : ConditionalActionEffectKeyframe(), EntityConditionalActionEffectKeyframe {
+open class EntityParticlesActionEffectKeyframe : ConditionalActionEffectKeyframe(), EntityConditionalActionEffectKeyframe {
     override val entityCondition = "q.entity.is_user".asExpressionLike()
     var effect: String? = null
     var locators: List<String> = listOf("target")
@@ -68,12 +71,12 @@ class EntityParticlesActionEffectKeyframe : ConditionalActionEffectKeyframe(), E
 
         sourceEntities.filter { it is PosableEntity }.forEach { entity ->
             if (targetLocators == null) {
-                val packet = SpawnSnowstormEntityParticlePacket(effectIdentifier, entity.id, locators)
+                val packet = createPacket(context, effectIdentifier, entity, null)
                 packet.sendToPlayers(players)
             }
             else {
                 targetEntities.forEach { targetEntity ->
-                    val packet = SpawnSnowstormEntityParticlePacket(effectIdentifier, entity.id, locators, targetEntity.id, targetLocators!!.toList())
+                    val packet = createPacket(context, effectIdentifier, entity, targetEntity)
                     packet.sendToPlayers(players)
                 }
             }
@@ -81,4 +84,7 @@ class EntityParticlesActionEffectKeyframe : ConditionalActionEffectKeyframe(), E
 
         return delayedFuture(seconds = delay.resolveFloat(context.runtime))
     }
+
+    protected open fun createPacket(context: ActionEffectContext, effect: ResourceLocation, source: Entity, target: Entity?): NetworkPacket<*> =
+        SpawnSnowstormEntityParticlePacket(effect, source.id, locators, target?.id, target?.let { targetLocators?.toList() })
 }

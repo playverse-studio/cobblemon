@@ -36,6 +36,7 @@ import net.minecraft.server.level.ServerEntity
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.Pose
 import net.minecraft.world.level.Level
+import net.minecraft.world.phys.Vec3
 
 class GenericBedrockEntity(world: Level) : Entity(CobblemonEntities.GENERIC_BEDROCK_ENTITY, world), PosableEntity, Schedulable {
     companion object {
@@ -89,6 +90,10 @@ class GenericBedrockEntity(world: Level) : Entity(CobblemonEntities.GENERIC_BEDR
 
     var syncAge = false
 
+    var effectSource: Entity? = null
+    var effectTarget: (() -> Vec3)? = null
+    var effectLifetime = 0
+
     init {
         addPosableFunctions(struct)
     }
@@ -120,8 +125,8 @@ class GenericBedrockEntity(world: Level) : Entity(CobblemonEntities.GENERIC_BEDR
         nbt.putBoolean(DataKeys.GENERIC_BEDROCK_SYNC_AGE, syncAge)
     }
 
-    override fun isPickable() = true
-    override fun canBeCollidedWith() = true
+    override fun isPickable() = effectSource == null
+    override fun canBeCollidedWith() = effectSource == null
 
     override fun shouldBeSaved() = super.shouldBeSaved() && this.savesToWorld
     override fun getDimensions(pose: Pose) = EntityDimensions.scalable(colliderWidth, colliderHeight).scale(scale)
@@ -144,5 +149,8 @@ class GenericBedrockEntity(world: Level) : Entity(CobblemonEntities.GENERIC_BEDR
         super.tick()
         delegate.tick(this)
         schedulingTracker.update(1/20F)
+        if (effectSource != null && tickCount >= effectLifetime) {
+            discard()
+        }
     }
 }
