@@ -93,9 +93,6 @@
 - Pokémon can now have their Minecraft footstep sounds silenced in their poser. This doesn't affect emitting game events.
 - Fixed the Molang coalescing operator not working the way you'd expect a coalesce operator to. 
 - Added the `entity_model` action effect keyframe, which spawns a model that behaves like a particle effect.
-  - Takes the same properties as `entity_particles`, with `effect` being the model's ID (as named in its variations file), plus `aspects` and a `lifetime` in seconds (a MoLang expression, default `1`).
-  - The model plays its poser's pose animations, faces the way the source entity faces, and stays where it spawned.
-  - The model's animations can use the same `entity_*` and `target_*` queries and variables as particles. To put a bone on the target, set its position to `["q.target_deltax * 16", "q.target_deltay * 16", "-q.target_deltaz * 16"]`.
 - Added `v.spawnable_position` to the weight spawn rule component's "weight" expression
 - Pokémon can now have their Minecraft footstep sounds silenced in their species file. This doesn't affect emitting game events.
 

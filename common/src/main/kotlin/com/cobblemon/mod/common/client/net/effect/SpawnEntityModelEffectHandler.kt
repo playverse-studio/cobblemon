@@ -30,7 +30,7 @@ object SpawnEntityModelEffectHandler : ClientNetworkPacketHandler<SpawnEntityMod
         val sourceState = (source as? PosableEntity)?.delegate as? PosableState ?: return
         val target = packet.targetedEntityId?.let { world.getEntity(it) }
         val targetState = (target as? PosableEntity)?.delegate as? PosableState
-        val sourceLocators = packet.sourceLocators.firstNotNullOfOrNull { sourceState.getMatchingLocators(it).takeIf { it.isNotEmpty() } } ?: return
+        val sourceLocators = packet.sourceLocators.firstNotNullOfOrNull { locator -> sourceState.getMatchingLocators(locator).takeIf { it.isNotEmpty() } } ?: return
         val targetLocator = packet.targetLocators?.firstOrNull { targetState?.getMatchingLocators(it)?.isNotEmpty() == true }
 
         val yaw = 180F - ((source as? LivingEntity)?.yBodyRot ?: source.yRot)
