@@ -14,7 +14,7 @@ architectury-plugin = "3.4-SNAPSHOT"
 moddev = "1.0.11"
 
 # Common
-molang = "1.1.21"
+molang = "1.1.22"
 jei-api = "19.22.1.316"
 appleskin-api = "mc1.21-3.0.5"
 
@@ -66,7 +66,7 @@ kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", vers
 
 # Common
 jei-api = { group = "mezz.jei", name = "jei-1.21.1-common-api", version.ref = "jei-api"}
-molang = { group = "local.com.bedrockk", name = "molang", version.ref = "molang" }
+molang = { group = "com.bedrockk", name = "molang", version.ref = "molang" }
 
 # Graal
 graal-core = { group = "org.graalvm.js", name = "js", version.ref = "graal" }
