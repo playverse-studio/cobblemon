@@ -13,8 +13,9 @@
             "pause": 0.1
         },
         {
-            "type": "entity_molang",
-            "expressions": ["q.play_animation(q.bedrock_stateful('quickattack', 'actor'))"],
+            "type": "animation",
+            "animation": ["q.bedrock_stateful('quickattack', 'actor')"],
+            "targetLocators": ["root"],
             "delay": 0.1
         },
         {
