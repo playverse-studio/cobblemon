@@ -103,12 +103,6 @@
       "type": "cobblemon:add_objectives",
       "condition": "!q.entity.is_in_party",
       "objectivesByPriority": {
-        "5": [
-          {
-            "type": "cobblemon:combat_aggressive",
-            "targetCondition": "q.entity.type == 'minecraft:skeleton'"
-          }
-        ],
         "6": [
           {
             "type": "cobblemon:behaviour_friendly",

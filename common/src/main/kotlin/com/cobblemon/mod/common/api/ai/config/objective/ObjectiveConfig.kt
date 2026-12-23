@@ -53,6 +53,8 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.RandomFollowPlayer
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SeekShelter
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SkittishBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SleepOnTrainerBed
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.TemporaryPanics
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.TemporaryRetaliate
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.TerritorialBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WalkTowardsParent
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WalkOutOfWater
@@ -95,11 +97,11 @@ interface ObjectiveConfig {
             cobblemonResource("circle_around") to CircleAround.Config::class.java,
             cobblemonResource("walk_to_parent") to WalkTowardsParent.Config::class.java,
             cobblemonResource("avoid_target") to AvoidTarget.Config::class.java,
-            cobblemonResource("combat_defensive") to Defensive.Config::class.java,
-            cobblemonResource("combat_aggressive") to AggressiveBehaviour.Config::class.java,
-            cobblemonResource("combat_territorial") to TerritorialBehaviour.Config::class.java,
-            cobblemonResource("combat_neutral") to NeutralBehaviour.Config::class.java,
-            cobblemonResource("combat_skittish") to SkittishBehaviour.Config::class.java,
+//            cobblemonResource("combat_defensive") to Defensive.Config::class.java,
+//            cobblemonResource("combat_aggressive") to AggressiveBehaviour.Config::class.java,
+//            cobblemonResource("combat_territorial") to TerritorialBehaviour.Config::class.java,
+//            cobblemonResource("combat_neutral") to NeutralBehaviour.Config::class.java,
+//            cobblemonResource("combat_skittish") to SkittishBehaviour.Config::class.java,
             cobblemonResource("behaviour_friendly") to FriendlyBehaviour.Config::class.java,
             cobblemonResource("sleep_on_trainer_bed") to SleepOnTrainerBed.Config::class.java,
             cobblemonResource("seek_shelter") to SeekShelter.Config::class.java,
@@ -112,7 +114,9 @@ interface ObjectiveConfig {
             cobblemonResource("look_in_direction") to LookInDirection.Config::class.java,
             cobblemonResource("look_at_speaker") to LookAtSpeaker.Config::class.java,
             cobblemonResource("run_script") to RunScript.Config::class.java,
-            cobblemonResource("heal_using_healing_machine") to HealUsingHealingMachine.Config::class.java
+            cobblemonResource("heal_using_healing_machine") to HealUsingHealingMachine.Config::class.java,
+            cobblemonResource("temporary_retaliate") to TemporaryRetaliate.Config::class.java,
+            cobblemonResource("temporary_panics") to TemporaryPanics.Config::class.java
             )
     }
 

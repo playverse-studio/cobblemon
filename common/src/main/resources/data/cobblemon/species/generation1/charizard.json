@@ -155,18 +155,6 @@
   },
   "ai": [
     {
-      "type": "cobblemon:add_objectives",
-      "condition": "q.entity.is_wild",
-      "objectivesByPriority": {
-        "5": [
-          {
-            "type": "cobblemon:combat_territorial",
-            "targetCondition": "q.target.type == 'minecraft:player'"
-          }
-        ]
-      }
-    },
-    {
       "type": "apply_behaviours",
       "behaviours": [
         "cobblemon:pokemon_avoids_rain"

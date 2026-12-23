@@ -12,16 +12,6 @@
       }
     },
     {
-      "type": "cobblemon:add_objectives",
-      "condition": "q.entity.behaviour.combat.will_defend_self",
-      "objectivesByPriority": {
-        "5": [
-          "cobblemon:combat_neutral"
-        ]
-      }
-    },
-
-    {
       "type": "add_memories_and_sensors",
       "memories": [
         "minecraft:avoid_target"
