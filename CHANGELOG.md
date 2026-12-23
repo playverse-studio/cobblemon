@@ -47,6 +47,8 @@
 - Karrablast
 - Zorua
 - Zoroark
+- Swirlix
+- Slurpuff
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do

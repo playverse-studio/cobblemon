@@ -198,7 +198,8 @@
         "avoidsWater": true
       },
       "walk": {
-        "canWalk": false
+        "walkSpeed": 0.15,
+        "canWalk": true
       },
       "fly": {
         "canFly": true
