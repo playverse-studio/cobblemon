@@ -38,5 +38,6 @@ class MatrixWrapper {
     }
     fun transformPosition(position: Vec3) = this.position.add(matrix.transformPosition(position))
     fun transformWorldToParticle(position: Vec3) = Matrix4f(matrix).invertAffine().transformPosition(position.subtract(this.position))
+    fun deltaBetween(from: Vec3, to: Vec3): Vec3 = transformWorldToParticle(from).subtract(transformWorldToParticle(to))
     fun clone() = MatrixWrapper().updateMatrix(matrix).updatePosition(position)
 }

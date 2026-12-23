@@ -10,8 +10,10 @@ package com.cobblemon.mod.common.client.render.models.blockbench.bedrock.animati
 
 import com.bedrockk.molang.Expression
 import com.bedrockk.molang.runtime.MoLangRuntime
+import com.bedrockk.molang.runtime.struct.QueryStruct
 import com.bedrockk.molang.runtime.value.DoubleValue
 import com.cobblemon.mod.common.api.molang.ExpressionLike
+import com.cobblemon.mod.common.api.molang.MoLangFunctions.addFunctions
 import com.cobblemon.mod.common.api.snowstorm.BedrockParticleOptions
 import com.cobblemon.mod.common.client.particle.ParticleStorm
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableModel
@@ -82,7 +84,11 @@ class BedrockParticleKeyframe(
         val particleRuntime = MoLangRuntime()
 
         // Share the query struct from the entity so the particle can query entity properties
-        particleRuntime.environment.query = state.runtime.environment.query
+        particleRuntime.environment.query = if (state.effectTarget != null) {
+            QueryStruct(hashMapOf()).addFunctions(state.runtime.environment.query.functions)
+        } else {
+            state.runtime.environment.query
+        }
 
         val storm = ParticleStorm(
             effect = effect,
@@ -93,6 +99,7 @@ class BedrockParticleKeyframe(
             sourceVelocity = { entity.deltaMovement },
             sourceAlive = { !entity.isRemoved && this in state.poseParticles },
             sourceVisible = { !entity.isInvisible },
+            targetPos = state.effectTarget,
             entity = entity,
             onDespawn = { state.poseParticles.remove(this) }
         )

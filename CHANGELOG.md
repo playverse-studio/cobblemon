@@ -92,6 +92,7 @@
 - Added Molang functions to play footstep sounds based on the corresponding surface. These are intended to be used by Pokémon animations.
 - Pokémon can now have their Minecraft footstep sounds silenced in their poser. This doesn't affect emitting game events.
 - Fixed the Molang coalescing operator not working the way you'd expect a coalesce operator to. 
+- Added `targetLocators` to the `animation` action effect keyframe, which lets the animations it plays use the `target_*` queries and variables, such as to dash to the target.
 - Added `v.spawnable_position` to the weight spawn rule component's "weight" expression
 - Pokémon can now have their Minecraft footstep sounds silenced in their species file. This doesn't affect emitting game events.
 

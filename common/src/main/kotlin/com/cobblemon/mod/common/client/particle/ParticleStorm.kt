@@ -17,6 +17,7 @@ import com.cobblemon.mod.common.api.molang.function.LivingEntityMoLangFunctions
 import com.cobblemon.mod.common.api.snowstorm.AttachedType
 import com.cobblemon.mod.common.api.snowstorm.BedrockParticleOptions
 import com.cobblemon.mod.common.api.snowstorm.ParticleEmitterAction
+import com.cobblemon.mod.common.client.ClientMoLangFunctions.addEffectTargetFunctions
 import com.cobblemon.mod.common.client.ClientMoLangFunctions.setupClient
 import com.cobblemon.mod.common.client.render.MatrixWrapper
 import com.cobblemon.mod.common.client.render.SnowstormParticle
@@ -94,23 +95,7 @@ class ParticleStorm(
     }
 
     fun addAttackingFunctions(destinationPosSupplier: (() -> Vec3)) {
-        runtime.environment.query.addFunction("target_deltax") { params ->
-            DoubleValue(distanceTo(destinationPosSupplier.invoke()).x)
-        }
-        runtime.environment.query.addFunction("target_deltay") { params ->
-            DoubleValue(distanceTo(destinationPosSupplier.invoke()).y * -1)
-        }
-        runtime.environment.query.addFunction("target_deltaz") { params ->
-            DoubleValue(distanceTo(destinationPosSupplier.invoke()).z)
-        }
-        runtime.environment.query.addFunction("target_distance") { params ->
-            DoubleValue(distanceTo(destinationPosSupplier.invoke()).length())
-        }
-
-        runtime.environment.setSimpleVariable("target_deltax",  DoubleValue(distanceTo(destinationPosSupplier.invoke()).x))
-        runtime.environment.setSimpleVariable("target_deltay",  DoubleValue(distanceTo(destinationPosSupplier.invoke()).y * -1))
-        runtime.environment.setSimpleVariable("target_deltaz",  DoubleValue(distanceTo(destinationPosSupplier.invoke()).z))
-        runtime.environment.setSimpleVariable("target_distance",  DoubleValue(distanceTo(destinationPosSupplier.invoke()).length()))
+        runtime.addEffectTargetFunctions { distanceTo(destinationPosSupplier()) }
     }
 
     //These are variables that need to be different per particle instance
@@ -368,7 +353,7 @@ class ParticleStorm(
 
     //Gets distance between emitter pos and destination pos in emitter space
     fun distanceTo(destinationPos: Vec3): Vec3 {
-        return emitterSpaceMatrix.transformWorldToParticle(Vec3(x, y, z)).subtract(emitterSpaceMatrix.transformWorldToParticle(destinationPos))
+        return emitterSpaceMatrix.deltaBetween(Vec3(x, y, z), destinationPos)
     }
 
     fun setInvisible() {

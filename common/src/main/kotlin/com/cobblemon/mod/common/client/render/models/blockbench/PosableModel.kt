@@ -792,6 +792,7 @@ open class PosableModel(@Transient override val rootPart: Bone) : ModelFrame {
 
         matrixStack.scale(scale, scale, scale)
         matrixStack.mulPose(Axis.YP.rotationDegrees(yRot))
+        state.modelSpace.updateMatrix(matrixStack.last().pose())
 
         // Entities' locators are positioned upside-down so this fixes that
         if(entity != null) matrixStack.mulPose(Axis.ZP.rotationDegrees(180f))

@@ -21,6 +21,7 @@ import com.cobblemon.mod.common.api.molang.MoLangFunctions.setup
 import com.cobblemon.mod.common.api.molang.ObjectValue
 import com.cobblemon.mod.common.api.riding.util.RidingAnimationData
 import com.cobblemon.mod.common.api.scheduling.Schedulable
+import com.cobblemon.mod.common.client.ClientMoLangFunctions.addEffectTargetFunctions
 import com.cobblemon.mod.common.client.ClientMoLangFunctions.setupClient
 import com.cobblemon.mod.common.client.particle.BedrockParticleOptionsRepository
 import com.cobblemon.mod.common.client.particle.ParticleStorm
@@ -123,6 +124,15 @@ abstract class PosableState : Schedulable {
      * position but the local space.
      */
     val locatorStates = mutableMapOf<String, MatrixWrapper>()
+
+    /** The space the model is posed in: the entity's rotation and scale, before any animation. */
+    val modelSpace = MatrixWrapper()
+
+    /** Where the [effectTargetAnimation] is aimed. Set using [setEffectTarget]. */
+    var effectTarget: (() -> Vec3)? = null
+        private set
+    /** The animation that is using the [effectTarget]. The target is forgotten once this is no longer playing. */
+    var effectTargetAnimation: ActiveAnimation? = null
 
     /** A set of actions that should occur soon, on the render thread. I doubt this will be needed long term. */
     val renderQueue = ConcurrentLinkedQueue<() -> Unit>()
@@ -398,11 +408,23 @@ abstract class PosableState : Schedulable {
             updateLocatorPosition(entity.position())
             it.validatePose(entity as? PosableEntity, this)
         }
+        if (effectTarget != null && effectTargetAnimation.let { it == null || (it !== primaryAnimation && it !in activeAnimations) }) {
+            setEffectTarget(null)
+        }
         tickEffects(entity, previousAge, age)
         val primaryAnimation = primaryAnimation ?: return
         if (primaryAnimation.started + primaryAnimation.duration <= animationSeconds) {
             this.primaryAnimation = null
             primaryAnimation.afterAction.accept(Unit)
+        }
+    }
+
+    /** Points the target_* MoLang at the given position, measured from the entity in [modelSpace]. Null makes them all 0. */
+    fun setEffectTarget(target: (() -> Vec3)?) {
+        effectTarget = target
+        effectTargetAnimation = null
+        runtime.addEffectTargetFunctions {
+            if (target == null) Vec3.ZERO else modelSpace.deltaBetween(modelSpace.position, target())
         }
     }
 
@@ -425,14 +447,15 @@ abstract class PosableState : Schedulable {
      *
      * E.g. ['thunderbolt', 'electric', 'special']
      */
-    fun addFirstAnimation(animation: Set<String>) {
-        val model = currentModel ?: return
-        val animation = animation.firstNotNullOfOrNull { model.getAnimation(this, it, runtime) } ?: return
+    fun addFirstAnimation(animation: Set<String>): ActiveAnimation? {
+        val model = currentModel ?: return null
+        val animation = animation.firstNotNullOfOrNull { model.getAnimation(this, it, runtime) } ?: return null
         if (animation is PrimaryAnimation) {
             addPrimaryAnimation(animation)
         } else {
             addActiveAnimation(animation)
         }
+        return animation
     }
 
     fun isPosedIn(vararg poses: Pose) = poses.any { it.poseName == currentPose }
@@ -503,6 +526,7 @@ abstract class PosableState : Schedulable {
      */
     fun updateLocatorPosition(position: Vec3) {
         locatorStates.values.toList().forEach { it.updatePosition(position) }
+        modelSpace.updatePosition(position)
     }
 
     fun addActiveAnimation(animation: ActiveAnimation, whenComplete: (state: PosableState) -> Unit = {}) {

@@ -17,7 +17,8 @@ import net.minecraft.resources.ResourceLocation
 
 /**
  * Packet sent to arbitrarily play the first animation of the given set that exists on the given entity. MoLang
- * expressions are also sent to setup any MoLang variables that are needed for the animation.
+ * expressions are also sent to setup any MoLang variables that are needed for the animation. If there is a targeted
+ * entity, the animation can use the target_* MoLang queries.
  *
  * @author Hiroku
  * @since October 21st, 2023
@@ -25,7 +26,9 @@ import net.minecraft.resources.ResourceLocation
 class PlayPosableAnimationPacket(
     val entityId: Int,
     val animation: Set<String>,
-    val expressions: List<String>
+    val expressions: List<String>,
+    val targetedEntityId: Int? = null,
+    val targetLocators: List<String>? = null
 ) : NetworkPacket<PlayPosableAnimationPacket> {
     override val id: ResourceLocation = ID
 
@@ -34,7 +37,9 @@ class PlayPosableAnimationPacket(
         fun decode(buffer: RegistryFriendlyByteBuf) = PlayPosableAnimationPacket(
             buffer.readInt(),
             buffer.readList { buffer.readString() }.toSet(),
-            buffer.readList { buffer.readString() }
+            buffer.readList { buffer.readString() },
+            buffer.readNullable { it.readInt() },
+            buffer.readNullable { buffer.readList { it.readString() } }
         )
     }
 
@@ -42,5 +47,9 @@ class PlayPosableAnimationPacket(
         buffer.writeInt(entityId)
         buffer.writeCollection(animation) { pb, value -> pb.writeString(value) }
         buffer.writeCollection(expressions) { pb, value -> pb.writeString(value) }
+        buffer.writeNullable(targetedEntityId) { _, value -> buffer.writeInt(value) }
+        buffer.writeNullable(targetLocators) { _, value ->
+            buffer.writeCollection(value) { _, locator -> buffer.writeString(locator) }
+        }
     }
 }

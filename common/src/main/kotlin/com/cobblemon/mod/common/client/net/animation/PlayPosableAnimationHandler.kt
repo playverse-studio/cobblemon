@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.client.net.animation
 
 import com.cobblemon.mod.common.api.net.ClientNetworkPacketHandler
+import com.cobblemon.mod.common.client.ClientMoLangFunctions.effectTargetPosition
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableState
 import com.cobblemon.mod.common.entity.PosableEntity
 import com.cobblemon.mod.common.net.messages.client.animation.PlayPosableAnimationPacket
@@ -23,10 +24,17 @@ object PlayPosableAnimationHandler : ClientNetworkPacketHandler<PlayPosableAnima
         if (entity is PosableEntity) {
             val delegate = entity.delegate
             if (delegate is PosableState) {
+                val target = packet.targetedEntityId?.let { world.getEntity(it) }
+                if (target != null) {
+                    delegate.setEffectTarget(target.effectTargetPosition(packet.targetLocators))
+                }
                 for (expr in packet.expressions) {
                     delegate.runtime.resolve(expr.asExpressionLike())
                 }
-                delegate.addFirstAnimation(packet.animation)
+                val animation = delegate.addFirstAnimation(packet.animation)
+                if (target != null) {
+                    delegate.effectTargetAnimation = animation
+                }
             }
         }
     }

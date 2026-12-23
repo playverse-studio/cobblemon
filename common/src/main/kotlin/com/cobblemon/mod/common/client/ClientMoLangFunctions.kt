@@ -19,6 +19,7 @@ import com.cobblemon.mod.common.api.molang.ObjectValue
 import com.cobblemon.mod.common.api.text.text
 import com.cobblemon.mod.common.client.render.models.blockbench.ExcludedLabels
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableModel
+import com.cobblemon.mod.common.client.render.models.blockbench.PosableState
 import com.cobblemon.mod.common.client.render.models.blockbench.animation.ActiveAnimation
 import com.cobblemon.mod.common.client.render.models.blockbench.animation.BimanualSwingAnimation
 import com.cobblemon.mod.common.client.render.models.blockbench.animation.BipedWalkAnimation
@@ -31,6 +32,7 @@ import com.cobblemon.mod.common.client.render.models.blockbench.animation.WingFl
 import com.cobblemon.mod.common.client.render.models.blockbench.pose.ModelPartTransformation
 import com.cobblemon.mod.common.client.render.models.blockbench.wavefunction.WaveFunction
 import com.cobblemon.mod.common.client.render.models.blockbench.wavefunction.sineFunction
+import com.cobblemon.mod.common.entity.PosableEntity
 import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.getBooleanOrNull
 import com.cobblemon.mod.common.util.getDoubleOrNull
@@ -39,6 +41,8 @@ import java.util.function.Function
 import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.sounds.SoundEvent
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.phys.Vec3
 
 object ClientMoLangFunctions {
     val clientFunctions = hashMapOf<String, Function<MoParams, Any>>(
@@ -374,6 +378,27 @@ object ClientMoLangFunctions {
     fun MoLangRuntime.setupClient(): MoLangRuntime {
         environment.query.addFunctions(clientFunctions)
         return this
+    }
+
+    /** Supplies the live position of the first of the [locators] this entity has, or of the entity if it has none of them. */
+    fun Entity.effectTargetPosition(locators: List<String>?): () -> Vec3 {
+        val state = (this as? PosableEntity)?.delegate as? PosableState
+        val locator = locators?.firstOrNull { state?.getMatchingLocators(it)?.isNotEmpty() == true }
+        return { locator?.let { state?.locatorStates?.get(it) }?.getOrigin() ?: position() }
+    }
+
+    fun MoLangRuntime.addEffectTargetFunctions(delta: () -> Vec3) {
+        environment.query
+            .addFunction("target_deltax") { DoubleValue(delta().x) }
+            .addFunction("target_deltay") { DoubleValue(delta().y * -1) }
+            .addFunction("target_deltaz") { DoubleValue(delta().z) }
+            .addFunction("target_distance") { DoubleValue(delta().length()) }
+
+        val initial = delta()
+        environment.setSimpleVariable("target_deltax", DoubleValue(initial.x))
+        environment.setSimpleVariable("target_deltay", DoubleValue(initial.y * -1))
+        environment.setSimpleVariable("target_deltaz", DoubleValue(initial.z))
+        environment.setSimpleVariable("target_distance", DoubleValue(initial.length()))
     }
 
     private fun <K, V, P : Pair<K, V>> List<Pair<K, V>>.toHashMap(): HashMap<K, V> {
