@@ -33,11 +33,11 @@ sourceSets.main {
 }
 
 repositories {
-    maven(url = "${rootProject.projectDir}/deps")
-    mavenLocal()
-    maven("https://oss.sonatype.org/content/repositories/snapshots")
+    maven(url = "https://oss.sonatype.org/content/repositories/snapshots")
     maven(url = "https://api.modrinth.com/maven")
     maven(url = "https://maven.terraformersmc.com/releases/")
+    maven(url = "https://artefacts.cobblemon.com/releases/")
+    mavenLocal()
 }
 
 dependencies {

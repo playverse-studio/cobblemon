@@ -30,15 +30,7 @@ repositories {
     maven(url = "https://api.modrinth.com/maven")
     maven(url = "https://maven.neoforged.net/releases")
     maven(url = "https://maven.gegy.dev")
-    // For molang
-    exclusiveContent {
-        forRepository {
-            maven("https://artefacts.cobblemon.com/releases/")
-        }
-        filter {
-            includeGroup("com.bedrockk")
-        }
-    }
+    maven(url = "https://artefacts.cobblemon.com/releases/")
     mavenLocal()
 }
 
