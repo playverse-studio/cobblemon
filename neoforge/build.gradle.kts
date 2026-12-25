@@ -25,10 +25,10 @@ loom {
 }
 
 repositories {
-    maven(url = "${rootProject.projectDir}/deps")
     maven(url = "https://thedarkcolour.github.io/KotlinForForge/")
     maven(url = "https://api.modrinth.com/maven")
     maven(url = "https://maven.neoforged.net/releases")
+    maven(url = "https://artefacts.cobblemon.com/releases/")
     mavenLocal()
 }
 
