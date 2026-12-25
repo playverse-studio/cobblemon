@@ -74,6 +74,7 @@
   - Footstep sounds have also been removed for Gastly, Magnemite, Magneton, Magnezone, Crobat, Hydreigon, Volcarona, Dhelmise and Dragapult.
 - Skiddo no longer unintentionally plays its cry sound during its status animation.
 - Removed the `seehiddennpcs` permission node in favor of the Trainer Card
+- Master Rod is now fire-resistant
 
 ### Fixes
 - Fixed Ponigiri food values for AppleSkin integration
