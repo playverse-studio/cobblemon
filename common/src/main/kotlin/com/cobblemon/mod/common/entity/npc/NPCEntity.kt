@@ -33,7 +33,6 @@ import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.api.npc.configuration.NPCBattleConfiguration
 import com.cobblemon.mod.common.api.npc.configuration.NPCBehaviourConfiguration
 import com.cobblemon.mod.common.api.npc.configuration.NPCInteractConfiguration
-import com.cobblemon.mod.common.api.permission.CobblemonPermissions.SEE_HIDDEN_NPCS
 import com.cobblemon.mod.common.api.scheduling.Schedulable
 import com.cobblemon.mod.common.api.scheduling.SchedulingTracker
 import com.cobblemon.mod.common.api.storage.party.NPCPartyStore
@@ -465,7 +464,10 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         if (!hiddenByPlayerData && (condition == null || !memoizedHideConditionFunction(player))) {
             return false
         }
-        return !Cobblemon.permissionValidator.hasPermission(player, permission = SEE_HIDDEN_NPCS)
+        return !(
+            player.mainHandItem?.item == CobblemonItems.NPC_EDITOR
+            || player.offhandItem?.item == CobblemonItems.NPC_EDITOR
+        )
     }
 
     override fun saveWithoutId(nbt: CompoundTag): CompoundTag {
