@@ -155,10 +155,8 @@ build:
     - ./gradlew build
   artifacts:
     paths:
-      - neoforge/build/libs
       - fabric/build/libs
     exclude:
-      - neoforge/build/libs/*-dev-shadow.jar
       - fabric/build/libs/*-dev-shadow.jar
 
 publish:
@@ -174,7 +172,6 @@ publish:
     - ./gradlew publish
   artifacts:
     paths:
-      - neoforge/build/libs/*.jar
       - fabric/build/libs/*.jar
 
 deploy_artifacts:
@@ -184,7 +181,6 @@ deploy_artifacts:
   script:
     - yum install -y findutils
     - echo "Collecting artifacts..."
-    - find neoforge/build/libs/ -type f -name "*.jar" | grep -vE "dev-shadow|sources|javadoc" | xargs -I {} mv {} ./
     - find fabric/build/libs/ -type f -name "*.jar" | grep -vE "dev-shadow|sources|javadoc" | xargs -I {} mv {} ./
     - for f in *.jar; do mv "$f" "$(echo "$f" | sed s/+/b$CI_PIPELINE_IID+/)"; done
   artifacts:
