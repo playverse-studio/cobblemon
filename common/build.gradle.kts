@@ -23,12 +23,11 @@ plugins {
 }
 
 architectury {
-    common("neoforge", "fabric")
+    common("fabric")
 }
 
 repositories {
     maven(url = "https://api.modrinth.com/maven")
-    maven(url = "https://maven.neoforged.net/releases")
     maven(url = "https://maven.gegy.dev")
     maven(url = "https://artefacts.cobblemon.com/releases/")
     mavenLocal()
