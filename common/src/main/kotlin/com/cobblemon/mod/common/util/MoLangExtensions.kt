@@ -242,6 +242,18 @@ fun ArrayStruct.getDouble(index: Int) = map["$index"]!!.asDouble()
 fun ArrayStruct.getString(index: Int) = map["$index"]!!.asString()
 fun ArrayStruct.asBlockPos() = BlockPos(getDouble(0).toInt(), getDouble(1).toInt(), getDouble(2).toInt())
 fun ArrayStruct.asVec3d() = Vec3(getDouble(0), getDouble(1), getDouble(2))
+fun ArrayStruct.isEmpty() = map.isEmpty()
+fun ArrayStruct.count() = map.count()
+fun ArrayStruct.size() = this.count()
+fun ArrayStruct.values() = map.values
+fun ArrayStruct.iterator() = map.iterator()
+
+fun VariableStruct.isEmpty() = map.isEmpty()
+fun VariableStruct.count() = map.count()
+fun VariableStruct.size() = this.count()
+fun VariableStruct.keys() = map.keys
+fun VariableStruct.values() = map.values
+fun VariableStruct.iterator() = map.iterator()
 
 fun <T> VariableStruct.getObject(name: String): T? {
     val value = map[name] ?: return null
