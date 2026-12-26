@@ -25,7 +25,7 @@ regex = "22.3.0"
 truffle = "22.3.0"
 
 # Fabric
-fabric-loader = "0.17.2"
+fabric-loader = "0.19.5"
 fabric-api = "0.116.6+1.21.1"
 fabric-kotlin = "1.13.6+kotlin.2.2.20"
 fabric-permissions-api = "0.3.1"
@@ -35,7 +35,7 @@ mod-menu = "11.0.3"
 c2me-fabric = "0.3.0+alpha.0.320+1.21.1"
 
 # NeoForge
-neoforge = "21.1.195"
+neoforge = "21.1.265"
 neo-kotlin-for-forge = "5.10.0"
 debugutils-forge = "1.21.1-1.0.9-neoforge"
 c2me-neoforge = "0.3.0+alpha.0.73+1.21.1"
